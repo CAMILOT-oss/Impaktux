@@ -1,0 +1,738 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Impaktux — Agencia de Marketing 360° | Impacto que se siente</title>
+    <meta
+      name="description"
+      content="Agencia de marketing 360° en Bogotá. Soluciones conectadas de estrategia, creatividad, UX/UI, tecnología y experiencias para emprendedores y PyMEs."
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&family=Outfit:wght@600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Cursor Glow & Scroll Progress -->
+    <div class="scroll-progress" id="scroll-progress"></div>
+    <div class="cursor-glow" id="cursor-glow"></div>
+
+    <!-- NAVBAR -->
+    <header class="navbar" id="navbar">
+      <div class="container nav-container">
+        <a href="#inicio" class="brand-logo" aria-label="Impaktux Inicio">
+          <!-- Logo oficial Impaktux (versión negativa) -->
+          <img
+            class="impaktux-logo"
+            src="assets/logo-white.png"
+            alt="Impaktux"
+            width="144"
+            height="34"
+          />
+        </a>
+
+        <nav class="nav-links" id="nav-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#portafolio">Portafolio</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#blog">Blog</a>
+          <a href="#contacto" class="btn btn-coral btn-sm"
+            >Solicitar cotización</a
+          >
+        </nav>
+
+        <button
+          class="menu-toggle"
+          id="menu-toggle"
+          aria-label="Abrir menú"
+          aria-expanded="false"
+        >
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </header>
+
+    <!-- 1. INICIO (HERO) -->
+    <section class="hero" id="inicio">
+      <div class="hero-canvas">
+        <div class="bg-orb orb-violet"></div>
+        <div class="bg-orb orb-coral"></div>
+        <div class="grid-overlay"></div>
+      </div>
+
+      <div class="container hero-grid">
+        <div class="hero-content reveal">
+          <span class="label-tag"
+            >AGENCIA DE SOLUCIONES INTEGRALES 360° · BOGOTÁ</span
+          >
+          <h1 class="display-title">
+            No vendemos publicaciones.<br />
+            <span class="hero-accent">Diseñamos momentos de decisión.</span>
+          </h1>
+          <p class="lead-text">
+            Ayudamos a emprendedores, PyMEs y marcas en crecimiento a fortalecer
+            su presencia digital, posicionarse y optimizar sus procesos
+            comerciales mediante un sistema conectado de estrategia, UX y
+            automatización.
+          </p>
+          <div class="hero-actions">
+            <a href="#contacto" class="btn btn-coral">Cotizar mi proyecto</a>
+            <a href="#portafolio" class="btn btn-outline">Ver casos de éxito</a>
+          </div>
+
+          <div class="hero-metrics">
+            <div class="metric-item">
+              <strong>+4 años</strong>
+              <span>Construyendo marcas con propósito</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <strong>360° Real</strong>
+              <span>Sin servicios aislados ni improvisados</span>
+            </div>
+            <div class="metric-divider"></div>
+            <div class="metric-item">
+              <strong>UX + CRM</strong>
+              <span>Atención convertida en ventas</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Fórmula Central Interactiva -->
+        <div class="hero-formula-card tilt-card reveal">
+          <div class="formula-badge">EL SISTEMA IMPAKTUX</div>
+          <div class="formula-stack">
+            <div class="formula-top">IMPACTO</div>
+            <div class="formula-symbol">=</div>
+            <div class="formula-word">EMOCIÓN</div>
+            <div class="formula-symbol coral">×</div>
+            <div class="formula-word">EXPERIENCIA</div>
+            <div class="formula-symbol peach">×</div>
+            <div class="formula-word highlight">ESTRATEGIA</div>
+          </div>
+          <p class="formula-caption">
+            Marketing que se siente. UX que conecta. Estrategia que convierte.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. SERVICIOS & PLANES DE REFERENCIA -->
+    <section class="section-plum" id="servicios">
+      <div class="container">
+        <div class="section-center reveal">
+          <span class="label-tag">01 · SERVICIOS 360°</span>
+          <h2 class="h1-title">
+            Soluciones conectadas con los objetivos de tu negocio
+          </h2>
+          <p class="lead-text">
+            Integramos estrategia, creatividad, diseño, tecnología y
+            experiencias para que cada punto de contacto impulse tu crecimiento.
+          </p>
+        </div>
+
+        <div class="services-tabs reveal" role="tablist">
+          <button class="tab-btn active" data-service="redes" role="tab">
+            Gestión Redes Sociales
+          </button>
+          <button class="tab-btn" data-service="uxui" role="tab">
+            Diseño UX/UI & Web
+          </button>
+          <button class="tab-btn" data-service="grafico" role="tab">
+            Diseño Gráfico & Marca
+          </button>
+          <button class="tab-btn" data-service="eventos" role="tab">
+            Eventos & Experiencias
+          </button>
+          <button class="tab-btn" data-service="automatizacion" role="tab">
+            Automatización & CRM
+          </button>
+        </div>
+
+        <div class="service-detail-panel reveal" id="service-panel">
+          <!-- Renderizado dinámicamente desde script.js -->
+        </div>
+
+        <!-- Esquemas de acompañamiento -->
+        <div class="plans-wrapper reveal">
+          <div class="plans-header">
+            <span class="label-tag">ESQUEMAS DE ACOMPAÑAMIENTO INTEGRAL</span>
+            <h3 class="h2-title">Nuestros 4 niveles de crecimiento 360°</h3>
+            <p>
+              Todos nuestros proyectos se estructuran mediante cotización
+              personalizada según el alcance y etapa de tu empresa.
+            </p>
+          </div>
+
+          <div class="plans-grid">
+            <article class="plan-card plan-spark tilt-card">
+              <div class="plan-badge">Ideal para empezar</div>
+              <div class="plan-name">PLAN <span>SPARK</span></div>
+              <p class="plan-desc">
+                Base coherente de marca y presencia digital para emprendedores y
+                negocios en etapa inicial.
+              </p>
+              <ul class="plan-features">
+                <li>Diagnóstico inicial y recomendaciones</li>
+                <li>Estrategia básica de comunicación</li>
+                <li>Contenido para redes sociales</li>
+                <li>Revisión de oportunidades digitales</li>
+                <li>Mapeo inicial del proceso comercial</li>
+              </ul>
+              <div class="plan-price">
+                <small>Referencia desde</small>
+                <strong>$1.800.000 <span>COP/mes</span></strong>
+              </div>
+              <a
+                href="#contacto"
+                class="btn btn-dark-full select-plan-btn"
+                data-plan="Plan Spark (Base Digital)"
+                >Cotizar Plan Spark</a
+              >
+            </article>
+
+            <article class="plan-card plan-flow tilt-card">
+              <div class="plan-badge badge-coral">Ideal para crecer</div>
+              <div class="plan-name">PLAN <span>FLOW</span></div>
+              <p class="plan-desc">
+                Coordina tu comunicación con una landing page efectiva y
+                seguimiento comercial estructurado.
+              </p>
+              <ul class="plan-features">
+                <li>Estrategia y producción de contenido</li>
+                <li>Diseño de landing page o flujo digital</li>
+                <li>Configuración de flujo comercial básico</li>
+                <li>Concepto preliminar de experiencia de marca</li>
+                <li>Revisión de resultados y optimización</li>
+              </ul>
+              <div class="plan-price">
+                <small>Referencia desde</small>
+                <strong>\$3.500.000 <span>COP/mes</span></strong>
+              </div>
+              <a
+                href="#contacto"
+                class="btn btn-coral select-plan-btn"
+                data-plan="Plan Flow (Crecimiento)"
+                >Cotizar Plan Flow</a
+              >
+            </article>
+
+            <article class="plan-card plan-pulse tilt-card">
+              <div class="plan-badge badge-violet">Transforma tu negocio</div>
+              <div class="plan-name">PLAN <span>PULSE</span></div>
+              <p class="plan-desc">
+                Estrategia integral entre comunicación, experiencias digitales
+                prioritarias y automatización CRM.
+              </p>
+              <ul class="plan-features">
+                <li>Dirección creativa y coherencia de marca</li>
+                <li>Estrategia y producción de contenido</li>
+                <li>Diseño de experiencia digital prioritaria</li>
+                <li>Implementación de flujo principal de CRM</li>
+                <li>Conceptualización de activación o evento</li>
+              </ul>
+              <div class="plan-price">
+                <small>Referencia desde</small>
+                <strong>\$5.500.000 <span>COP/mes</span></strong>
+              </div>
+              <a
+                href="#contacto"
+                class="btn btn-violet select-plan-btn"
+                data-plan="Plan Pulse (Transformación)"
+                >Cotizar Plan Pulse</a
+              >
+            </article>
+
+            <article class="plan-card plan-orbit tilt-card">
+              <div class="plan-badge badge-white">Ecosistema completo</div>
+              <div class="plan-name">PLAN <span>ORBIT</span></div>
+              <p class="plan-desc">
+                Acompañamiento integral de alto nivel con todas las
+                especialidades alineadas a metas de negocio.
+              </p>
+              <ul class="plan-features">
+                <li>Dirección estratégica de marca</li>
+                <li>Gestión de contenido y pauta digital</li>
+                <li>Diseño UX/UI evolutivo continuo</li>
+                <li>CRM y automatizaciones comerciales</li>
+                <li>Planeación de experiencias y eventos</li>
+                <li>Hoja de ruta y seguimiento estratégico</li>
+              </ul>
+              <div class="plan-price">
+                <small>Referencia desde</small>
+                <strong>\$8.500.000 <span>COP/mes</span></strong>
+              </div>
+              <a
+                href="#contacto"
+                class="btn btn-dark-full select-plan-btn"
+                data-plan="Plan Orbit (Ecosistema)"
+                >Cotizar Plan Orbit</a
+              >
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. PORTAFOLIO Y CASOS DE ÉXITO -->
+    <section class="section-cream" id="portafolio">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <span class="label-tag label-violet"
+              >02 · PORTAFOLIO & CASOS DE ÉXITO</span
+            >
+            <h2 class="h1-title">
+              Marcas que conectan y experiencias que convierten
+            </h2>
+          </div>
+          <div class="portfolio-filters">
+            <button class="filter-btn active" data-filter="all">Todos</button>
+            <button class="filter-btn" data-filter="social">
+              Redes & Marca
+            </button>
+            <button class="filter-btn" data-filter="ux">UX/UI Web</button>
+            <button class="filter-btn" data-filter="eventos">Eventos</button>
+          </div>
+        </div>
+
+        <div class="cases-grid" id="cases-grid">
+          <article class="case-card tilt-card reveal" data-category="social">
+            <div>
+              <div class="case-tag">Gestión de Redes & Comunidad</div>
+              <h3>Papa a la Lata</h3>
+              <p>
+                Estrategia digital, producción de contenido cercano y campañas
+                de pauta en Meta Ads para una empresa familiar 100% colombiana
+                con más de 20 años de trayectoria.
+              </p>
+            </div>
+            <div class="case-footer">
+              <span>Estrategia · Contenido · Meta Ads</span>
+              <a
+                href="#contacto"
+                class="case-link select-plan-btn"
+                data-plan="Caso similar a Papa a la Lata (Redes y Contenido)"
+                >Solicitar propuesta →</a
+              >
+            </div>
+          </article>
+
+          <article class="case-card tilt-card reveal" data-category="eventos">
+            <div>
+              <div class="case-tag">Identidad & Producción de Eventos</div>
+              <h3>Madrid Trucks — La Ruta Nos Une</h3>
+              <p>
+                Conceptualización creativa, sistema visual de evento, diseño de
+                merch oficial y acompañamiento integral en el encuentro y
+                exhibición del sector transporte.
+              </p>
+            </div>
+            <div class="case-footer">
+              <span>Branding de Evento · Merch · Activación</span>
+              <a
+                href="#contacto"
+                class="case-link select-plan-btn"
+                data-plan="Caso similar a Madrid Trucks (Eventos y Marca)"
+                >Solicitar propuesta →</a
+              >
+            </div>
+          </article>
+
+          <article class="case-card tilt-card reveal" data-category="ux">
+            <div>
+              <div class="case-tag">Diseño Web & Experiencia UX/UI</div>
+              <h3>AAA Gas Natural S.A.S.</h3>
+              <p>
+                Arquitectura de información, interfaz responsiva y optimización
+                de flujos de contacto comercial para comunicar respaldo técnico,
+                seguridad y eficiencia.
+              </p>
+            </div>
+            <div class="case-footer">
+              <span>UX/UI · Arquitectura Web · Conversión</span>
+              <a
+                href="#contacto"
+                class="case-link select-plan-btn"
+                data-plan="Caso similar a AAA Gas Natural (Diseño Web UX/UI)"
+                >Solicitar propuesta →</a
+              >
+            </div>
+          </article>
+
+          <article class="case-card tilt-card reveal" data-category="social">
+            <div>
+              <div class="case-tag">Branding & Comunicación B2B</div>
+              <h3>Asistransport S.A.S.</h3>
+              <p>
+                Construcción de identidad visual, piezas informativas de alto
+                impacto sobre normativa de transporte y presencia de marca en
+                congresos nacionales.
+              </p>
+            </div>
+            <div class="case-footer">
+              <span>Identidad Visual · Comunicación B2B</span>
+              <a
+                href="#contacto"
+                class="case-link select-plan-btn"
+                data-plan="Caso similar a Asistransport (Branding B2B)"
+                >Solicitar propuesta →</a
+              >
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. NOSOTROS -->
+    <section class="section-dark" id="nosotros">
+      <div class="container">
+        <div class="section-header-split reveal">
+          <div>
+            <span class="label-tag">03 · NOSOTROS & MANIFIESTO</span>
+            <h2 class="h1-title">
+              No desarrollamos piezas aisladas. Creamos sistemas que venden.
+            </h2>
+          </div>
+          <p class="lead-text">
+            A diferencia de estudios de branding, agencias tradicionales o
+            desarrolladores que trabajan por separado, en Impaktux conectamos
+            marca, experiencia digital y automatización bajo una misma dirección
+            estratégica.
+          </p>
+        </div>
+
+        <div class="pillars-grid">
+          <article class="pillar-dark reveal">
+            <div class="pillar-number">01 · CONECTAR</div>
+            <h3>Entendemos a las personas</h3>
+            <p>
+              Hablamos desde la empatía y la claridad, no desde la jerga
+              técnica. Cada mensaje responde a una necesidad real de tu cliente
+              ideal.
+            </p>
+          </article>
+          <article class="pillar-dark reveal">
+            <div class="pillar-number">02 · CONVERTIR</div>
+            <h3>Diseñamos con intención</h3>
+            <p>
+              Unimos UX/UI y automatización CRM para que las visitas y
+              seguidores no se pierdan, sino que avancen en un embudo comercial
+              claro.
+            </p>
+          </article>
+          <article class="pillar-dark reveal">
+            <div class="pillar-number">03 · PERMANECER</div>
+            <h3>Construimos coherencia 360°</h3>
+            <p>
+              Alineamos tu identidad visual, tus redes sociales, tu web y tus
+              eventos para que tu marca deje huella y se recuerde.
+            </p>
+          </article>
+        </div>
+
+        <div class="diff-box reveal">
+          <div class="diff-col diff-old">
+            <h4>Lo que evitamos (Enfoque tradicional)</h4>
+            <ul>
+              <li>Publicar contenido por inercia sin objetivos comerciales</li>
+              <li>Páginas web bonitas pero sin arquitectura de conversión</li>
+              <li>
+                Leads que llegan por redes y se pierden por seguimiento manual
+              </li>
+              <li>
+                Proveedores sueltos que no comparten la misma visión de marca
+              </li>
+            </ul>
+          </div>
+          <div class="diff-col diff-new">
+            <h4>El estándar Impaktux 360°</h4>
+            <ul>
+              <li>Estrategia de comunicación conectada con metas de negocio</li>
+              <li>
+                Experiencias UX/UI diseñadas para guiar la decisión del usuario
+              </li>
+              <li>
+                CRM y flujos automatizados para capturar y nutrir cada
+                oportunidad
+              </li>
+              <li>
+                Un solo equipo integrando marca, comunidad, web, eventos y
+                ventas
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. BLOG ESTRATÉGICO -->
+    <section class="section-cream" id="blog">
+      <div class="container">
+        <div class="section-center reveal">
+          <span class="label-tag label-violet">04 · INSIGHTS & BLOG</span>
+          <h2 class="h1-title">Ideas concretas para hacer crecer tu marca</h2>
+          <p class="body-large">
+            Estrategia, experiencia de usuario y automatización explicadas sin
+            rodeos.
+          </p>
+        </div>
+
+        <div class="blog-grid">
+          <article class="blog-card reveal">
+            <span class="blog-category">ESTRATEGIA 360°</span>
+            <h3>
+              Por qué tener miles de impresiones no garantiza ventas (y cómo
+              solucionarlo)
+            </h3>
+            <p>
+              La atención sin una experiencia de aterrizaje clara se diluye.
+              Descubre cómo conectar tus redes con puntos de conversión reales.
+            </p>
+            <button class="blog-read-btn" data-article="0">
+              Leer artículo completo →
+            </button>
+          </article>
+
+          <article class="blog-card reveal">
+            <span class="blog-category">DISEÑO UX/UI</span>
+            <h3>
+              UX que convierte: 4 errores que frenan a tus clientes en tu página
+              web
+            </h3>
+            <p>
+              Cuando un usuario no entiende qué hacer en los primeros 5
+              segundos, abandona. Claves prácticas para estructurar tu sitio.
+            </p>
+            <button class="blog-read-btn" data-article="1">
+              Leer artículo completo →
+            </button>
+          </article>
+
+          <article class="blog-card reveal">
+            <span class="blog-category">AUTOMATIZACIÓN & CRM</span>
+            <h3>
+              Deja de perder cotizaciones en WhatsApp: cómo organizar tu embudo
+              comercial
+            </h3>
+            <p>
+              Implementar flujos automatizados permite responder a tiempo, dar
+              seguimiento y medir cada oportunidad sin depender de tareas
+              manuales.
+            </p>
+            <button class="blog-read-btn" data-article="2">
+              Leer artículo completo →
+            </button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. CONTACTO & SOLICITUD DE COTIZACIÓN -->
+    <section class="section-contact" id="contacto">
+      <div class="container contact-grid">
+        <div class="contact-info reveal">
+          <span class="label-tag">05 · CONTACTO Y COTIZACIÓN</span>
+          <h2 class="h1-title">
+            Construyamos una solución a la medida de tu negocio
+          </h2>
+          <p class="lead-text">
+            Cuéntanos en qué etapa está tu empresa y qué objetivos quieres
+            alcanzar. Prepararemos una propuesta personalizada sin compromisos.
+          </p>
+
+          <div class="contact-channels">
+            <a
+              href="https://wa.me/573102010967?text=Hola%20Impaktux,%20quiero%20solicitar%20una%20cotizaci%C3%B3n%20para%20mi%20empresa"
+              target="_blank"
+              rel="noopener"
+              class="channel-item"
+            >
+              <strong>WhatsApp Comercial</strong>
+              <span>+57 310 201 0967</span>
+            </a>
+            <a href="mailto:impaktux@gmail.com" class="channel-item">
+              <strong>Correo Electrónico</strong>
+              <span>impaktux@gmail.com</span>
+            </a>
+            <div class="channel-item">
+              <strong>Comunidad & Portafolio</strong>
+              <span>Instagram · Facebook · Behance: @Impaktux</span>
+            </div>
+          </div>
+        </div>
+
+        <form class="contact-form reveal" id="contact-form">
+          <h3>Solicitar cotización personalizada</h3>
+          <div class="form-row">
+            <div class="form-group">
+              <label for="nombre">Tu nombre</label>
+              <input
+                type="text"
+                id="nombre"
+                name="nombre"
+                placeholder="Ej. Camila Torres"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="empresa">Empresa o marca</label>
+              <input
+                type="text"
+                id="empresa"
+                name="empresa"
+                placeholder="Ej. Grupo Nova S.A.S."
+                required
+              />
+            </div>
+          </div>
+
+          <div class="form-row">
+            <div class="form-group">
+              <label for="email">Correo electrónico</label>
+              <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="camila@empresa.com"
+                required
+              />
+            </div>
+            <div class="form-group">
+              <label for="etapa">Etapa de tu negocio</label>
+              <select id="etapa" name="etapa">
+                <option value="Emprendimiento">
+                  Emprendimiento / Lanzamiento
+                </option>
+                <option value="PyME en crecimiento">PyME en crecimiento</option>
+                <option value="Empresa consolidada">Empresa consolidada</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="interes">Solución de interés</label>
+            <select id="interes" name="interes">
+              <option value="Diagnóstico y Propuesta Integral 360°">
+                Diagnóstico y Propuesta Integral 360°
+              </option>
+              <option value="Plan Spark (Base Digital)">
+                Plan Spark (Base Digital)
+              </option>
+              <option value="Plan Flow (Crecimiento)">
+                Plan Flow (Crecimiento)
+              </option>
+              <option value="Plan Pulse (Transformación)">
+                Plan Pulse (Transformación)
+              </option>
+              <option value="Plan Orbit (Ecosistema)">
+                Plan Orbit (Ecosistema)
+              </option>
+              <option value="Diseño Web UX/UI a la medida">
+                Diseño Web UX/UI a la medida
+              </option>
+              <option value="Automatización CRM (GoHighLevel)">
+                Automatización CRM (GoHighLevel)
+              </option>
+              <option value="Gestión de Redes / Branding / Eventos">
+                Gestión de Redes / Branding / Eventos
+              </option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="mensaje">¿Qué reto principal quieres resolver?</label>
+            <textarea
+              id="mensaje"
+              name="mensaje"
+              rows="3"
+              placeholder="Buscamos renovar nuestra imagen, lanzar web y organizar el seguimiento de clientes..."
+            ></textarea>
+          </div>
+
+          <button type="submit" class="btn btn-coral btn-block">
+            Enviar solicitud por WhatsApp
+          </button>
+          <p class="form-note" id="form-feedback"></p>
+        </form>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="container footer-content">
+        <div>
+          <a
+            href="#inicio"
+            class="brand-logo footer-brand"
+            aria-label="Impaktux Inicio"
+          >
+            <img
+              class="impaktux-logo"
+              src="assets/logo-white.png"
+              alt="Impaktux"
+              width="144"
+              height="34"
+            />
+          </a>
+          <p class="footer-claim">
+            Impacto que se siente. Experiencias que convierten.
+          </p>
+        </div>
+        <div class="footer-links">
+          <a href="#inicio">Inicio</a>
+          <a href="#servicios">Servicios</a>
+          <a href="#portafolio">Portafolio</a>
+          <a href="#nosotros">Nosotros</a>
+          <a href="#blog">Blog</a>
+          <a href="#contacto">Contacto</a>
+        </div>
+        <div class="footer-meta">
+          <p>Bogotá, Colombia · Agencia de Marketing 360°</p>
+          <p>© 2026 Impaktux. Todos los derechos reservados.</p>
+        </div>
+      </div>
+      <a href="/admin/login.html" class="admin-link" rel="nofollow">Admin</a>
+    </footer>
+
+    <!-- MODAL PARA ARTÍCULOS DEL BLOG -->
+    <div class="modal-backdrop" id="blog-modal" aria-hidden="true">
+      <div class="modal-card" role="dialog" aria-modal="true">
+        <button
+          class="modal-close"
+          id="modal-close"
+          aria-label="Cerrar artículo"
+        >
+          ×
+        </button>
+        <span class="label-tag label-violet" id="modal-category"></span>
+        <h3 id="modal-title"></h3>
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-actions">
+          <a href="#contacto" class="btn btn-coral" id="modal-cta"
+            >Aplicar esto en mi empresa</a
+          >
+        </div>
+      </div>
+    </div>
+
+    <script>
+      addEventListener(
+        "error",
+        function (e) {
+          if ((e.target && e.target.tagName === "SCRIPT") || e.error)
+            document.documentElement.classList.add("no-script");
+        },
+        true,
+      );
+    </script>
+    <script src="scripts/scripts.js"></script>
+  </body>
+</html>

@@ -1,0 +1,396 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Impaktux Admin — Contenido, Versiones y Agente IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="../styles.css" />
+    <link rel="stylesheet" href="admin.css" />
+  </head>
+  <body class="admin-body">
+    <!-- BARRA SUPERIOR -->
+    <header class="admin-header">
+      <div class="container header-top-row">
+        <div class="brand-area">
+          <a href="../index.html" class="admin-brand">impaktux</a>
+          <span class="session-badge">● Sesión verificada</span>
+        </div>
+        <div class="top-actions">
+          <a
+            href="../index.html"
+            target="_blank"
+            rel="noopener"
+            class="btn-top-link"
+          >
+            Ver el sitio ↗
+          </a>
+          <button type="button" id="logout-btn" class="btn-top-logout">
+            Salir
+          </button>
+        </div>
+      </div>
+
+      <!-- PESTAÑAS PRINCIPALES: CONTENIDO | VERSIONES | AGENTE -->
+      <div class="container main-tabs-row">
+        <nav class="main-tabs" role="tablist">
+          <button type="button" class="main-tab" data-tab="contenido">
+            Contenido
+          </button>
+          <button type="button" class="main-tab" data-tab="versiones">
+            Versiones
+          </button>
+          <button type="button" class="main-tab active" data-tab="agente">
+            Agente
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="container admin-main">
+      <!-- =====================================================
+         PESTAÑA 1: CONTENIDO
+         ===================================================== -->
+      <section class="tab-panel hidden" id="tab-contenido">
+        <div class="section-heading">
+          <h1>Contenido del sitio web</h1>
+          <p>
+            Edita los textos principales de la página y guarda una nueva versión
+            antes de publicar.
+          </p>
+        </div>
+
+        <form id="content-form" class="content-editor-grid">
+          <div class="editor-card">
+            <h3>Sección Principal (Hero)</h3>
+            <div class="form-group">
+              <label for="cms-hero-title">Título principal</label>
+              <input
+                type="text"
+                id="cms-hero-title"
+                value="Estrategia, creatividad y tecnología que generan impacto real."
+              />
+            </div>
+            <div class="form-group">
+              <label for="cms-hero-sub">Subtítulo</label>
+              <textarea id="cms-hero-sub" rows="3">
+Conectamos marketing 360°, diseño UX/UI y automatización con IA para escalar marcas en Colombia.</textarea
+              >
+            </div>
+          </div>
+
+          <div class="editor-card">
+            <h3>Oferta & Llamado a la Acción</h3>
+            <div class="form-group">
+              <label for="cms-cta-text">Texto del botón principal</label>
+              <input
+                type="text"
+                id="cms-cta-text"
+                value="Solicitar cotización"
+              />
+            </div>
+            <div class="form-group">
+              <label for="cms-whatsapp">WhatsApp de contacto comercial</label>
+              <input type="text" id="cms-whatsapp" value="+57 300 000 0000" />
+            </div>
+            <div class="editor-actions">
+              <button type="submit" class="btn btn-coral">
+                Guardar cambios y crear versión
+              </button>
+              <button
+                type="button"
+                id="sync-content-n8n"
+                class="btn btn-violet"
+              >
+                Publicar vía n8n
+              </button>
+            </div>
+            <p class="status-msg" id="cms-status"></p>
+          </div>
+        </form>
+      </section>
+
+      <!-- =====================================================
+         PESTAÑA 2: VERSIONES
+         ===================================================== -->
+      <section class="tab-panel hidden" id="tab-versiones">
+        <div class="section-heading">
+          <h1>Control de versiones</h1>
+          <p>
+            Cada vez que guardas cambios en Contenido, se registra un punto de
+            restauración.
+          </p>
+        </div>
+
+        <div class="versions-card">
+          <table class="versions-table">
+            <thead>
+              <tr>
+                <th>Versión</th>
+                <th>Fecha y hora</th>
+                <th>Resumen del cambio</th>
+                <th>Estado</th>
+                <th>Acciones</th>
+              </tr>
+            </thead>
+            <tbody id="versions-tbody"></tbody>
+          </table>
+        </div>
+      </section>
+
+      <!-- =====================================================
+         PESTAÑA 3: AGENTE DE CONTENIDO (CHAT + BIBLIOTECA + ESTILO)
+         ===================================================== -->
+      <section class="tab-panel" id="tab-agente">
+        <div class="section-heading">
+          <h1>Agente de contenido</h1>
+          <div class="sub-tabs">
+            <button type="button" class="sub-tab active" data-subtab="chat">
+              Chat
+            </button>
+            <button type="button" class="sub-tab" data-subtab="biblioteca">
+              Biblioteca
+            </button>
+            <button type="button" class="sub-tab" data-subtab="estilo">
+              Estilo de redes
+            </button>
+          </div>
+        </div>
+
+        <!-- SUB-VISTA A: CONVERSAR CON EL AGENTE -->
+        <div class="subtab-panel" id="subtab-chat">
+          <h2 class="sub-title">Conversar con el agente</h2>
+
+          <div class="agent-workspace">
+            <!-- Columna izquierda: Historial -->
+            <aside class="history-sidebar">
+              <div class="sidebar-top">
+                <h3>Historial</h3>
+                <button type="button" id="new-chat-btn" class="btn-new-chat">
+                  + Nueva conversación
+                </button>
+              </div>
+              <div class="chat-history-list" id="chat-history-list"></div>
+            </aside>
+
+            <!-- Columna derecha: Formulario y resultado -->
+            <div class="agent-canvas">
+              <form id="agent-brief-form" class="brief-compact">
+                <div class="brief-grid">
+                  <div class="form-group">
+                    <label for="biz-name">Emprendimiento / Marca</label>
+                    <input
+                      type="text"
+                      id="biz-name"
+                      placeholder="Ej. Papa a la Lata / Café Origen"
+                      required
+                    />
+                  </div>
+                  <div class="form-group">
+                    <label for="biz-sector">Producto o servicio</label>
+                    <input
+                      type="text"
+                      id="biz-sector"
+                      placeholder="Ej. Snacks artesanales / Clínica dental"
+                      required
+                    />
+                  </div>
+
+                  <!-- SELECTOR DE RED SOCIAL -->
+                  <div class="form-group">
+                    <label for="social-network">Red social destino</label>
+                    <select id="social-network">
+                      <option value="Instagram">
+                        Instagram (Reels, Carrusel, Post)
+                      </option>
+                      <option value="Facebook">
+                        Facebook (Video, Álbum/Carrusel, Post con link)
+                      </option>
+                      <option value="TikTok">
+                        TikTok (Video vertical 9:16, Storytelling)
+                      </option>
+                      <option value="X">
+                        X / Twitter (Hilo estratégico, Post corto + visual)
+                      </option>
+                      <option value="LinkedIn">
+                        LinkedIn (Carrusel PDF, Video autoridad, Post B2B)
+                      </option>
+                    </select>
+                  </div>
+
+                  <!-- FORMATO DE CONTENIDO O RECOMENDACIÓN GEMINI -->
+                  <div class="form-group">
+                    <label for="content-format">Formato de contenido</label>
+                    <select id="content-format">
+                      <option value="gemini-auto">
+                        ✨ Que Gemini recomiende qué hacer según la red
+                      </option>
+                      <option value="reel-video">
+                        🎬 Video / Reel con Influencer IA
+                      </option>
+                      <option value="carrusel">
+                        📑 Carrusel / Hilo educativo o comercial
+                      </option>
+                      <option value="post-ig">
+                        🖼️ Post único (Imagen / Pieza gráfica + Copy)
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="form-group" id="avatar-mode-group">
+                    <label for="avatar-mode"
+                      >Protagonista / Estilo visual</label
+                    >
+                    <select id="avatar-mode">
+                      <option value="persona-dueno">
+                        Persona — Rostro del dueño(a)
+                      </option>
+                      <option value="persona-nosotras">
+                        Persona — Rostro de nosotras (Impaktux)
+                      </option>
+                      <option value="persona-ia">
+                        Persona — Influencer IA desde cero
+                      </option>
+                      <option value="animal">
+                        Animal representativo de la empresa
+                      </option>
+                    </select>
+                  </div>
+
+                  <div class="form-group" id="video-tool-group">
+                    <label for="video-tool">App generadora destino</label>
+                    <select id="video-tool">
+                      <option value="HeyGen (Avatar & Lip-Sync)">
+                        HeyGen (Avatar & Lip-Sync)
+                      </option>
+                      <option value="Dreamina / Seedance (Video & Motion)">
+                        Dreamina / Seedance (Video & Motion)
+                      </option>
+                      <option value="Kling AI / Runway Gen-3">
+                        Kling AI / Runway Gen-3
+                      </option>
+                      <option
+                        value="Nano Banana / Midjourney (Carrusel y Post)"
+                      >
+                        Nano Banana / Midjourney (Carrusel y Post)
+                      </option>
+                    </select>
+                  </div>
+                </div>
+
+                <div class="form-group hidden" id="animal-detail-group">
+                  <label for="animal-desc"
+                    >Describe el animal representativo</label
+                  >
+                  <input
+                    type="text"
+                    id="animal-desc"
+                    placeholder="Ej. Un bulldog francés con gafas y delantal"
+                  />
+                </div>
+
+                <div class="form-group">
+                  <label for="user-instruction"
+                    >Objetivo, oferta o promoción a comunicar</label
+                  >
+                  <textarea
+                    id="user-instruction"
+                    rows="2"
+                    placeholder="Ej. Envío gratis en Bogotá hoy, 100% artesanal y sin conservantes..."
+                    required
+                  ></textarea>
+                </div>
+
+                <div class="brief-footer">
+                  <input
+                    type="url"
+                    id="n8n-webhook-input"
+                    placeholder="URL Webhook n8n (ej. https://.../webhook/impaktux-admin)"
+                  />
+                  <button type="submit" class="btn btn-coral">
+                    Ejecutar Agente IA
+                  </button>
+                </div>
+              </form>
+
+              <!-- Tarjeta de resultado -->
+              <div class="agent-result-card" id="agent-result-card">
+                <div class="result-meta">
+                  <span class="agent-tag" id="res-badge">Agente Impaktux</span>
+                  <h3 id="res-title">Prompt y estrategia listos</h3>
+                  <p class="res-subtitle" id="res-subtitle">
+                    Elige la red social y completa el brief o deja que Gemini
+                    recomiende el mejor formato.
+                  </p>
+                </div>
+
+                <div class="prompt-box">
+                  <div class="prompt-box-header">
+                    <span id="prompt-box-label">Prompt & Estructura</span>
+                    <div class="prompt-actions">
+                      <button
+                        type="button"
+                        id="copy-prompt-btn"
+                        class="btn-mini"
+                      >
+                        Copiar todo
+                      </button>
+                      <button
+                        type="button"
+                        id="send-n8n-btn"
+                        class="btn-mini btn-mini-violet"
+                      >
+                        Enviar a n8n
+                      </button>
+                    </div>
+                  </div>
+                  <p id="res-prompt-body" class="prompt-text">
+                    Aquí aparecerá la recomendación estratégica de Gemini según
+                    la red social elegida, el prompt visual/video adaptado al
+                    formato (Reel, Carrusel/Hilo o Post) y el copy listo para
+                    publicar.
+                  </p>
+                </div>
+
+                <p class="status-msg" id="n8n-feedback"></p>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- SUB-VISTA B: BIBLIOTECA -->
+        <div class="subtab-panel hidden" id="subtab-biblioteca">
+          <div class="library-grid" id="library-grid"></div>
+        </div>
+
+        <!-- SUB-VISTA C: ESTILO DE REDES -->
+        <div class="subtab-panel hidden" id="subtab-estilo">
+          <div class="editor-card">
+            <h3>Guía de Estilo & Reglas del Influencer IA</h3>
+            <p class="muted">
+              Estas reglas se envían automáticamente dentro del contexto del
+              Agente en n8n:
+            </p>
+            <div class="form-group">
+              <label for="brand-voice">Tono de voz y estética</label>
+              <textarea id="brand-voice" rows="4">
+Estética cálida, cercana y humana. Gancho visual en los primeros 3 segundos. Si el emprendimiento solicita un animal representativo, usar mascota de marca; de lo contrario, usar siempre una persona (rostro del dueño, del equipo Impaktux o influencer humano).</textarea
+              >
+            </div>
+            <button type="button" id="save-style-btn" class="btn btn-coral">
+              Guardar configuración de estilo
+            </button>
+            <span class="status-msg" id="style-status"></span>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <script src="panel.js"></script>
+  </body>
+</html>

@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Acceso administrador · Impaktux</title><meta name="robots" content="noindex">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Outfit:wght@700;800&family=Inter:wght@400;600&display=swap">
+<link rel="stylesheet" href="admin.css"></head>
+<body class="login">
+<form id="f" novalidate>
+  <img src="../assets/logo-white.png" alt="Impaktux" width="150" height="35">
+  <h1>Acceso administrador</h1>
+  <label>Usuario<input name="user" autocomplete="username" required autofocus></label>
+  <label>Contraseña<input name="password" type="password" autocomplete="current-password" required></label>
+  <button class="btn" type="submit">Entrar</button>
+  <p class="err" id="err" role="alert"></p>
+</form>
+<script>
+document.getElementById('f').addEventListener('submit',async e=>{
+  e.preventDefault();const f=e.target,err=document.getElementById('err'),b=f.querySelector('button');err.textContent='';b.disabled=true;
+  try{
+    const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({user:f.user.value,password:f.password.value})});
+    const j=await r.json();
+    if(r.ok)location.href='/admin/panel.html';else err.textContent=j.error||'No se pudo entrar.';
+  }catch{err.textContent='No hay conexión con el servidor. ¿Corriste "node server.js"?'}
+  b.disabled=false;
+});
+</script></body></html>

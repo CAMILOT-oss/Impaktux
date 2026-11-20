@@ -1,0 +1,372 @@
+.admin-body {
+  background-color: #f6f3ee;
+  color: var(--impact-ink);
+  min-height: 100vh;
+}
+
+.hidden {
+  display: none !important;
+}
+
+/* HEADER SUPERIOR */
+.admin-header {
+  background: var(--white);
+  border-bottom: 1px solid rgba(21, 19, 43, 0.1);
+  padding-top: 1rem;
+}
+
+.header-top-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-bottom: 1rem;
+}
+
+.brand-area {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+
+.admin-brand {
+  font-size: 1.5rem;
+  font-weight: 800;
+  letter-spacing: -0.04em;
+  color: var(--impact-ink);
+  text-decoration: none;
+}
+
+.session-badge {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: #1f7a4c;
+  background: #e6f6ee;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-pill);
+}
+
+.top-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+}
+
+.btn-top-link {
+  text-decoration: none;
+  font-size: 0.86rem;
+  font-weight: 700;
+  color: var(--strategic-plum);
+  background: var(--lilac-100);
+  padding: 0.45rem 1rem;
+  border-radius: var(--radius-pill);
+  transition: var(--transition);
+}
+
+.btn-top-link:hover {
+  background: var(--action-violet);
+  color: var(--white);
+}
+
+.btn-top-logout {
+  background: none;
+  border: 1px solid rgba(21, 19, 43, 0.2);
+  padding: 0.42rem 0.95rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* PESTAÑAS PRINCIPALES (Contenido | Versiones | Agente) */
+.main-tabs {
+  display: inline-flex;
+  background: #ebe6de;
+  padding: 0.3rem;
+  border-radius: 12px;
+  gap: 0.25rem;
+  margin-bottom: 1rem;
+}
+
+.main-tab {
+  background: transparent;
+  border: none;
+  padding: 0.5rem 1.15rem;
+  border-radius: 9px;
+  font-size: 0.88rem;
+  font-weight: 600;
+  color: var(--grey-500);
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.main-tab.active {
+  background: var(--impact-ink);
+  color: var(--white);
+}
+
+/* CONTENEDOR PRINCIPAL */
+.admin-main {
+  padding: 2rem 0 4rem;
+}
+
+.section-heading {
+  margin-bottom: 1.5rem;
+}
+
+.section-heading h1 {
+  font-size: 2rem;
+  font-weight: 800;
+  margin-bottom: 0.35rem;
+}
+
+.section-heading p {
+  color: var(--grey-500);
+  font-size: 0.95rem;
+}
+
+/* SUB-PESTAÑAS DEL AGENTE (Chat | Biblioteca | Estilo de redes) */
+.sub-tabs {
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.sub-tab {
+  background: #e9e4dc;
+  border: none;
+  padding: 0.4rem 0.95rem;
+  border-radius: 8px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--impact-ink);
+  cursor: pointer;
+}
+
+.sub-tab.active {
+  background: var(--action-violet);
+  color: var(--white);
+}
+
+.sub-title {
+  font-size: 1.45rem;
+  font-weight: 700;
+  margin-bottom: 1rem;
+}
+
+/* WORKSPACE DE 2 COLUMNAS (HISTORIAL + AGENTE) */
+.agent-workspace {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 1.5rem;
+  align-items: start;
+}
+
+.history-sidebar {
+  background: var(--white);
+  border: 1px solid rgba(21, 19, 43, 0.1);
+  border-radius: 16px;
+  padding: 1.25rem;
+}
+
+.sidebar-top h3 {
+  font-size: 1rem;
+  margin-bottom: 0.75rem;
+}
+
+.btn-new-chat {
+  width: 100%;
+  padding: 0.6rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid rgba(21, 19, 43, 0.25);
+  background: var(--white);
+  font-weight: 600;
+  font-size: 0.84rem;
+  cursor: pointer;
+  margin-bottom: 1rem;
+}
+
+.btn-new-chat:hover {
+  background: var(--lilac-100);
+}
+
+.chat-history-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.55rem;
+}
+
+.chat-item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  border-radius: 10px;
+  background: #f8f6f2;
+  cursor: pointer;
+  border: 1px solid transparent;
+}
+
+.chat-item.active {
+  background: var(--lilac-100);
+  border-color: var(--action-violet);
+}
+
+.chat-item-title {
+  font-size: 0.82rem;
+  font-weight: 600;
+  line-height: 1.3;
+  color: var(--impact-ink);
+}
+
+.chat-del-btn {
+  background: none;
+  border: none;
+  color: var(--grey-500);
+  font-size: 0.75rem;
+  cursor: pointer;
+}
+
+.chat-del-btn:hover {
+  color: #d64550;
+}
+
+/* CANVAS DERECHO DEL AGENTE */
+.brief-compact,
+.agent-result-card,
+.editor-card,
+.versions-card {
+  background: var(--white);
+  border: 1px solid rgba(21, 19, 43, 0.1);
+  border-radius: 16px;
+  padding: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.brief-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 0.85rem;
+}
+
+.brief-footer {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+}
+
+.brief-footer input {
+  flex: 1;
+}
+
+.agent-tag {
+  display: inline-block;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--action-violet);
+  margin-bottom: 0.25rem;
+}
+
+.result-meta h3 {
+  font-size: 1.3rem;
+  font-weight: 800;
+}
+
+.res-subtitle {
+  font-size: 0.86rem;
+  color: var(--grey-500);
+  margin-bottom: 1rem;
+}
+
+.prompt-box {
+  background: #faf8f5;
+  border: 1px solid rgba(21, 19, 43, 0.12);
+  border-radius: 12px;
+  padding: 1rem 1.15rem;
+}
+
+.prompt-box-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 0.6rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--grey-500);
+}
+
+.prompt-actions {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.btn-mini {
+  background: var(--emotion-coral);
+  color: var(--white);
+  border: none;
+  padding: 0.32rem 0.8rem;
+  border-radius: var(--radius-pill);
+  font-size: 0.76rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.btn-mini-violet {
+  background: var(--action-violet);
+}
+
+.prompt-text {
+  font-size: 0.92rem;
+  line-height: 1.65;
+  color: var(--impact-ink);
+  white-space: pre-wrap;
+}
+
+/* TABLA DE VERSIONES & EDITOR DE CONTENIDO */
+.content-editor-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.5rem;
+}
+
+.editor-actions {
+  display: flex;
+  gap: 0.75rem;
+  flex-wrap: wrap;
+}
+
+.versions-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88rem;
+}
+
+.versions-table th,
+.versions-table td {
+  text-align: left;
+  padding: 0.85rem;
+  border-bottom: 1px solid rgba(21, 19, 43, 0.08);
+}
+
+.library-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+  gap: 1.1rem;
+}
+
+.status-msg {
+  margin-top: 0.75rem;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: var(--action-violet);
+}
+
+@media (max-width: 900px) {
+  .agent-workspace,
+  .brief-grid,
+  .content-editor-grid,
+  .brief-footer {
+    grid-template-columns: 1fr;
+    flex-direction: column;
+  }
+}

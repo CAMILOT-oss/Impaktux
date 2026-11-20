@@ -1,0 +1,70 @@
+{
+  "diagnostico": "PANADERIAEJEMPLO opera en un entorno hiperlocal de barrio en Bogotá con un presupuesto muy reducido (100.000 COP/mes). El reto principal es generar reconocimiento cotidiano y antojo visual inmediato sin depender de grandes pautas publicitarias, aprovechando la cercanía barrial y los horarios clave de consumo (desayuno y onces).",
+  "opciones": [
+    {
+      "canal": "Instagram Reels",
+      "formato": "Video corto con avatar animado",
+      "puntaje": 9,
+      "por_que": "Maximiza el alcance orgánico sin costo de pauta, humaniza la marca mediante el zorro panadero y genera alta retención en el público local."
+    },
+    {
+      "canal": "Meta Ads (Instagram/Facebook)",
+      "formato": "Anuncio segmentado por radio de 1 km",
+      "puntaje": 8,
+      "por_que": "Permite invertir los 100.000 COP mensuales directamente en personas que viven o trabajan a pocas cuadras de la panadería, asegurando tráfico real a la tienda."
+    },
+    {
+      "canal": "Instagram Stories",
+      "formato": "Historias interactivas (encuestas y avisos de pan caliente)",
+      "puntaje": 7,
+      "por_que": "Mantiene conectados a los clientes frecuentes con los horarios de horneado, aunque no atrae a vecinos nuevos de forma masiva."
+    },
+    {
+      "canal": "Instagram Feed",
+      "formato": "Carrusel fotográfico de productos y precios",
+      "puntaje": 6,
+      "por_que": "Informa con claridad la oferta y precios populares, pero tiene menor viralidad y enganche emocional frente al formato video."
+    }
+  ],
+  "recomendada": "Instagram Reels con avatar animado, combinando humor barrial y aviso de pan recién salido del horno para dinamizar las visitas a las horas de la tarde.",
+  "personaje": {
+    "tipo": "animal",
+    "nombre_sugerido": "Lorenzo el Zorro Panadero",
+    "descripcion": "Un zorro antropomórfico amigable, carismático y madrugador, vestido con delantal de lino blanco y gorro tradicional de panadero. Tiene pelaje naranja cálido, ojos expresivos y sonrisa acogedora.",
+    "razon": "El zorro representa la astucia para reconocer los mejores ingredientes y la mejor masa, rompiendo la monotonía visual del sector con una figura tierna y memorable para las familias del barrio."
+  },
+  "prompt_influencer": "Anthropomorphic friendly red fox baker, waist-up portrait, wearing a clean white baker apron and a small traditional chef toque, warm and approachable expression, holding a warm baguette, cozy Bogotá neighborhood bakery interior background with shelves of rustic breads, warm golden-hour indoor lighting, cinematic photorealistic style, 8k resolution, vertical 9:16 aspect ratio.",
+  "prompt_video": "Crea un video vertical en relación 9:16 con Lorenzo el Zorro Panadero en el mostrador de una panadería bogotana acogedora. Lorenzo habla directo a la cámara con voz cálida, tono enérgico y bogotano cercano (rolo amable). Gestos vivos mostrando una bandeja humeante. Duración total: 25 segundos. Guion exacto incluido.",
+  "guion": "¿A usted también le da ese frío en Bogotá a las cuatro de la tarde que solo se quita con pan caliente? ¡Pille pues! En PANADERIAEJEMPLO ya salió la tanda de pan blandito, almojábanas y pan de bono crocante para las onces. No se quede con el antojo: caiga ya a nuestro local en el barrio y acompáñelo con un buen chocolate. ¡Lo esperamos calientito!",
+  "caption": "¡El frío de Bogotá no perdona, pero nuestro pan recién horneado sí! 🥖☕ Lorenzo ya sacó la tanda de las onces del horno. Caiga a PANADERIAEJEMPLO y llévese el pan más fresco del barrio. ¿Team pan blandito o team pan rollo? Los leemos en comentarios 👇",
+  "hashtags": [
+    "#Bogota",
+    "#PanaderiaBogota",
+    "#PanRecienHorneado",
+    "#OncesBogotanas",
+    "#PanDeBarrio",
+    "#AntojoBogotano"
+  ],
+  "heygen": {
+    "formato": "9:16",
+    "duracion_seg": 25,
+    "avatar_fuente": "mascota",
+    "notas": "Generar primero la imagen base del zorro panadero en Midjourney o similar, animar movimientos labiales y gestos en HeyGen Photo Avatar con voz en español neutro o acento colombiano masculino cálido."
+  },
+  "meta": {
+    "creado": "2026-11-19T22:43:02.987Z",
+    "modo": "gemini",
+    "brief": {
+      "nombre": "PANADERIAEJEMPLO",
+      "sector": "Panaderia",
+      "descripcion": "Vende productos de panaderia",
+      "publico": "Gente del barrio",
+      "ciudad": "Bogota D.C",
+      "tono": "cercano",
+      "presupuesto": "100.000 COP/mes",
+      "mascota": "animal",
+      "animal": "zorro",
+      "rostro": "generado"
+    }
+  }
+}
