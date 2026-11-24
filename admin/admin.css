@@ -370,3 +370,115 @@
     flex-direction: column;
   }
 }
+
+/* =========================================================
+   LOGIN ADMIN
+   ========================================================= */
+body.login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+  background:
+    radial-gradient(
+      circle at 15% 10%,
+      rgba(255, 107, 95, 0.12),
+      transparent 40%
+    ),
+    radial-gradient(
+      circle at 85% 90%,
+      rgba(104, 71, 216, 0.12),
+      transparent 40%
+    ),
+    var(--warm-cream);
+}
+
+body.login form {
+  width: min(420px, 100%);
+  background: var(--white);
+  border: 1px solid rgba(21, 19, 43, 0.08);
+  border-radius: var(--radius-lg);
+  padding: 2.5rem 2.25rem 2.25rem;
+  box-shadow: 0 24px 60px rgba(48, 36, 94, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 1.1rem;
+}
+
+body.login .login-logo {
+  display: block;
+  height: 44px;
+  width: auto;
+  margin: 0 auto 0.25rem;
+}
+
+body.login h1 {
+  font-size: 1.35rem;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  text-align: center;
+  color: var(--impact-ink);
+  margin-bottom: 0.25rem;
+}
+
+body.login label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: var(--impact-ink);
+}
+
+body.login input {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 400;
+  color: var(--impact-ink);
+  background: var(--white);
+  border: 1px solid rgba(21, 19, 43, 0.15);
+  border-radius: 14px;
+  padding: 0.8rem 1rem;
+  outline: none;
+  transition: var(--transition);
+}
+
+body.login input:focus {
+  border-color: var(--action-violet);
+  box-shadow: 0 0 0 4px rgba(104, 71, 216, 0.15);
+}
+
+body.login .btn {
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: var(--white);
+  background: var(--emotion-coral);
+  border: none;
+  border-radius: var(--radius-pill);
+  padding: 0.85rem 1.5rem;
+  margin-top: 0.4rem;
+  cursor: pointer;
+  box-shadow: 0 4px 14px rgba(255, 107, 95, 0.35);
+  transition: var(--transition);
+}
+
+body.login .btn:hover:not(:disabled) {
+  background: #ff5547;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 18px rgba(255, 107, 95, 0.5);
+}
+
+body.login .btn:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+body.login .err {
+  min-height: 1.2em;
+  text-align: center;
+  font-size: 0.84rem;
+  font-weight: 600;
+  color: #c0362c;
+}
