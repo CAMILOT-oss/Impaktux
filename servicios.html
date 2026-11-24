@@ -1,0 +1,482 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Servicios y Planes 360° — Impaktux</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="apple-navbar">
+      <nav class="container apple-nav-grid" aria-label="Navegación principal">
+        <!-- Enlaces izquierda -->
+        <ul class="nav-side nav-left">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+        </ul>
+
+        <!-- Logo centrado en la mitad -->
+        <a
+          href="index.html"
+          class="nav-center-logo"
+          aria-label="Impaktux Inicio"
+        >
+          <span class="wordmark-apple">impaktux</span>
+        </a>
+
+        <!-- Enlaces derecha + Botón llamativo de cotización -->
+        <div class="nav-right-wrap">
+          <ul class="nav-side nav-right">
+            <li><a href="portafolio.html">Portafolio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+          </ul>
+          <a href="contacto.html" class="btn-nav-cotizar">Cotizar proyecto</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="apple-hero-section">
+      <div class="container apple-hero-content">
+        <span class="label-tag">QUÉ HACEMOS</span>
+        <h1>Nuestros 5 servicios clave</h1>
+        <p class="apple-hero-sub">
+          Integramos comunicación digital, experiencia de usuario, identidad de
+          marca, eventos y sistemas CRM para que tu negocio crezca de forma
+          coordinada.
+        </p>
+      </div>
+    </section>
+
+    <!-- PESTAÑAS INTERACTIVAS DE LOS 5 SERVICIOS -->
+    <section class="section-dark" id="servicios">
+      <div class="container">
+        <div class="service-tabs" role="tablist">
+          <button
+            type="button"
+            class="tab-btn active"
+            data-service="redes"
+            role="tab"
+          >
+            Gestión Redes Sociales
+          </button>
+          <button type="button" class="tab-btn" data-service="ux" role="tab">
+            Diseño UX/UI
+          </button>
+          <button type="button" class="tab-btn" data-service="marca" role="tab">
+            Diseño Gráfico
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            data-service="eventos"
+            role="tab"
+          >
+            Organización de Eventos
+          </button>
+          <button
+            type="button"
+            class="tab-btn"
+            data-service="automatizacion"
+            role="tab"
+          >
+            Sistemas Automatizados
+          </button>
+        </div>
+
+        <div class="service-panel" id="service-panel"></div>
+      </div>
+    </section>
+
+    <!-- NUESTROS PLANES 360° (SPARK, FLOW, PULSE, ORBIT) -->
+    <section class="section-cream" id="planes">
+      <div class="container">
+        <div style="text-align: center; max-width: 720px; margin: 0 auto 3rem">
+          <span class="label-tag">NUESTROS PLANES 360°</span>
+          <h2
+            style="
+              font-size: clamp(1.9rem, 4vw, 2.75rem);
+              font-weight: 800;
+              line-height: 1.15;
+              margin-bottom: 0.75rem;
+            "
+          >
+            Una estrategia completa, todos los servicios, un solo objetivo: Tu
+            Crecimiento
+          </h2>
+          <p style="color: var(--grey-500)">
+            Integramos nuestros 5 servicios clave en niveles adaptados a la
+            etapa de tu negocio.
+          </p>
+        </div>
+
+        <div
+          class="portfolio-grid"
+          style="grid-template-columns: repeat(auto-fit, minmax(250px, 1fr))"
+        >
+          <!-- PLAN SPARK -->
+          <article
+            class="project-card"
+            style="
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+            "
+          >
+            <div>
+              <div class="project-badge">IDEAL PARA EMPEZAR</div>
+              <h3>PLAN SPARK</h3>
+              <p>
+                Para emprendedores y negocios que necesitan establecer una base
+                coherente para su marca y su presencia digital.
+              </p>
+              <ul
+                class="service-list"
+                style="color: var(--impact-ink); margin-bottom: 1.5rem"
+              >
+                <li style="color: var(--impact-ink)">
+                  Diagnóstico inicial y recomendaciones
+                </li>
+                <li style="color: var(--impact-ink)">
+                  Estrategia básica de comunicación
+                </li>
+                <li style="color: var(--impact-ink)">
+                  Contenido para redes sociales
+                </li>
+                <li style="color: var(--impact-ink)">
+                  Revisión de oportunidades de mejora digital
+                </li>
+                <li style="color: var(--impact-ink)">
+                  Mapeo inicial del proceso comercial
+                </li>
+              </ul>
+            </div>
+            <div
+              style="
+                border-top: 1px solid rgba(21, 19, 43, 0.08);
+                padding-top: 1rem;
+              "
+            >
+              <strong
+                style="
+                  display: block;
+                  font-size: 1.15rem;
+                  margin-bottom: 0.75rem;
+                "
+                >$1.800.000 COP/mes</strong
+              >
+              <a href="contacto.html" class="btn btn-coral btn-block"
+                >Elegir Plan Spark</a
+              >
+            </div>
+          </article>
+
+          <!-- PLAN FLOW -->
+          <article
+            class="project-card"
+            style="
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+            "
+          >
+            <div>
+              <div class="project-badge">IDEAL PARA HACER CRECER</div>
+              <h3>PLAN FLOW</h3>
+              <p>
+                Para negocios que buscan coordinar su comunicación con una
+                experiencia digital y un proceso de seguimiento comercial.
+              </p>
+              <ul class="service-list" style="margin-bottom: 1.5rem">
+                <li style="color: var(--impact-ink)">
+                  Estrategia y producción de contenido
+                </li>
+                <li style="color: var(--impact-ink)">
+                  Diseño de una landing page o flujo digital
+                </li>
+                <li style="color: var(--impact-ink)">
+                  Configuración de un flujo comercial básico
+                </li>
+                <li style="color: var(--impact-ink)">
+                  Concepto preliminar para experiencia de marca
+                </li>
+                <li style="color: var(--impact-ink)">
+                  Revisión de resultados y mejoras
+                </li>
+              </ul>
+            </div>
+            <div
+              style="
+                border-top: 1px solid rgba(21, 19, 43, 0.08);
+                padding-top: 1rem;
+              "
+            >
+              <strong
+                style="
+                  display: block;
+                  font-size: 1.15rem;
+                  margin-bottom: 0.75rem;
+                "
+                >$3.500.000 COP/mes</strong
+              >
+              <a href="contacto.html" class="btn btn-coral btn-block"
+                >Elegir Plan Flow</a
+              >
+            </div>
+          </article>
+
+          <!-- PLAN PULSE -->
+          <article
+            class="project-card"
+            style="
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+              border-color: var(--emotion-coral);
+            "
+          >
+            <div>
+              <div
+                class="project-badge"
+                style="
+                  background: rgba(255, 107, 95, 0.14);
+                  color: var(--emotion-coral);
+                "
+              >
+                TRANSFORMA TU NEGOCIO
+              </div>
+              <h3>PLAN PULSE</h3>
+              <p>
+                Para empresas que necesitan una estrategia coordinada entre su
+                comunicación, sus experiencias digitales y procesos comerciales.
+              </p>
+              <ul class="service-list" style="margin-bottom: 1.5rem">
+                <li style="color: var(--impact-ink)">
+                  Dirección creativa y coherencia de marca
+                </li>
+                <li style="color: var(--impact-ink)">
+                  Estrategia y producción de contenido
+                </li>
+                <li style="color: var(--impact-ink)">
+                  Diseño de experiencia digital prioritaria
+                </li>
+                <li style="color: var(--impact-ink)">
+                  Implementación de flujo principal de CRM
+                </li>
+                <li style="color: var(--impact-ink)">
+                  Conceptualización de activación o evento
+                </li>
+              </ul>
+            </div>
+            <div
+              style="
+                border-top: 1px solid rgba(21, 19, 43, 0.08);
+                padding-top: 1rem;
+              "
+            >
+              <strong
+                style="
+                  display: block;
+                  font-size: 1.15rem;
+                  margin-bottom: 0.75rem;
+                "
+                >$5.500.000 COP/mes</strong
+              >
+              <a href="contacto.html" class="btn btn-coral btn-block"
+                >Elegir Plan Pulse</a
+              >
+            </div>
+          </article>
+
+          <!-- PLAN ORBIT -->
+          <article
+            class="project-card"
+            style="
+              display: flex;
+              flex-direction: column;
+              justify-content: space-between;
+            "
+          >
+            <div>
+              <div class="project-badge">ECOSISTEMA PARA TU NEGOCIO</div>
+              <h3>PLAN ORBIT</h3>
+              <p>
+                Para organizaciones que buscan acompañamiento integral con todas
+                las especialidades coordinadas alrededor de objetivos de
+                negocio.
+              </p>
+              <ul class="service-list" style="margin-bottom: 1.5rem">
+                <li style="color: var(--impact-ink)">
+                  Dirección estratégica de marca
+                </li>
+                <li style="color: var(--impact-ink)">
+                  Gestión de contenido y pauta digital
+                </li>
+                <li style="color: var(--impact-ink)">
+                  Diseño UX/UI evolutivo prioritario
+                </li>
+                <li style="color: var(--impact-ink)">
+                  CRM y automatizaciones comerciales
+                </li>
+                <li style="color: var(--impact-ink)">
+                  Planeación de eventos y hoja de ruta
+                </li>
+              </ul>
+            </div>
+            <div
+              style="
+                border-top: 1px solid rgba(21, 19, 43, 0.08);
+                padding-top: 1rem;
+              "
+            >
+              <strong
+                style="
+                  display: block;
+                  font-size: 1.15rem;
+                  margin-bottom: 0.75rem;
+                "
+                >$8.500.000 COP/mes</strong
+              >
+              <a href="contacto.html" class="btn btn-coral btn-block"
+                >Elegir Plan Orbit</a
+              >
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- COLUMNA 1: MARCA Y REDES SOCIALES -->
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">impaktux</a>
+            <p>
+              Un solo propósito. Generar impacto. Agencia de marketing 360° en
+              Bogotá, Colombia.
+            </p>
+            <div class="footer-socials" aria-label="Redes sociales de Impaktux">
+              <!-- Instagram -->
+              <a
+                href="https://www.instagram.com/impaktux?utm_source=ig_web_button_share_sheet&dlrf=ZDNlZDc0MzIxNw%3D%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram de Impaktux"
+                title="Instagram"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path
+                    d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                  ></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <!-- Facebook -->
+              <a
+                href="https://www.facebook.com/people/Impaktux/61574432050828/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook de Impaktux"
+                title="Facebook"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                  ></path>
+                </svg>
+              </a>
+              <!-- Behance -->
+              <a
+                href="https://www.behance.net/impaktux?tracking_source=search_projects%7Cimpaktux"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Behance de Impaktux"
+                title="Behance"
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- COLUMNA 2: CONTACTO DIRECTO -->
+          <div class="footer-col">
+            <h4>Hablemos</h4>
+            <ul>
+              <li>
+                <a
+                  href="https://wa.me/573102010967"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp: +57 310 201 0967
+                </a>
+              </li>
+              <li>
+                <a href="mailto:impaktux@gmail.com">impaktux@gmail.com</a>
+              </li>
+              <li>
+                <a href="contacto.html">Formulario de cotización →</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- COLUMNA 3: ACCESOS RÁPIDOS -->
+          <div class="footer-col">
+            <h4>Soluciones</h4>
+            <ul>
+              <li><a href="servicios.html#servicios">Servicios 360°</a></li>
+              <li>
+                <a href="servicios.html#planes"
+                  >Planes Spark, Flow, Pulse & Orbit</a
+                >
+              </li>
+              <li><a href="portafolio.html">Marcas que conectan</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- BARRA LEGAL INFERIOR -->
+        <div class="footer-bottom">
+          <span>© 2026 Impaktux · Todos los derechos reservados.</span>
+          <a href="/admin" class="admin-footer-link">Acceso Admin</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="scripts/scripts.js"></script>
+  </body>
+</html>

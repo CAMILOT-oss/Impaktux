@@ -1,0 +1,294 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Portafolio — Impaktux</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="apple-navbar">
+      <nav class="container apple-nav-grid" aria-label="Navegación principal">
+        <!-- Enlaces izquierda -->
+        <ul class="nav-side nav-left">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+        </ul>
+
+        <!-- Logo centrado en la mitad -->
+        <a
+          href="index.html"
+          class="nav-center-logo"
+          aria-label="Impaktux Inicio"
+        >
+          <span class="wordmark-apple">impaktux</span>
+        </a>
+
+        <!-- Enlaces derecha + Botón llamativo de cotización -->
+        <div class="nav-right-wrap">
+          <ul class="nav-side nav-right">
+            <li><a href="portafolio.html">Portafolio</a></li>
+            <li><a href="nosotros.html">Nosotros</a></li>
+          </ul>
+          <a href="contacto.html" class="btn-nav-cotizar">Cotizar proyecto</a>
+        </div>
+      </nav>
+    </header>
+
+    <section class="apple-hero-section">
+      <div class="container apple-hero-content">
+        <span class="label-tag">PORTAFOLIO 2026</span>
+        <h1>Marcas que conectan y experiencias que transforman</h1>
+        <p class="apple-hero-sub">
+          Proyectos reales de gestión de redes, diseño UX/UI, identidad visual,
+          activaciones y sistemas CRM desarrollados por Impaktux.
+        </p>
+      </div>
+    </section>
+
+    <section class="section-cream" id="portafolio" style="padding-top: 2rem">
+      <div class="container">
+        <div class="filter-bar">
+          <button type="button" class="filter-btn active" data-filter="todos">
+            Todos
+          </button>
+          <button type="button" class="filter-btn" data-filter="redes">
+            Redes Sociales
+          </button>
+          <button type="button" class="filter-btn" data-filter="ux">
+            Diseño UX/UI
+          </button>
+          <button type="button" class="filter-btn" data-filter="marca">
+            Diseño Gráfico
+          </button>
+          <button type="button" class="filter-btn" data-filter="eventos">
+            Eventos
+          </button>
+          <button type="button" class="filter-btn" data-filter="crm">
+            CRM & Automatización
+          </button>
+        </div>
+
+        <div class="portfolio-grid">
+          <article class="project-card" data-category="redes">
+            <div class="project-badge">GESTIÓN REDES SOCIALES</div>
+            <h3>Papa a la Lata</h3>
+            <p>
+              Estrategia de contenido, conceptualización creativa de campañas de
+              temporada y diseño visual para empresa familiar 100% colombiana
+              con más de 20 años de trayectoria.
+            </p>
+            <div class="project-metrics">
+              <span>+4.280 seguidores</span>
+              <span>Comunidad activa</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="ux">
+            <div class="project-badge">DISEÑO UX/UI & WEB</div>
+            <h3>AAA Gas Natural & Apps Móviles</h3>
+            <p>
+              Arquitectura de información, diseño de interfaces web responsivas
+              y flujos móviles intuitivos (formularios de contacto, reservas y
+              experiencia de usuario).
+            </p>
+            <div class="project-metrics">
+              <span>Web & App Mobile</span>
+              <span>Navegación intuitiva</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="eventos">
+            <div class="project-badge">EVENTOS & ACTIVACIONES</div>
+            <h3>Madrid Trucks — La Ruta Nos Une</h3>
+            <p>
+              Planeación integral, identidad visual del evento, diseño de
+              indumentaria, material BTL y acompañamiento operativo para
+              exhibición y encuentro del sector transporte.
+            </p>
+            <div class="project-metrics">
+              <span>Activación presencial</span>
+              <span>Identidad 360°</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="marca">
+            <div class="project-badge">DISEÑO GRÁFICO & MARCA</div>
+            <h3>Asistransport S.A.S & Medalla Motors</h3>
+            <p>
+              Desarrollo de identidad visual, señalética corporativa, piezas
+              comerciales para el 2do Congreso de Mujeres y Transporte y
+              sistemas gráficos unificados.
+            </p>
+            <div class="project-metrics">
+              <span>Manual de marca</span>
+              <span>Material corporativo</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="redes">
+            <div class="project-badge">CONTENIDO & CONVERSIÓN</div>
+            <h3>Hadara Store</h3>
+            <p>
+              Dirección visual minimalista y estrategia de publicaciones para
+              lanzamientos de colección en Instagram orientadas a tráfico y
+              conversión en tienda.
+            </p>
+            <div class="project-metrics">
+              <span>+98% interacción</span>
+              <span>Estética editorial</span>
+            </div>
+          </article>
+
+          <article class="project-card" data-category="crm">
+            <div class="project-badge">SISTEMAS AUTOMATIZADOS</div>
+            <h3>Implementación CRM & Embudos (HighLevel)</h3>
+            <p>
+              Diagnóstico de procesos comerciales, organización de contactos por
+              etapas de venta y configuración de flujos de seguimiento
+              automático para equipos comerciales.
+            </p>
+            <div class="project-metrics">
+              <span>Embudo organizado</span>
+              <span>Seguimiento oportuno</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="container">
+        <div class="footer-grid">
+          <!-- COLUMNA 1: MARCA Y REDES SOCIALES -->
+          <div class="footer-brand">
+            <a href="index.html" class="footer-logo">impaktux</a>
+            <p>
+              Un solo propósito. Generar impacto. Agencia de marketing 360° en
+              Bogotá, Colombia.
+            </p>
+            <div class="footer-socials" aria-label="Redes sociales de Impaktux">
+              <!-- Instagram -->
+              <a
+                href="https://www.instagram.com/impaktux?utm_source=ig_web_button_share_sheet&dlrf=ZDNlZDc0MzIxNw%3D%3D"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Instagram de Impaktux"
+                title="Instagram"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect>
+                  <path
+                    d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"
+                  ></path>
+                  <line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line>
+                </svg>
+              </a>
+              <!-- Facebook -->
+              <a
+                href="https://www.facebook.com/people/Impaktux/61574432050828/"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Facebook de Impaktux"
+                title="Facebook"
+              >
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                >
+                  <path
+                    d="M18 2h-3a5 5 0 0 0-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 0 1 1-1h3z"
+                  ></path>
+                </svg>
+              </a>
+              <!-- Behance -->
+              <a
+                href="https://www.behance.net/impaktux?tracking_source=search_projects%7Cimpaktux"
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label="Behance de Impaktux"
+                title="Behance"
+              >
+                <svg
+                  width="22"
+                  height="22"
+                  viewBox="0 0 24 24"
+                  fill="currentColor"
+                >
+                  <path
+                    d="M22 7h-7v-2h7v2zm1.726 10c-.442 1.297-2.029 3-5.101 3-3.074 0-5.564-1.729-5.564-5.675 0-3.91 2.325-5.92 5.466-5.92 3.082 0 4.964 1.782 5.375 4.426.078.506.109 1.188.095 2.14H15.97c.13 3.211 3.483 3.312 4.588 2.029h3.168zm-7.686-4h4.965c-.105-1.547-1.136-2.219-2.477-2.219-1.466 0-2.277.768-2.488 2.219zm-9.574 6.988H0V5.021h6.953c5.476.081 5.58 5.444 2.72 6.906 3.461 1.26 3.577 8.061-3.207 8.061zM3 11h3.584c2.508 0 2.906-3-.312-3H3v3zm3.391 3H3v3.016h3.341c3.055 0 2.868-3.016.05-3.016z"
+                  />
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- COLUMNA 2: CONTACTO DIRECTO -->
+          <div class="footer-col">
+            <h4>Hablemos</h4>
+            <ul>
+              <li>
+                <a
+                  href="https://wa.me/573102010967"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  WhatsApp: +57 310 201 0967
+                </a>
+              </li>
+              <li>
+                <a href="mailto:impaktux@gmail.com">impaktux@gmail.com</a>
+              </li>
+              <li>
+                <a href="contacto.html">Formulario de cotización →</a>
+              </li>
+            </ul>
+          </div>
+
+          <!-- COLUMNA 3: ACCESOS RÁPIDOS -->
+          <div class="footer-col">
+            <h4>Soluciones</h4>
+            <ul>
+              <li><a href="servicios.html#servicios">Servicios 360°</a></li>
+              <li>
+                <a href="servicios.html#planes"
+                  >Planes Spark, Flow, Pulse & Orbit</a
+                >
+              </li>
+              <li><a href="portafolio.html">Marcas que conectan</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- BARRA LEGAL INFERIOR -->
+        <div class="footer-bottom">
+          <span>© 2026 Impaktux · Todos los derechos reservados.</span>
+          <a href="/admin" class="admin-footer-link">Acceso Admin</a>
+        </div>
+      </div>
+    </footer>
+
+    <script src="scripts/scripts.js"></script>
+  </body>
+</html>
