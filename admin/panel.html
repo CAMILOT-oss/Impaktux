@@ -18,14 +18,7 @@
     <header class="admin-header">
       <div class="container header-top-row">
         <div class="brand-area">
-          <a href="../index.html" class="admin-brand" aria-label="Impaktux"
-            ><img
-              src="../assets/logo-color.png"
-              alt="Impaktux"
-              width="137"
-              height="32"
-              style="height: 32px; width: auto; display: block"
-          /></a>
+          <a href="../index.html" class="admin-brand" aria-label="Impaktux"><img src="../assets/logo-color.png" alt="Impaktux" width="137" height="32" style="height:32px;width:auto;display:block"></a>
           <span class="session-badge">● Sesión verificada</span>
         </div>
         <div class="top-actions">
@@ -67,59 +60,80 @@
         <div class="section-heading">
           <h1>Contenido del sitio web</h1>
           <p>
-            Edita los textos principales de la página y guarda una nueva versión
-            antes de publicar.
+            Edita los servicios, los planes y el portafolio. Al guardar, los
+            cambios se publican en la página y se crea una versión.
           </p>
         </div>
 
-        <form id="content-form" class="content-editor-grid">
-          <div class="editor-card">
-            <h3>Sección Principal (Hero)</h3>
-            <div class="form-group">
-              <label for="cms-hero-title">Título principal</label>
-              <input
-                type="text"
-                id="cms-hero-title"
-                value="Estrategia, creatividad y tecnología que generan impacto real."
-              />
-            </div>
-            <div class="form-group">
-              <label for="cms-hero-sub">Subtítulo</label>
-              <textarea id="cms-hero-sub" rows="3">
-Conectamos marketing 360°, diseño UX/UI y automatización con IA para escalar marcas en Colombia.</textarea
-              >
-            </div>
-          </div>
+        <div class="cms-tabs" role="tablist">
+          <button type="button" class="cms-tab active" data-cms="servicios">
+            Servicios
+          </button>
+          <button type="button" class="cms-tab" data-cms="planes">Planes</button>
+          <button type="button" class="cms-tab" data-cms="portafolio">
+            Portafolio
+          </button>
+        </div>
 
-          <div class="editor-card">
-            <h3>Oferta & Llamado a la Acción</h3>
-            <div class="form-group">
-              <label for="cms-cta-text">Texto del botón principal</label>
-              <input
-                type="text"
-                id="cms-cta-text"
-                value="Solicitar cotización"
-              />
-            </div>
-            <div class="form-group">
-              <label for="cms-whatsapp">WhatsApp de contacto comercial</label>
-              <input type="text" id="cms-whatsapp" value="+57 300 000 0000" />
-            </div>
-            <div class="editor-actions">
-              <button type="submit" class="btn btn-coral">
-                Guardar cambios y crear versión
-              </button>
-              <button
-                type="button"
-                id="sync-content-n8n"
-                class="btn btn-violet"
-              >
-                Publicar vía n8n
-              </button>
-            </div>
-            <p class="status-msg" id="cms-status"></p>
+        <!-- SERVICIOS (pestañas de "Qué hacemos") -->
+        <div class="cms-panel" id="cms-servicios">
+          <div class="cms-bar">
+            <p>
+              Cada servicio aparece como una pestaña en la página Servicios.
+            </p>
+            <button type="button" class="btn-mini btn-mini-violet" data-add="servicios">
+              + Nuevo servicio
+            </button>
           </div>
-        </form>
+          <div class="cms-list" id="cms-list-servicios"></div>
+        </div>
+
+        <!-- PLANES -->
+        <div class="cms-panel hidden" id="cms-planes">
+          <div class="cms-bar">
+            <p>Cada plan aparece como una tarjeta en la sección Planes 360°.</p>
+            <button type="button" class="btn-mini btn-mini-violet" data-add="planes">
+              + Nuevo plan
+            </button>
+          </div>
+          <div class="cms-list" id="cms-list-planes"></div>
+        </div>
+
+        <!-- PORTAFOLIO -->
+        <div class="cms-panel hidden" id="cms-portafolio">
+          <div class="editor-card">
+            <div class="cms-bar">
+              <h3 style="margin: 0">Categorías (filtros)</h3>
+              <button type="button" class="btn-mini btn-mini-violet" data-add="categorias">
+                + Nueva categoría
+              </button>
+            </div>
+            <div id="cms-list-categorias" class="cms-cats"></div>
+          </div>
+          <div class="cms-bar">
+            <p>Cada marca aparece como una tarjeta en la página Portafolio.</p>
+            <button type="button" class="btn-mini btn-mini-violet" data-add="marcas">
+              + Nueva marca
+            </button>
+          </div>
+          <div class="cms-list" id="cms-list-marcas"></div>
+        </div>
+
+        <div class="cms-savebar">
+          <input
+            type="text"
+            id="cms-note"
+            maxlength="120"
+            placeholder="Nota del cambio (opcional)"
+          />
+          <button type="button" id="cms-save" class="btn btn-coral">
+            Guardar y publicar en la página
+          </button>
+          <button type="button" id="cms-reload" class="btn btn-outline">
+            Descartar cambios
+          </button>
+          <p class="status-msg" id="cms-status"></p>
+        </div>
       </section>
 
       <!-- =====================================================

@@ -381,16 +381,8 @@ body.login {
   justify-content: center;
   padding: 1.5rem;
   background:
-    radial-gradient(
-      circle at 15% 10%,
-      rgba(255, 107, 95, 0.12),
-      transparent 40%
-    ),
-    radial-gradient(
-      circle at 85% 90%,
-      rgba(104, 71, 216, 0.12),
-      transparent 40%
-    ),
+    radial-gradient(circle at 15% 10%, rgba(255, 107, 95, 0.12), transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(104, 71, 216, 0.12), transparent 40%),
     var(--warm-cream);
 }
 
@@ -481,4 +473,223 @@ body.login .err {
   font-size: 0.84rem;
   font-weight: 600;
   color: #c0362c;
+}
+
+/* =========================================================
+   EDITOR DE CONTENIDO (Servicios | Planes | Portafolio)
+   ========================================================= */
+.cms-tabs {
+  display: inline-flex;
+  gap: 0.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.cms-tab {
+  background: #e9e4dc;
+  border: none;
+  padding: 0.45rem 1.1rem;
+  border-radius: 8px;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: var(--impact-ink);
+  cursor: pointer;
+}
+
+.cms-tab.active {
+  background: var(--action-violet);
+  color: var(--white);
+}
+
+.cms-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.cms-bar p {
+  color: var(--grey-500);
+  font-size: 0.9rem;
+}
+
+.cms-list {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  margin-bottom: 1.5rem;
+}
+
+.cms-item {
+  background: var(--white);
+  border: 1px solid rgba(21, 19, 43, 0.1);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.cms-item[open] {
+  border-color: var(--action-violet);
+  box-shadow: 0 8px 24px rgba(104, 71, 216, 0.1);
+}
+
+.cms-item summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: 1rem 1.25rem;
+  cursor: pointer;
+  list-style: none;
+  font-weight: 700;
+  font-size: 1rem;
+}
+
+.cms-item summary::-webkit-details-marker {
+  display: none;
+}
+
+.cms-item summary::before {
+  content: "▸";
+  color: var(--action-violet);
+  margin-right: 0.6rem;
+  transition: transform 0.2s;
+}
+
+.cms-item[open] summary::before {
+  transform: rotate(90deg);
+}
+
+.cms-item-title {
+  flex: 1;
+}
+
+.cms-item-actions {
+  display: flex;
+  gap: 0.35rem;
+}
+
+.cms-icon {
+  background: #f1ede6;
+  border: none;
+  border-radius: 999px;
+  min-width: 2rem;
+  height: 2rem;
+  padding: 0 0.7rem;
+  font-family: inherit;
+  font-size: 0.78rem;
+  font-weight: 700;
+  color: var(--impact-ink);
+  cursor: pointer;
+}
+
+.cms-icon:hover:not(:disabled) {
+  background: var(--lilac-100);
+}
+
+.cms-icon:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.cms-del {
+  color: #c0362c;
+}
+
+.cms-del:hover:not(:disabled) {
+  background: #fde7e5;
+}
+
+.cms-item-body {
+  padding: 0.25rem 1.25rem 1.25rem;
+  display: grid;
+  gap: 0.9rem;
+  border-top: 1px solid rgba(21, 19, 43, 0.06);
+}
+
+.cms-item-body .form-group {
+  margin: 0;
+}
+
+.cms-check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cms-check input {
+  width: 1.05rem;
+  height: 1.05rem;
+  accent-color: var(--emotion-coral);
+}
+
+.cms-cats {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  gap: 0.6rem;
+}
+
+.cms-cat {
+  display: flex;
+  gap: 0.4rem;
+  align-items: center;
+}
+
+.cms-cat input {
+  flex: 1;
+  min-width: 0;
+}
+
+.cms-empty {
+  color: var(--grey-500);
+  font-size: 0.9rem;
+  padding: 1rem 0;
+}
+
+.cms-savebar {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(21, 19, 43, 0.1);
+  border-radius: 16px;
+  padding: 0.9rem 1.1rem;
+  box-shadow: 0 -6px 24px rgba(21, 19, 43, 0.08);
+}
+
+.cms-savebar input {
+  flex: 1;
+  min-width: 200px;
+  font-family: inherit;
+  font-size: 0.9rem;
+  color: var(--impact-ink);
+  background: var(--white);
+  border: 1px solid rgba(21, 19, 43, 0.15);
+  border-radius: 14px;
+  padding: 0.75rem 1rem;
+  outline: none;
+}
+
+.cms-savebar input:focus {
+  border-color: var(--action-violet);
+  box-shadow: 0 0 0 4px rgba(104, 71, 216, 0.15);
+}
+
+.cms-savebar .status-msg {
+  margin: 0;
+  flex-basis: 100%;
+}
+
+@media (max-width: 700px) {
+  .cms-bar {
+    flex-direction: column;
+    align-items: flex-start;
+  }
 }

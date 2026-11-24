@@ -41,91 +41,410 @@ if (logoutBtn) {
 }
 
 // =========================================================
-// 2. GESTIÓN DE CONTENIDO Y CONTROL DE VERSIONES
+// 2. GESTIÓN DE CONTENIDO (servicios, planes y portafolio) Y VERSIONES
+//    Todo se guarda en el servidor (data/site.json) y se publica en la página.
 // =========================================================
-const VERSIONS_KEY = "impaktux_site_versions";
+const esc = (v) =>
+  String(v == null ? "" : v).replace(
+    /[&<>"']/g,
+    (c) =>
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+  );
 
-function getVersions() {
-  try {
-    return (
-      JSON.parse(localStorage.getItem(VERSIONS_KEY)) || [
-        {
-          id: "v1.0",
-          date: "2026-11-20 09:00",
-          summary: "Versión inicial publicada de Impaktux",
-          status: "Activa",
-          data: {
-            title:
-              "Estrategia, creatividad y tecnología que generan impacto real.",
-            sub: "Conectamos marketing 360°, diseño UX/UI y automatización con IA para escalar marcas en Colombia.",
-            cta: "Solicitar cotización",
-            wa: "+57 300 000 0000",
-          },
-        },
-      ]
-    );
-  } catch {
-    return [];
+const cmsStatus = document.getElementById("cms-status");
+const setCmsStatus = (msg, error = false) => {
+  if (!cmsStatus) return;
+  cmsStatus.textContent = msg;
+  cmsStatus.style.color = error ? "#c0362c" : "";
+};
+
+let site = { servicios: [], planes: [], portafolio: { categorias: [], marcas: [] } };
+let savedSnapshot = "";
+const openItems = new Set();
+const uid = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const slug = (t) =>
+  t
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-|-$/g, "")
+    .slice(0, 30);
+
+// Definición de los campos de cada tipo de elemento
+const SCHEMA = {
+  servicios: {
+    get: () => site.servicios,
+    name: (x) => x.title || "Nuevo servicio",
+    blank: () => ({
+      id: uid("s"),
+      title: "",
+      eyebrow: "",
+      description: "",
+      deliverables: [],
+    }),
+    fields: [
+      { k: "title", l: "Nombre del servicio (texto de la pestaña)", t: "text" },
+      { k: "eyebrow", l: "Etiqueta superior (ej. COMUNICACIÓN Y COMUNIDAD)", t: "text" },
+      { k: "description", l: "Descripción", t: "area", rows: 4 },
+      { k: "deliverables", l: "Lo que entregamos (uno por línea)", t: "lines", rows: 6 },
+    ],
+  },
+  planes: {
+    get: () => site.planes,
+    name: (x) => x.name || "Nuevo plan",
+    blank: () => ({
+      id: uid("p"),
+      name: "",
+      badge: "",
+      description: "",
+      features: [],
+      price: "",
+      cta: "",
+      destacado: false,
+    }),
+    fields: [
+      { k: "name", l: "Nombre del plan (ej. PLAN SPARK)", t: "text" },
+      { k: "badge", l: "Etiqueta (ej. IDEAL PARA EMPEZAR)", t: "text" },
+      { k: "description", l: "Descripción", t: "area", rows: 3 },
+      { k: "features", l: "Qué incluye (uno por línea)", t: "lines", rows: 6 },
+      { k: "price", l: "Precio (ej. $1.800.000 COP/mes)", t: "text" },
+      { k: "cta", l: "Texto del botón (ej. Elegir Plan Spark)", t: "text" },
+      { k: "destacado", l: "Plan destacado (borde y etiqueta en coral)", t: "check" },
+    ],
+  },
+  marcas: {
+    get: () => site.portafolio.marcas,
+    name: (x) => x.name || "Nueva marca",
+    blank: () => ({
+      id: uid("m"),
+      category: site.portafolio.categorias[0]?.id || "",
+      badge: "",
+      name: "",
+      description: "",
+      metrics: [],
+    }),
+    fields: [
+      { k: "name", l: "Nombre de la marca", t: "text" },
+      { k: "category", l: "Categoría", t: "category" },
+      { k: "badge", l: "Etiqueta (ej. GESTIÓN REDES SOCIALES)", t: "text" },
+      { k: "description", l: "Qué hicimos con esta marca", t: "area", rows: 4 },
+      { k: "metrics", l: "Resultados / datos destacados (uno por línea, máx. 4)", t: "lines", rows: 3 },
+    ],
+  },
+  categorias: {
+    get: () => site.portafolio.categorias,
+  },
+};
+
+function fieldHTML(f, item) {
+  const id = `${item.id}-${f.k}`;
+  if (f.t === "check") {
+    return `<label class="cms-check"><input type="checkbox" data-k="${f.k}" ${item[f.k] ? "checked" : ""}> ${esc(f.l)}</label>`;
   }
+  let input;
+  if (f.t === "area") {
+    input = `<textarea id="${id}" data-k="${f.k}" rows="${f.rows || 3}">${esc(item[f.k])}</textarea>`;
+  } else if (f.t === "lines") {
+    input = `<textarea id="${id}" data-k="${f.k}" data-lines="1" rows="${f.rows || 4}">${esc((item[f.k] || []).join("\n"))}</textarea>`;
+  } else if (f.t === "category") {
+    const cats = site.portafolio.categorias;
+    input = `<select id="${id}" data-k="${f.k}">${cats
+      .map(
+        (c) =>
+          `<option value="${esc(c.id)}" ${c.id === item[f.k] ? "selected" : ""}>${esc(c.label)}</option>`,
+      )
+      .join("")}</select>`;
+  } else {
+    input = `<input type="text" id="${id}" data-k="${f.k}" value="${esc(item[f.k])}">`;
+  }
+  return `<div class="form-group"><label for="${id}">${esc(f.l)}</label>${input}</div>`;
 }
 
-function renderVersions() {
-  const tbody = document.getElementById("versions-tbody");
-  if (!tbody) return;
-  const list = getVersions();
-  tbody.innerHTML = list
+function renderList(type) {
+  const box = document.getElementById(`cms-list-${type}`);
+  if (!box) return;
+  const sc = SCHEMA[type];
+  const items = sc.get();
+  if (!items.length) {
+    box.innerHTML = `<p class="cms-empty">Aún no hay elementos. Usa el botón "+ Nuevo" para crear el primero.</p>`;
+    return;
+  }
+  box.innerHTML = items
     .map(
-      (v, idx) => `
-      <tr>
-        <td><strong>${v.id}</strong></td>
-        <td>${v.date}</td>
-        <td>${v.summary}</td>
-        <td><span class="session-badge">${v.status}</span></td>
-        <td>
-          <button type="button" class="btn-mini" onclick="restoreVersion(${idx})">Restaurar</button>
-        </td>
-      </tr>
-    `,
+      (it, i) => `
+    <details class="cms-item" data-list="${type}" data-id="${esc(it.id)}" ${openItems.has(it.id) ? "open" : ""}>
+      <summary>
+        <span class="cms-item-title">${esc(sc.name(it))}</span>
+        <span class="cms-item-actions">
+          <button type="button" class="cms-icon" data-act="up" title="Subir" ${i === 0 ? "disabled" : ""}>↑</button>
+          <button type="button" class="cms-icon" data-act="down" title="Bajar" ${i === items.length - 1 ? "disabled" : ""}>↓</button>
+          <button type="button" class="cms-icon cms-del" data-act="del" title="Eliminar">Eliminar</button>
+        </span>
+      </summary>
+      <div class="cms-item-body">${sc.fields.map((f) => fieldHTML(f, it)).join("")}</div>
+    </details>`,
     )
     .join("");
 }
 
-window.restoreVersion = function (index) {
-  const v = getVersions()[index];
-  if (!v) return;
-  document.getElementById("cms-hero-title").value = v.data.title;
-  document.getElementById("cms-hero-sub").value = v.data.sub;
-  document.getElementById("cms-cta-text").value = v.data.cta;
-  document.getElementById("cms-whatsapp").value = v.data.wa;
-  document.getElementById("cms-status").textContent =
-    `✓ Versión ${v.id} cargada en el editor de Contenido.`;
-};
-
-const contentForm = document.getElementById("content-form");
-if (contentForm) {
-  contentForm.addEventListener("submit", (e) => {
-    e.preventDefault();
-    const versions = getVersions().map((v) => ({ ...v, status: "Respaldo" }));
-    const nextNum = `v1.${versions.length}`;
-    versions.unshift({
-      id: nextNum,
-      date: new Date().toLocaleString("es-CO"),
-      summary: `Actualización Hero: "${document.getElementById("cms-hero-title").value.slice(0, 38)}..."`,
-      status: "Activa",
-      data: {
-        title: document.getElementById("cms-hero-title").value,
-        sub: document.getElementById("cms-hero-sub").value,
-        cta: document.getElementById("cms-cta-text").value,
-        wa: document.getElementById("cms-whatsapp").value,
-      },
-    });
-    localStorage.setItem(VERSIONS_KEY, JSON.stringify(versions));
-    renderVersions();
-    document.getElementById("cms-status").textContent =
-      `✓ Guardado como ${nextNum} en Versiones.`;
-  });
+function renderCategories() {
+  const box = document.getElementById("cms-list-categorias");
+  if (!box) return;
+  const cats = site.portafolio.categorias;
+  box.innerHTML = cats.length
+    ? cats
+        .map(
+          (c) => `
+      <div class="cms-cat" data-list="categorias" data-id="${esc(c.id)}">
+        <input type="text" data-k="label" value="${esc(c.label)}" placeholder="Nombre de la categoría">
+        <button type="button" class="cms-icon cms-del" data-act="del" title="Eliminar">Eliminar</button>
+      </div>`,
+        )
+        .join("")
+    : `<p class="cms-empty">Crea al menos una categoría para poder agregar marcas.</p>`;
 }
 
+function renderAll() {
+  renderCategories();
+  ["servicios", "planes", "marcas"].forEach(renderList);
+}
+
+async function loadSite() {
+  try {
+    const r = await fetch("/api/site");
+    if (r.ok) {
+      const d = await r.json();
+      site = {
+        servicios: d.servicios || [],
+        planes: d.planes || [],
+        portafolio: {
+          categorias: d.portafolio?.categorias || [],
+          marcas: d.portafolio?.marcas || [],
+        },
+      };
+    }
+  } catch {}
+  savedSnapshot = JSON.stringify(site);
+  renderAll();
+}
+
+// --- Sub-pestañas del editor (Servicios | Planes | Portafolio)
+document.querySelectorAll(".cms-tab").forEach((btn) => {
+  btn.addEventListener("click", () => {
+    document.querySelectorAll(".cms-tab").forEach((b) => b.classList.toggle("active", b === btn));
+    document
+      .querySelectorAll(".cms-panel")
+      .forEach((p) => p.classList.toggle("hidden", p.id !== `cms-${btn.dataset.cms}`));
+  });
+});
+
+// --- Edición de campos (delegación de eventos)
+const contentTab = document.getElementById("tab-contenido");
+if (contentTab) {
+  const findItem = (el) => {
+    const host = el.closest("[data-list]");
+    if (!host) return null;
+    const list = SCHEMA[host.dataset.list].get();
+    return { host, type: host.dataset.list, list, item: list.find((x) => x.id === host.dataset.id) };
+  };
+
+  const onField = (e) => {
+    const el = e.target.closest("[data-k]");
+    if (!el) return;
+    const found = findItem(el);
+    if (!found || !found.item) return;
+    const k = el.dataset.k;
+    if (el.type === "checkbox") found.item[k] = el.checked;
+    else if (el.dataset.lines)
+      found.item[k] = el.value.split("\n").map((s) => s.trim()).filter(Boolean);
+    else found.item[k] = el.value;
+
+    // Actualiza el título visible de la tarjeta mientras se escribe
+    if (found.type !== "categorias") {
+      const t = found.host.querySelector(".cms-item-title");
+      if (t) t.textContent = SCHEMA[found.type].name(found.item);
+    } else if (k === "label") {
+      renderListsDependingOnCategories(true);
+    }
+  };
+  contentTab.addEventListener("input", onField);
+  contentTab.addEventListener("change", onField);
+
+  // Mantiene actualizado el selector de categorías de las marcas
+  function renderListsDependingOnCategories(keepFocus) {
+    if (!keepFocus) return renderList("marcas");
+    document.querySelectorAll('#cms-list-marcas select[data-k="category"]').forEach((sel) => {
+      const cur = sel.value;
+      sel.innerHTML = site.portafolio.categorias
+        .map(
+          (c) =>
+            `<option value="${esc(c.id)}" ${c.id === cur ? "selected" : ""}>${esc(c.label)}</option>`,
+        )
+        .join("");
+    });
+  }
+
+  contentTab.addEventListener("click", (e) => {
+    // Agregar
+    const add = e.target.closest("[data-add]");
+    if (add) {
+      const type = add.dataset.add;
+      if (type === "categorias") {
+        const cats = site.portafolio.categorias;
+        cats.push({ id: uid("c"), label: "Nueva categoría" });
+        renderCategories();
+        renderListsDependingOnCategories(true);
+        contentTab.querySelector("#cms-list-categorias .cms-cat:last-child input")?.select();
+        return;
+      }
+      if (type === "marcas" && !site.portafolio.categorias.length) {
+        return setCmsStatus("Primero crea una categoría para poder agregar marcas.", true);
+      }
+      const item = SCHEMA[type].blank();
+      SCHEMA[type].get().push(item);
+      openItems.add(item.id);
+      renderList(type);
+      document
+        .querySelector(`#cms-list-${type} .cms-item:last-child`)
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return;
+    }
+
+    // Subir / Bajar / Eliminar
+    const act = e.target.closest("[data-act]");
+    if (!act) return;
+    e.preventDefault(); // evita que el botón abra/cierre la tarjeta
+    const found = findItem(act);
+    if (!found || !found.item) return;
+    const i = found.list.indexOf(found.item);
+
+    if (act.dataset.act === "del") {
+      if (found.type === "categorias") {
+        const n = site.portafolio.marcas.filter((m) => m.category === found.item.id).length;
+        if (n) {
+          return setCmsStatus(
+            `No se puede eliminar "${found.item.label}": tiene ${n} marca(s). Muévelas a otra categoría primero.`,
+            true,
+          );
+        }
+      } else if (!confirm(`¿Eliminar "${SCHEMA[found.type].name(found.item)}"?`)) {
+        return;
+      }
+      found.list.splice(i, 1);
+    } else {
+      const j = act.dataset.act === "up" ? i - 1 : i + 1;
+      if (j < 0 || j >= found.list.length) return;
+      [found.list[i], found.list[j]] = [found.list[j], found.list[i]];
+    }
+    if (found.type === "categorias") {
+      renderCategories();
+      renderListsDependingOnCategories(true);
+    } else {
+      renderList(found.type);
+    }
+  });
+
+  // Recuerda qué tarjetas están abiertas
+  contentTab.addEventListener(
+    "toggle",
+    (e) => {
+      const d = e.target;
+      if (d.classList?.contains("cms-item")) {
+        d.open ? openItems.add(d.dataset.id) : openItems.delete(d.dataset.id);
+      }
+    },
+    true,
+  );
+}
+
+// --- Guardar y publicar
+document.getElementById("cms-save")?.addEventListener("click", async (e) => {
+  const btn = e.currentTarget;
+  btn.disabled = true;
+  setCmsStatus("Guardando...");
+  try {
+    const r = await fetch("/api/admin/site", {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({ site, note: document.getElementById("cms-note").value }),
+    });
+    const d = await r.json().catch(() => ({}));
+    if (r.status === 401) {
+      return setCmsStatus("Tu sesión expiró. Vuelve a iniciar sesión (no pierdas esta pestaña).", true);
+    }
+    if (!r.ok) return setCmsStatus(d.error || "No se pudo guardar.", true);
+    site = d.site;
+    savedSnapshot = JSON.stringify(site);
+    document.getElementById("cms-note").value = "";
+    renderAll();
+    renderVersions();
+    setCmsStatus(`✓ Publicado en la página y guardado como ${d.version}.`);
+  } catch {
+    setCmsStatus("No se pudo conectar con el servidor.", true);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+document.getElementById("cms-reload")?.addEventListener("click", async () => {
+  if (JSON.stringify(site) !== savedSnapshot && !confirm("¿Descartar los cambios sin guardar?")) return;
+  await loadSite();
+  setCmsStatus("Cambios descartados.");
+});
+
+window.addEventListener("beforeunload", (e) => {
+  if (savedSnapshot && JSON.stringify(site) !== savedSnapshot) e.preventDefault();
+});
+
+// --- Versiones
+async function renderVersions() {
+  const tbody = document.getElementById("versions-tbody");
+  if (!tbody) return;
+  let list = [];
+  try {
+    const r = await fetch("/api/admin/versions");
+    if (r.ok) list = await r.json();
+  } catch {}
+  tbody.innerHTML = list.length
+    ? list
+        .map(
+          (v, idx) => `
+      <tr>
+        <td><strong>${esc(v.id)}</strong></td>
+        <td>${esc(new Date(v.date).toLocaleString("es-CO"))}</td>
+        <td>${esc(v.summary)}</td>
+        <td><span class="session-badge">${idx === 0 ? "Activa" : "Respaldo"}</span></td>
+        <td><button type="button" class="btn-mini" onclick="restoreVersion('${esc(v.id)}')">Restaurar</button></td>
+      </tr>`,
+        )
+        .join("")
+    : `<tr><td colspan="5">Aún no hay versiones guardadas.</td></tr>`;
+}
+
+// Carga una versión en el editor (no se publica hasta que presiones Guardar)
+window.restoreVersion = async function (id) {
+  try {
+    const r = await fetch(`/api/admin/versions/${id}`);
+    if (!r.ok) throw new Error();
+    const v = await r.json();
+    site = {
+      servicios: v.data.servicios || [],
+      planes: v.data.planes || [],
+      portafolio: {
+        categorias: v.data.portafolio?.categorias || [],
+        marcas: v.data.portafolio?.marcas || [],
+      },
+    };
+    renderAll();
+    document.querySelector('.main-tab[data-tab="contenido"]')?.click();
+    setCmsStatus(`✓ Versión ${id} cargada en el editor. Presiona "Guardar y publicar" para aplicarla en la página.`);
+  } catch {
+    alert("No se pudo cargar esa versión.");
+  }
+};
+
+loadSite();
 renderVersions();
 
 // =========================================================
@@ -687,11 +1006,6 @@ async function postToN8n(action, payload) {
 document.getElementById("send-n8n-btn")?.addEventListener("click", () => {
   if (!activeChat) return;
   postToN8n("generate_social_asset", activeChat);
-});
-
-document.getElementById("sync-content-n8n")?.addEventListener("click", () => {
-  const latest = getVersions()[0];
-  postToN8n("publish_site_content", latest);
 });
 
 function renderLibrary() {

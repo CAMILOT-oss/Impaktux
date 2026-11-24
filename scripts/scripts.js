@@ -1,8 +1,37 @@
 document.addEventListener("DOMContentLoaded", () => {
   // =========================================================
-  // 1. PESTAÑAS INTERACTIVAS DE LOS 5 SERVICIOS (servicios.html)
+  // CONTENIDO EDITABLE DESDE EL PANEL ADMIN (servicios, planes y portafolio)
+  // Se lee de /api/site. Si la API no responde, queda el contenido de respaldo.
   // =========================================================
-  const SERVICES_DATA = {
+  const esc = (v) =>
+    String(v == null ? "" : v).replace(
+      /[&<>"']/g,
+      (c) =>
+        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+    );
+
+  const servicePanel = document.getElementById("service-panel");
+  const serviceTabsBar = document.querySelector(".service-tabs");
+  const plansGrid = document.getElementById("plans-grid");
+  const filterBar = document.getElementById("filter-bar");
+  const portfolioGrid = document.getElementById("portfolio-grid");
+
+  // Oculta el contenido de respaldo mientras llega el contenido real (evita parpadeos)
+  const hideable = [plansGrid, filterBar, portfolioGrid].filter(Boolean);
+  hideable.forEach((el) => (el.style.visibility = "hidden"));
+  const showAll = () => hideable.forEach((el) => (el.style.visibility = ""));
+
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 3000);
+  const siteReady = fetch("/api/site", { signal: ctrl.signal })
+    .then((r) => (r.ok ? r.json() : null))
+    .catch(() => null)
+    .finally(() => clearTimeout(timer));
+
+  // =========================================================
+  // 1. PESTAÑAS INTERACTIVAS DE LOS SERVICIOS (servicios.html)
+  // =========================================================
+  const FALLBACK_SERVICES = {
     redes: {
       eyebrow: "COMUNICACIÓN Y COMUNIDAD",
       title: "Gestión Redes Sociales",
@@ -88,18 +117,33 @@ document.addEventListener("DOMContentLoaded", () => {
     },
   };
 
-  const servicePanel = document.getElementById("service-panel");
-  const serviceTabs = document.querySelectorAll(".tab-btn");
+  const FALLBACK_LIST = Object.entries(FALLBACK_SERVICES).map(([id, s]) => ({
+    id,
+    ...s,
+  }));
 
-  function renderService(key) {
-    if (!servicePanel) return;
-    const item = SERVICES_DATA[key] || SERVICES_DATA.redes;
-    servicePanel.innerHTML = `
+  function renderServices(list) {
+    if (!servicePanel || !serviceTabsBar) return;
+    if (!list.length) {
+      serviceTabsBar.innerHTML = "";
+      servicePanel.innerHTML = "";
+      return;
+    }
+    serviceTabsBar.innerHTML = list
+      .map(
+        (s, i) =>
+          `<button type="button" class="tab-btn${i === 0 ? " active" : ""}" data-service="${esc(s.id)}" role="tab">${esc(s.title)}</button>`,
+      )
+      .join("");
+
+    const show = (id) => {
+      const item = list.find((s) => s.id === id) || list[0];
+      servicePanel.innerHTML = `
       <div class="service-organized-grid">
         <div class="service-intro-col">
-          <span class="stage-eyebrow">${item.eyebrow}</span>
-          <h3>${item.title}</h3>
-          <p>${item.description}</p>
+          ${item.eyebrow ? `<span class="stage-eyebrow">${esc(item.eyebrow)}</span>` : ""}
+          <h3>${esc(item.title)}</h3>
+          <p>${esc(item.description)}</p>
           <div class="service-actions">
             <a href="contacto.html" class="btn btn-coral">Solicitar cotización</a>
             <a href="#planes" class="btn-service-link">Ver planes →</a>
@@ -111,46 +155,105 @@ document.addEventListener("DOMContentLoaded", () => {
             <h4>Lo que entregamos</h4>
           </div>
           <ul class="service-list">
-            ${item.deliverables.map((d) => `<li>${d}</li>`).join("")}
+            ${(item.deliverables || []).map((d) => `<li>${esc(d)}</li>`).join("")}
           </ul>
         </div>
       </div>
     `;
+    };
+
+    serviceTabsBar.onclick = (e) => {
+      const btn = e.target.closest(".tab-btn");
+      if (!btn) return;
+      serviceTabsBar
+        .querySelectorAll(".tab-btn")
+        .forEach((b) => b.classList.toggle("active", b === btn));
+      show(btn.dataset.service);
+    };
+    show(list[0].id);
   }
 
-  if (serviceTabs.length > 0 && servicePanel) {
-    renderService("redes");
-    serviceTabs.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        serviceTabs.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        renderService(btn.dataset.service);
+  // =========================================================
+  // 1b. PLANES (servicios.html)
+  // =========================================================
+  function renderPlans(list) {
+    if (!plansGrid) return;
+    plansGrid.innerHTML = list
+      .map(
+        (p) => `
+      <article class="project-card" style="display: flex; flex-direction: column; justify-content: space-between;${p.destacado ? " border-color: var(--emotion-coral);" : ""}">
+        <div>
+          ${p.badge ? `<div class="project-badge"${p.destacado ? ' style="background: rgba(255, 107, 95, 0.14); color: var(--emotion-coral);"' : ""}>${esc(p.badge)}</div>` : ""}
+          <h3>${esc(p.name)}</h3>
+          <p>${esc(p.description)}</p>
+          <ul class="service-list" style="margin-bottom: 1.5rem">
+            ${(p.features || []).map((f) => `<li style="color: var(--impact-ink)">${esc(f)}</li>`).join("")}
+          </ul>
+        </div>
+        <div style="border-top: 1px solid rgba(21, 19, 43, 0.08); padding-top: 1rem">
+          ${p.price ? `<strong style="display: block; font-size: 1.15rem; margin-bottom: 0.75rem">${esc(p.price)}</strong>` : ""}
+          <a href="contacto.html" class="btn btn-coral btn-block">${esc(p.cta || "Elegir " + p.name)}</a>
+        </div>
+      </article>`,
+      )
+      .join("");
+  }
+
+  // =========================================================
+  // 2. PORTAFOLIO Y FILTROS (portafolio.html)
+  // =========================================================
+  function renderPortfolio(pf) {
+    if (!portfolioGrid || !filterBar || !pf) return;
+    const cats = pf.categorias || [];
+    const marcas = pf.marcas || [];
+    const used = cats.filter((c) => marcas.some((m) => m.category === c.id));
+
+    filterBar.innerHTML =
+      `<button type="button" class="filter-btn active" data-filter="todos">Todos</button>` +
+      used
+        .map(
+          (c) =>
+            `<button type="button" class="filter-btn" data-filter="${esc(c.id)}">${esc(c.label)}</button>`,
+        )
+        .join("");
+
+    portfolioGrid.innerHTML = marcas
+      .map(
+        (m) => `
+      <article class="project-card" data-category="${esc(m.category)}">
+        ${m.badge ? `<div class="project-badge">${esc(m.badge)}</div>` : ""}
+        <h3>${esc(m.name)}</h3>
+        <p>${esc(m.description)}</p>
+        ${(m.metrics || []).length ? `<div class="project-metrics">${m.metrics.map((x) => `<span>${esc(x)}</span>`).join("")}</div>` : ""}
+      </article>`,
+      )
+      .join("");
+  }
+
+  // Filtros (funcionan con el contenido de respaldo y con el de la API)
+  if (filterBar && portfolioGrid) {
+    filterBar.addEventListener("click", (e) => {
+      const btn = e.target.closest(".filter-btn");
+      if (!btn) return;
+      filterBar
+        .querySelectorAll(".filter-btn")
+        .forEach((b) => b.classList.toggle("active", b === btn));
+      const filter = btn.dataset.filter;
+      portfolioGrid.querySelectorAll(".project-card[data-category]").forEach((card) => {
+        card.style.display =
+          filter === "todos" || card.dataset.category === filter ? "block" : "none";
       });
     });
   }
 
-  // =========================================================
-  // 2. FILTROS DE PORTAFOLIO (portafolio.html)
-  // =========================================================
-  const filterBtns = document.querySelectorAll(".filter-btn");
-  const projectCards = document.querySelectorAll(
-    ".project-card[data-category]",
-  );
-
-  if (filterBtns.length > 0) {
-    filterBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        filterBtns.forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        const filter = btn.dataset.filter;
-
-        projectCards.forEach((card) => {
-          const match = filter === "todos" || card.dataset.category === filter;
-          card.style.display = match ? "block" : "none";
-        });
-      });
-    });
-  }
+  siteReady.then((site) => {
+    if (servicePanel) renderServices(site ? site.servicios || [] : FALLBACK_LIST);
+    if (site) {
+      renderPlans(site.planes || []);
+      renderPortfolio(site.portafolio);
+    }
+    showAll();
+  });
 
   // =========================================================
   // 3. MODAL DE ARTÍCULOS DEL BLOG (blog.html)

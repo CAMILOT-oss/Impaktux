@@ -38,6 +38,96 @@ const { generarPlan } = require("./agent/agent");
 const PLANS = path.join(ROOT, "data", "plans");
 fs.mkdirSync(PLANS, { recursive: true });
 
+// Contenido editable del sitio (servicios, planes y portafolio)
+const SITE_FILE = path.join(ROOT, "data", "site.json");
+const VERSIONS_FILE = path.join(ROOT, "data", "versions.json");
+
+function readJSON(file, fallback) {
+  try {
+    return JSON.parse(fs.readFileSync(file, "utf8"));
+  } catch {
+    return fallback;
+  }
+}
+
+function writeJSON(file, data) {
+  const tmp = file + ".tmp";
+  fs.writeFileSync(tmp, JSON.stringify(data, null, 2));
+  fs.renameSync(tmp, file);
+}
+
+const bad = (msg) => Object.assign(new Error(msg), { status: 400 });
+const str = (v, max) =>
+  String(v == null ? "" : v)
+    .trim()
+    .slice(0, max);
+const lines = (v, max = 30) =>
+  (Array.isArray(v) ? v : [])
+    .map((x) => str(x, 300))
+    .filter(Boolean)
+    .slice(0, max);
+const cleanId = (v, prefix, i) =>
+  /^[\w-]{1,40}$/.test(String(v || ""))
+    ? String(v)
+    : prefix + Date.now().toString(36) + i;
+
+// Valida y limpia el contenido que llega desde el panel
+function cleanSite(input) {
+  const s = input && typeof input === "object" ? input : {};
+  const list = (a, max) => (Array.isArray(a) ? a.slice(0, max) : []);
+
+  const servicios = list(s.servicios, 12).map((x, i) => {
+    const title = str(x.title, 80);
+    if (!title) throw bad(`El servicio #${i + 1} necesita un nombre.`);
+    return {
+      id: cleanId(x.id, "s", i),
+      title,
+      eyebrow: str(x.eyebrow, 80),
+      description: str(x.description, 1200),
+      deliverables: lines(x.deliverables),
+      kpiValue: str(x.kpiValue, 20),
+      kpiLabel: str(x.kpiLabel, 120),
+    };
+  });
+
+  const planes = list(s.planes, 12).map((x, i) => {
+    const name = str(x.name, 60);
+    if (!name) throw bad(`El plan #${i + 1} necesita un nombre.`);
+    return {
+      id: cleanId(x.id, "p", i),
+      name,
+      badge: str(x.badge, 60),
+      description: str(x.description, 600),
+      features: lines(x.features),
+      price: str(x.price, 60),
+      cta: str(x.cta, 60),
+      destacado: x.destacado === true,
+    };
+  });
+
+  const pf = s.portafolio && typeof s.portafolio === "object" ? s.portafolio : {};
+  const categorias = list(pf.categorias, 12).map((x, i) => {
+    const label = str(x.label, 40);
+    if (!label) throw bad(`La categoría #${i + 1} necesita un nombre.`);
+    return { id: cleanId(x.id, "c", i), label };
+  });
+  const catIds = new Set(categorias.map((c) => c.id));
+  const marcas = list(pf.marcas, 100).map((x, i) => {
+    const name = str(x.name, 100);
+    if (!name) throw bad(`La marca #${i + 1} necesita un nombre.`);
+    return {
+      id: cleanId(x.id, "m", i),
+      category: catIds.has(x.category) ? x.category : categorias[0]?.id || "",
+      badge: str(x.badge, 60),
+      name,
+      description: str(x.description, 700),
+      metrics: lines(x.metrics, 4),
+    };
+  });
+
+  return { servicios, planes, portafolio: { categorias, marcas } };
+}
+
 // Funciones de seguridad y sesión
 const h = (s) => crypto.createHash("sha256").update(s).digest();
 const same = (a, b) => crypto.timingSafeEqual(h(a), h(b));
@@ -106,12 +196,12 @@ const json = (res, code, o, hd = {}) => {
   res.end(JSON.stringify(o));
 };
 
-const body = (req) =>
+const body = (req, max = 1e5) =>
   new Promise((ok, no) => {
     let d = "";
     req.on("data", (c) => {
       d += c;
-      if (d.length > 1e5) {
+      if (d.length > max) {
         no(Object.assign(new Error("Muy grande"), { status: 413 }));
         req.destroy();
       }
@@ -181,6 +271,14 @@ http
           return json(res, 200, { ok: true }, { "Set-Cookie": cookie("", 0) });
         }
 
+        // Contenido público del sitio: lo leen servicios.html y portafolio.html
+        if (p === "/api/site" && req.method === "GET") {
+          const site = readJSON(SITE_FILE, null);
+          return site
+            ? json(res, 200, site)
+            : json(res, 404, { error: "Sin contenido" });
+        }
+
         if (!me) {
           return json(res, 401, { error: "No autorizado" });
         }
@@ -190,6 +288,45 @@ http
             user: me.u,
             modo: E.GEMINI_API_KEY ? "gemini" : "demo",
           });
+        }
+
+        // Guardar contenido del sitio (publica al instante y crea una versión)
+        if (p === "/api/admin/site" && req.method === "POST") {
+          const b = await body(req, 5e5);
+          const site = cleanSite(b.site);
+          const versions = readJSON(VERSIONS_FILE, []);
+          const n =
+            versions.reduce((m, v) => Math.max(m, +String(v.id).slice(1) || 0), 0) + 1;
+          const note = str(b.note, 120);
+          versions.unshift({
+            id: "v" + n,
+            date: new Date().toISOString(),
+            summary:
+              note ||
+              `${site.servicios.length} servicios · ${site.planes.length} planes · ${site.portafolio.marcas.length} marcas`,
+            data: site,
+          });
+          writeJSON(VERSIONS_FILE, versions.slice(0, 30));
+          writeJSON(SITE_FILE, site);
+          return json(res, 200, { ok: true, version: "v" + n, site });
+        }
+
+        if (p === "/api/admin/versions" && req.method === "GET") {
+          return json(
+            res,
+            200,
+            readJSON(VERSIONS_FILE, []).map(({ id, date, summary }) => ({
+              id,
+              date,
+              summary,
+            })),
+          );
+        }
+
+        const vm = p.match(/^\/api\/admin\/versions\/(v\d+)$/);
+        if (vm && req.method === "GET") {
+          const v = readJSON(VERSIONS_FILE, []).find((x) => x.id === vm[1]);
+          return v ? json(res, 200, v) : json(res, 404, { error: "No existe" });
         }
 
         if (p === "/api/agent/plan" && req.method === "POST") {
