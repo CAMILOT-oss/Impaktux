@@ -528,6 +528,9 @@ if (webhookInput) {
   webhookInput.addEventListener("change", () => {
     localStorage.setItem(WEBHOOK_KEY, webhookInput.value.trim());
   });
+  webhookInput.addEventListener("input", () => {
+    localStorage.setItem(WEBHOOK_KEY, webhookInput.value.trim());
+  });
 }
 
 if (brandVoiceInput && localStorage.getItem(STYLE_KEY)) {
@@ -851,6 +854,9 @@ function selectChat(chat) {
 document.getElementById("new-chat-btn")?.addEventListener("click", () => {
   activeChat = null;
   document.getElementById("agent-brief-form").reset();
+  // El reset vacía todos los campos: se restaura la URL del webhook guardada
+  if (webhookInput)
+    webhookInput.value = localStorage.getItem(WEBHOOK_KEY) || "";
   updateFormatOptions();
   animalDetailGroup.classList.add("hidden");
   document.getElementById("res-badge").textContent = "Agente Impaktux";
@@ -1074,7 +1080,7 @@ async function askAgentN8n(url, brief) {
   }
   if (feedback)
     feedback.textContent =
-      "🤖 Consultando a Gemini en n8n… (puede tardar hasta 1 minuto)";
+      "🤖 Consultando a Gemini en n8n… (puede tardar hasta 3 minutos)";
   try {
     const res = await fetch(url, {
       method: "POST",
