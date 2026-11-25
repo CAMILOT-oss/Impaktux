@@ -48,7 +48,9 @@ const esc = (v) =>
   String(v == null ? "" : v).replace(
     /[&<>"']/g,
     (c) =>
-      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+      ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[
+        c
+      ],
   );
 
 const cmsStatus = document.getElementById("cms-status");
@@ -58,10 +60,15 @@ const setCmsStatus = (msg, error = false) => {
   cmsStatus.style.color = error ? "#c0362c" : "";
 };
 
-let site = { servicios: [], planes: [], portafolio: { categorias: [], marcas: [] } };
+let site = {
+  servicios: [],
+  planes: [],
+  portafolio: { categorias: [], marcas: [] },
+};
 let savedSnapshot = "";
 const openItems = new Set();
-const uid = (p) => p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
+const uid = (p) =>
+  p + Date.now().toString(36) + Math.random().toString(36).slice(2, 5);
 const slug = (t) =>
   t
     .toLowerCase()
@@ -85,9 +92,18 @@ const SCHEMA = {
     }),
     fields: [
       { k: "title", l: "Nombre del servicio (texto de la pestaña)", t: "text" },
-      { k: "eyebrow", l: "Etiqueta superior (ej. COMUNICACIÓN Y COMUNIDAD)", t: "text" },
+      {
+        k: "eyebrow",
+        l: "Etiqueta superior (ej. COMUNICACIÓN Y COMUNIDAD)",
+        t: "text",
+      },
       { k: "description", l: "Descripción", t: "area", rows: 4 },
-      { k: "deliverables", l: "Lo que entregamos (uno por línea)", t: "lines", rows: 6 },
+      {
+        k: "deliverables",
+        l: "Lo que entregamos (uno por línea)",
+        t: "lines",
+        rows: 6,
+      },
     ],
   },
   planes: {
@@ -110,7 +126,11 @@ const SCHEMA = {
       { k: "features", l: "Qué incluye (uno por línea)", t: "lines", rows: 6 },
       { k: "price", l: "Precio (ej. $1.800.000 COP/mes)", t: "text" },
       { k: "cta", l: "Texto del botón (ej. Elegir Plan Spark)", t: "text" },
-      { k: "destacado", l: "Plan destacado (borde y etiqueta en coral)", t: "check" },
+      {
+        k: "destacado",
+        l: "Plan destacado (borde y etiqueta en coral)",
+        t: "check",
+      },
     ],
   },
   marcas: {
@@ -129,7 +149,12 @@ const SCHEMA = {
       { k: "category", l: "Categoría", t: "category" },
       { k: "badge", l: "Etiqueta (ej. GESTIÓN REDES SOCIALES)", t: "text" },
       { k: "description", l: "Qué hicimos con esta marca", t: "area", rows: 4 },
-      { k: "metrics", l: "Resultados / datos destacados (uno por línea, máx. 4)", t: "lines", rows: 3 },
+      {
+        k: "metrics",
+        l: "Resultados / datos destacados (uno por línea, máx. 4)",
+        t: "lines",
+        rows: 3,
+      },
     ],
   },
   categorias: {
@@ -232,10 +257,14 @@ async function loadSite() {
 // --- Sub-pestañas del editor (Servicios | Planes | Portafolio)
 document.querySelectorAll(".cms-tab").forEach((btn) => {
   btn.addEventListener("click", () => {
-    document.querySelectorAll(".cms-tab").forEach((b) => b.classList.toggle("active", b === btn));
+    document
+      .querySelectorAll(".cms-tab")
+      .forEach((b) => b.classList.toggle("active", b === btn));
     document
       .querySelectorAll(".cms-panel")
-      .forEach((p) => p.classList.toggle("hidden", p.id !== `cms-${btn.dataset.cms}`));
+      .forEach((p) =>
+        p.classList.toggle("hidden", p.id !== `cms-${btn.dataset.cms}`),
+      );
   });
 });
 
@@ -246,7 +275,12 @@ if (contentTab) {
     const host = el.closest("[data-list]");
     if (!host) return null;
     const list = SCHEMA[host.dataset.list].get();
-    return { host, type: host.dataset.list, list, item: list.find((x) => x.id === host.dataset.id) };
+    return {
+      host,
+      type: host.dataset.list,
+      list,
+      item: list.find((x) => x.id === host.dataset.id),
+    };
   };
 
   const onField = (e) => {
@@ -257,7 +291,10 @@ if (contentTab) {
     const k = el.dataset.k;
     if (el.type === "checkbox") found.item[k] = el.checked;
     else if (el.dataset.lines)
-      found.item[k] = el.value.split("\n").map((s) => s.trim()).filter(Boolean);
+      found.item[k] = el.value
+        .split("\n")
+        .map((s) => s.trim())
+        .filter(Boolean);
     else found.item[k] = el.value;
 
     // Actualiza el título visible de la tarjeta mientras se escribe
@@ -274,15 +311,17 @@ if (contentTab) {
   // Mantiene actualizado el selector de categorías de las marcas
   function renderListsDependingOnCategories(keepFocus) {
     if (!keepFocus) return renderList("marcas");
-    document.querySelectorAll('#cms-list-marcas select[data-k="category"]').forEach((sel) => {
-      const cur = sel.value;
-      sel.innerHTML = site.portafolio.categorias
-        .map(
-          (c) =>
-            `<option value="${esc(c.id)}" ${c.id === cur ? "selected" : ""}>${esc(c.label)}</option>`,
-        )
-        .join("");
-    });
+    document
+      .querySelectorAll('#cms-list-marcas select[data-k="category"]')
+      .forEach((sel) => {
+        const cur = sel.value;
+        sel.innerHTML = site.portafolio.categorias
+          .map(
+            (c) =>
+              `<option value="${esc(c.id)}" ${c.id === cur ? "selected" : ""}>${esc(c.label)}</option>`,
+          )
+          .join("");
+      });
   }
 
   contentTab.addEventListener("click", (e) => {
@@ -295,11 +334,16 @@ if (contentTab) {
         cats.push({ id: uid("c"), label: "Nueva categoría" });
         renderCategories();
         renderListsDependingOnCategories(true);
-        contentTab.querySelector("#cms-list-categorias .cms-cat:last-child input")?.select();
+        contentTab
+          .querySelector("#cms-list-categorias .cms-cat:last-child input")
+          ?.select();
         return;
       }
       if (type === "marcas" && !site.portafolio.categorias.length) {
-        return setCmsStatus("Primero crea una categoría para poder agregar marcas.", true);
+        return setCmsStatus(
+          "Primero crea una categoría para poder agregar marcas.",
+          true,
+        );
       }
       const item = SCHEMA[type].blank();
       SCHEMA[type].get().push(item);
@@ -321,14 +365,18 @@ if (contentTab) {
 
     if (act.dataset.act === "del") {
       if (found.type === "categorias") {
-        const n = site.portafolio.marcas.filter((m) => m.category === found.item.id).length;
+        const n = site.portafolio.marcas.filter(
+          (m) => m.category === found.item.id,
+        ).length;
         if (n) {
           return setCmsStatus(
             `No se puede eliminar "${found.item.label}": tiene ${n} marca(s). Muévelas a otra categoría primero.`,
             true,
           );
         }
-      } else if (!confirm(`¿Eliminar "${SCHEMA[found.type].name(found.item)}"?`)) {
+      } else if (
+        !confirm(`¿Eliminar "${SCHEMA[found.type].name(found.item)}"?`)
+      ) {
         return;
       }
       found.list.splice(i, 1);
@@ -367,11 +415,17 @@ document.getElementById("cms-save")?.addEventListener("click", async (e) => {
     const r = await fetch("/api/admin/site", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ site, note: document.getElementById("cms-note").value }),
+      body: JSON.stringify({
+        site,
+        note: document.getElementById("cms-note").value,
+      }),
     });
     const d = await r.json().catch(() => ({}));
     if (r.status === 401) {
-      return setCmsStatus("Tu sesión expiró. Vuelve a iniciar sesión (no pierdas esta pestaña).", true);
+      return setCmsStatus(
+        "Tu sesión expiró. Vuelve a iniciar sesión (no pierdas esta pestaña).",
+        true,
+      );
     }
     if (!r.ok) return setCmsStatus(d.error || "No se pudo guardar.", true);
     site = d.site;
@@ -388,13 +442,18 @@ document.getElementById("cms-save")?.addEventListener("click", async (e) => {
 });
 
 document.getElementById("cms-reload")?.addEventListener("click", async () => {
-  if (JSON.stringify(site) !== savedSnapshot && !confirm("¿Descartar los cambios sin guardar?")) return;
+  if (
+    JSON.stringify(site) !== savedSnapshot &&
+    !confirm("¿Descartar los cambios sin guardar?")
+  )
+    return;
   await loadSite();
   setCmsStatus("Cambios descartados.");
 });
 
 window.addEventListener("beforeunload", (e) => {
-  if (savedSnapshot && JSON.stringify(site) !== savedSnapshot) e.preventDefault();
+  if (savedSnapshot && JSON.stringify(site) !== savedSnapshot)
+    e.preventDefault();
 });
 
 // --- Versiones
@@ -438,7 +497,9 @@ window.restoreVersion = async function (id) {
     };
     renderAll();
     document.querySelector('.main-tab[data-tab="contenido"]')?.click();
-    setCmsStatus(`✓ Versión ${id} cargada en el editor. Presiona "Guardar y publicar" para aplicarla en la página.`);
+    setCmsStatus(
+      `✓ Versión ${id} cargada en el editor. Presiona "Guardar y publicar" para aplicarla en la página.`,
+    );
   } catch {
     alert("No se pudo cargar esa versión.");
   }
@@ -565,7 +626,7 @@ function syncRecommendedTool() {
   if (fmt === "carrusel" || fmt === "post-ig") {
     videoToolSelect.value = "Nano Banana / Midjourney (Carrusel y Post)";
   } else if (fmt === "reel-video") {
-    videoToolSelect.value = "HeyGen (Avatar & Lip-Sync)";
+    videoToolSelect.value = "Google Flow (Veo 3.1 · gratis)";
   }
 }
 
@@ -752,7 +813,7 @@ function renderChatHistory() {
     .map(
       (c, idx) => `
       <div class="chat-item ${activeChat && activeChat.id === c.id ? "active" : ""}" data-idx="${idx}">
-        <span class="chat-item-title">[${c.network || "IG"}] ${c.title}</span>
+        <span class="chat-item-title">[${esc(c.network || "IG")}] ${esc(c.title)}</span>
         <button type="button" class="chat-del-btn" data-del="${idx}">Borrar</button>
       </div>
     `,
@@ -916,10 +977,34 @@ document
 
     generatedOutput += `\n\n[Estilo aplicado: ${styleRule}]`;
 
+    // Gemini vía n8n: si hay URL de webhook se usa su respuesta; si falla, se queda el borrador local
+    const n8nUrl = webhookInput ? webhookInput.value.trim() : "";
+    let remote = null;
+    if (n8nUrl) {
+      remote = await askAgentN8n(n8nUrl, {
+        marca: biz,
+        producto: sector,
+        red: network,
+        formato_solicitado: requestedFormat,
+        protagonista: mode,
+        animal: animalDesc,
+        herramienta: tool,
+        objetivo: instruction,
+        estilo: styleRule,
+      });
+    }
+    if (remote) {
+      title = remote.title || title;
+      subtitle = remote.subtitle || subtitle;
+      generatedOutput = remote.prompt || generatedOutput;
+      finalFormat = remote.format || finalFormat;
+    }
+
     const newEntry = {
       id: Date.now(),
-      badge:
-        requestedFormat === "gemini-auto"
+      badge: remote
+        ? remote.badge || `🤖 Gemini · n8n · ${network}`
+        : requestedFormat === "gemini-auto"
           ? `✨ Gemini · ${network}`
           : `Agente · ${network}`,
       network,
@@ -940,6 +1025,7 @@ document
     selectChat(newEntry);
 
     // Enviar también la red social elegida a tu backend /api/agent/plan (Gemini)
+    if (n8nUrl) return;
     try {
       const apiRes = await fetch("/api/agent/plan", {
         method: "POST",
@@ -972,6 +1058,54 @@ document.getElementById("copy-prompt-btn")?.addEventListener("click", () => {
   btn.textContent = "¡Copiado!";
   setTimeout(() => (btn.textContent = "Copiar todo"), 1500);
 });
+
+// Ejecutar el agente en n8n (Gemini). Devuelve la respuesta o null si algo falla.
+async function askAgentN8n(url, brief) {
+  const feedback = document.getElementById("n8n-feedback");
+  const submitBtn = document.querySelector(
+    "#agent-brief-form button[type='submit']",
+  );
+  const label = submitBtn ? submitBtn.textContent : "";
+  const ctrl = new AbortController();
+  const timer = setTimeout(() => ctrl.abort(), 180000);
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.textContent = "Consultando a Gemini…";
+  }
+  if (feedback)
+    feedback.textContent =
+      "🤖 Consultando a Gemini en n8n… (puede tardar hasta 1 minuto)";
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify({
+        action: "generate_content",
+        timestamp: new Date().toISOString(),
+        brief,
+      }),
+      signal: ctrl.signal,
+    });
+    const data = await res.json().catch(() => ({}));
+    if (!res.ok || !data.ok)
+      throw new Error(data.error || data.message || `HTTP ${res.status}`);
+    if (feedback)
+      feedback.textContent = `✓ Gemini respondió vía n8n${data.model ? " (" + data.model + ")" : ""}.`;
+    return data;
+  } catch (e) {
+    const msg =
+      e.name === "AbortError" ? "n8n tardó más de 3 minutos" : e.message;
+    if (feedback)
+      feedback.textContent = `⚠ No se pudo usar Gemini vía n8n: ${msg}. Se muestra el borrador local.`;
+    return null;
+  } finally {
+    clearTimeout(timer);
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = label;
+    }
+  }
+}
 
 // Enviar a n8n (incluye red social, formato y prompt)
 async function postToN8n(action, payload) {
@@ -1017,10 +1151,10 @@ function renderLibrary() {
         .map(
           (c) => `
         <div class="editor-card">
-          <span class="agent-tag">${c.badge || c.network}</span>
-          <h4>${c.title}</h4>
-          <p style="font-size:0.82rem;color:#666;margin:0.4rem 0 0.8rem;">${c.prompt.slice(0, 150)}...</p>
-          <small style="color:#888;">${c.createdAt}</small>
+          <span class="agent-tag">${esc(c.badge || c.network)}</span>
+          <h4>${esc(c.title)}</h4>
+          <p style="font-size:0.82rem;color:#666;margin:0.4rem 0 0.8rem;">${esc(c.prompt.slice(0, 150))}...</p>
+          <small style="color:#888;">${esc(c.createdAt)}</small>
         </div>
       `,
         )
