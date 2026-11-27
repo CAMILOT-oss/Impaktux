@@ -13,8 +13,19 @@ document.querySelectorAll(".main-tab").forEach((btn) => {
     document
       .getElementById(`tab-${btn.dataset.tab}`)
       .classList.remove("hidden");
+    // Recuerda la última pestaña para volver a abrirla al recargar
+    try {
+      localStorage.setItem("impaktux_admin_tab", btn.dataset.tab);
+    } catch {}
   });
 });
+
+// Al cargar, abre la última pestaña que se estaba usando
+try {
+  const savedTab = localStorage.getItem("impaktux_admin_tab");
+  if (["contenido", "versiones", "agente"].includes(savedTab))
+    document.querySelector(`.main-tab[data-tab="${savedTab}"]`)?.click();
+} catch {}
 
 document.querySelectorAll(".sub-tab").forEach((btn) => {
   btn.addEventListener("click", () => {
@@ -474,12 +485,29 @@ async function renderVersions() {
         <td>${esc(new Date(v.date).toLocaleString("es-CO"))}</td>
         <td>${esc(v.summary)}</td>
         <td><span class="session-badge">${idx === 0 ? "Activa" : "Respaldo"}</span></td>
-        <td><button type="button" class="btn-mini" onclick="restoreVersion('${esc(v.id)}')">Restaurar</button></td>
+        <td>${
+          idx === 0
+            ? ""
+            : `<button type="button" class="btn-mini" onclick="restoreVersion('${esc(v.id)}')">Restaurar</button>
+          <button type="button" class="btn-mini" style="margin-left:0.4rem;color:#c0392b;border-color:#c0392b;" onclick="deleteVersion('${esc(v.id)}')">Borrar</button>`
+        }</td>
       </tr>`,
         )
         .join("")
     : `<tr><td colspan="5">Aún no hay versiones guardadas.</td></tr>`;
 }
+
+// Borrar una versión guardada (pide confirmación; no cambia lo publicado)
+window.deleteVersion = async function (id) {
+  if (!confirm(`¿Estás seguro de borrar la versión "${id}"?`)) return;
+  try {
+    const r = await fetch(`/api/admin/versions/${id}`, { method: "DELETE" });
+    if (!r.ok) throw new Error();
+    await renderVersions();
+  } catch {
+    alert("No se pudo borrar esa versión.");
+  }
+};
 
 // Carga una versión en el editor (no se publica hasta que presiones Guardar)
 window.restoreVersion = async function (id) {
@@ -520,15 +548,13 @@ const contentFormatSelect = document.getElementById("content-format");
 const avatarModeSelect = document.getElementById("avatar-mode");
 const videoToolSelect = document.getElementById("video-tool");
 const animalDetailGroup = document.getElementById("animal-detail-group");
+const personDetailGroup = document.getElementById("person-detail-group");
 const webhookInput = document.getElementById("n8n-webhook-input");
 const brandVoiceInput = document.getElementById("brand-voice");
 
 if (webhookInput) {
   webhookInput.value = localStorage.getItem(WEBHOOK_KEY) || "";
   webhookInput.addEventListener("change", () => {
-    localStorage.setItem(WEBHOOK_KEY, webhookInput.value.trim());
-  });
-  webhookInput.addEventListener("input", () => {
     localStorage.setItem(WEBHOOK_KEY, webhookInput.value.trim());
   });
 }
@@ -548,6 +574,11 @@ if (avatarModeSelect) {
       "hidden",
       avatarModeSelect.value !== "animal",
     );
+    if (personDetailGroup)
+      personDetailGroup.classList.toggle(
+        "hidden",
+        !["persona-dueno", "persona-nosotras"].includes(avatarModeSelect.value),
+      );
   });
 }
 
@@ -853,12 +884,13 @@ function selectChat(chat) {
 
 document.getElementById("new-chat-btn")?.addEventListener("click", () => {
   activeChat = null;
+  // El formulario incluye la URL del webhook: se conserva al reiniciar la conversación
+  const savedWebhook = webhookInput ? webhookInput.value : "";
   document.getElementById("agent-brief-form").reset();
-  // El reset vacía todos los campos: se restaura la URL del webhook guardada
-  if (webhookInput)
-    webhookInput.value = localStorage.getItem(WEBHOOK_KEY) || "";
+  if (webhookInput) webhookInput.value = savedWebhook;
   updateFormatOptions();
   animalDetailGroup.classList.add("hidden");
+  if (personDetailGroup) personDetailGroup.classList.add("hidden");
   document.getElementById("res-badge").textContent = "Agente Impaktux";
   document.getElementById("res-title").textContent = "Nueva conversación lista";
   document.getElementById("res-subtitle").textContent =
@@ -879,6 +911,8 @@ document
     const mode = avatarModeSelect.value;
     const tool = videoToolSelect.value;
     const animalDesc = document.getElementById("animal-desc").value.trim();
+    const personName =
+      document.getElementById("person-name")?.value.trim() || "";
     const instruction = document
       .getElementById("user-instruction")
       .value.trim();
@@ -912,9 +946,9 @@ document
     if (mode === "animal") {
       subjectLine = `@${biz.toLowerCase().replace(/\s+/g, "")}_mascota (${animalDesc || "animal representativo de la empresa"}), mascota oficial de ${biz}`;
     } else if (mode === "persona-dueno") {
-      subjectLine = `@dueno_${biz.toLowerCase().replace(/\s+/g, "")} (rostro real del dueño/a de ${biz})`;
+      subjectLine = `@dueno_${biz.toLowerCase().replace(/\s+/g, "")} (rostro real del dueño/a de ${biz}${personName ? ": " + personName : ""}, con imagen de referencia)`;
     } else if (mode === "persona-nosotras") {
-      subjectLine = `@impaktux_host (presentadora del equipo Impaktux)`;
+      subjectLine = `@impaktux_host (presentadora del equipo Impaktux${personName ? ": " + personName : ""}, con imagen de referencia)`;
     } else {
       subjectLine = `@creator_${biz.toLowerCase().replace(/\s+/g, "")} (influencer humano fotorealista)`;
     }
@@ -994,6 +1028,7 @@ document
         formato_solicitado: requestedFormat,
         protagonista: mode,
         animal: animalDesc,
+        nombre_persona: personName,
         herramienta: tool,
         objetivo: instruction,
         estilo: styleRule,
@@ -1112,41 +1147,6 @@ async function askAgentN8n(url, brief) {
     }
   }
 }
-
-// Enviar a n8n (incluye red social, formato y prompt)
-async function postToN8n(action, payload) {
-  const url = webhookInput ? webhookInput.value.trim() : "";
-  const feedback = document.getElementById("n8n-feedback");
-  if (!url) {
-    feedback.textContent =
-      "Pega arriba la URL de tu Webhook de n8n para enviar este contenido automáticamente.";
-    return;
-  }
-  feedback.textContent = `Enviando flujo de ${payload.network || "contenido"} a n8n...`;
-  try {
-    const res = await fetch(url, {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({
-        action,
-        timestamp: new Date().toISOString(),
-        ...payload,
-      }),
-    });
-    const data = await res.json().catch(() => ({}));
-    feedback.textContent =
-      data.message ||
-      `✓ Flujo de ${payload.network || "contenido"} ejecutado en n8n.`;
-  } catch {
-    feedback.textContent =
-      "No se pudo conectar con n8n (verifica que el flujo esté activo y tenga CORS habilitado).";
-  }
-}
-
-document.getElementById("send-n8n-btn")?.addEventListener("click", () => {
-  if (!activeChat) return;
-  postToN8n("generate_social_asset", activeChat);
-});
 
 function renderLibrary() {
   const grid = document.getElementById("library-grid");

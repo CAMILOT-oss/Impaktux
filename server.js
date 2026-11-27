@@ -105,7 +105,8 @@ function cleanSite(input) {
     };
   });
 
-  const pf = s.portafolio && typeof s.portafolio === "object" ? s.portafolio : {};
+  const pf =
+    s.portafolio && typeof s.portafolio === "object" ? s.portafolio : {};
   const categorias = list(pf.categorias, 12).map((x, i) => {
     const label = str(x.label, 40);
     if (!label) throw bad(`La categoría #${i + 1} necesita un nombre.`);
@@ -296,7 +297,10 @@ http
           const site = cleanSite(b.site);
           const versions = readJSON(VERSIONS_FILE, []);
           const n =
-            versions.reduce((m, v) => Math.max(m, +String(v.id).slice(1) || 0), 0) + 1;
+            versions.reduce(
+              (m, v) => Math.max(m, +String(v.id).slice(1) || 0),
+              0,
+            ) + 1;
           const note = str(b.note, 120);
           versions.unshift({
             id: "v" + n,
@@ -327,6 +331,18 @@ http
         if (vm && req.method === "GET") {
           const v = readJSON(VERSIONS_FILE, []).find((x) => x.id === vm[1]);
           return v ? json(res, 200, v) : json(res, 404, { error: "No existe" });
+        }
+
+        // Borrar una versión guardada (no cambia el contenido publicado)
+        if (vm && req.method === "DELETE") {
+          const versions = readJSON(VERSIONS_FILE, []);
+          if (!versions.some((x) => x.id === vm[1]))
+            return json(res, 404, { error: "No existe" });
+          writeJSON(
+            VERSIONS_FILE,
+            versions.filter((x) => x.id !== vm[1]),
+          );
+          return json(res, 200, { ok: true });
         }
 
         if (p === "/api/agent/plan" && req.method === "POST") {
