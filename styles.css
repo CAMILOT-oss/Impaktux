@@ -155,26 +155,6 @@ body {
   color: var(--white);
 }
 
-.apple-ribbon {
-  background: #f5f5f7;
-  color: var(--impact-ink);
-  text-align: center;
-  padding: 0.65rem 1rem;
-  font-size: 0.84rem;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.06);
-}
-
-.apple-ribbon a {
-  color: var(--action-violet);
-  text-decoration: none;
-  font-weight: 600;
-  margin-left: 0.25rem;
-}
-
-.apple-ribbon a:hover {
-  text-decoration: underline;
-}
-
 /* =========================================================
    2. HERO, BLOQUES DESTACADOS & BENTO GRID ESTILO APPLE
    ========================================================= */
@@ -267,36 +247,11 @@ body {
   color: var(--impact-ink);
 }
 
-.apple-hero-stage {
-  margin-top: 2.75rem;
-}
-
-.stage-card {
-  max-width: 840px;
-  margin: 0 auto;
-  padding: 3.25rem 2rem;
-  border-radius: 28px;
-  background: linear-gradient(145deg, var(--impact-ink), var(--strategic-plum));
-  color: var(--warm-cream);
-  box-shadow: 0 24px 60px rgba(21, 19, 43, 0.18);
-}
-
 .stage-eyebrow {
   font-size: 0.75rem;
   font-weight: 700;
   letter-spacing: 0.12em;
   color: var(--peach-300);
-}
-
-.stage-card h3 {
-  font-size: 1.85rem;
-  margin: 0.5rem 0;
-}
-
-.stage-card p {
-  opacity: 0.85;
-  max-width: 560px;
-  margin: 0 auto;
 }
 
 .apple-feature-dark {
@@ -376,11 +331,6 @@ body {
   transition: var(--transition);
 }
 
-.btn-sm {
-  padding: 0.5rem 1.15rem;
-  font-size: 0.84rem;
-}
-
 .btn-block {
   width: 100%;
 }
@@ -393,16 +343,6 @@ body {
 .btn-coral:hover {
   transform: translateY(-2px);
   box-shadow: 0 12px 26px rgba(255, 107, 95, 0.35);
-}
-
-.btn-violet {
-  background-color: var(--action-violet);
-  color: var(--white);
-}
-
-.btn-violet:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 12px 26px rgba(104, 71, 216, 0.35);
 }
 
 .btn-outline {
@@ -563,16 +503,6 @@ body {
   margin: 0;
 }
 
-.deliverables-pill {
-  background: rgba(255, 107, 95, 0.16);
-  color: var(--emotion-coral);
-  font-size: 0.75rem;
-  font-weight: 800;
-  padding: 0.25rem 0.65rem;
-  border-radius: var(--radius-pill);
-  letter-spacing: 0.04em;
-}
-
 .service-list {
   list-style: none;
   display: grid;
@@ -699,103 +629,6 @@ body {
 /* =========================================================
    6. PÁGINA BLOG & MODAL DE LECTURA
    ========================================================= */
-.blog-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: 1.75rem;
-}
-
-.blog-card {
-  background: var(--white);
-  border: 1.5px solid rgba(104, 71, 216, 0.16);
-  border-radius: var(--radius-lg);
-  padding: 2rem;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  transition: var(--transition);
-}
-
-.blog-card:hover {
-  border-color: var(--action-violet);
-  transform: translateY(-3px);
-}
-
-.blog-tag {
-  font-size: 0.74rem;
-  font-weight: 800;
-  letter-spacing: 0.08em;
-  color: var(--action-violet);
-  margin-bottom: 0.65rem;
-  display: block;
-}
-
-.blog-card h3 {
-  font-size: 1.28rem;
-  font-weight: 800;
-  line-height: 1.3;
-  margin-bottom: 0.75rem;
-}
-
-.blog-card p {
-  font-size: 0.92rem;
-  color: var(--grey-500);
-  margin-bottom: 1.25rem;
-}
-
-.blog-read-btn {
-  background: none;
-  border: none;
-  color: var(--emotion-coral);
-  font-family: var(--font-main);
-  font-size: 0.9rem;
-  font-weight: 700;
-  text-align: left;
-  cursor: pointer;
-  padding: 0;
-}
-
-.blog-read-btn:hover {
-  text-decoration: underline;
-}
-
-.modal-backdrop {
-  position: fixed;
-  inset: 0;
-  background: rgba(21, 19, 43, 0.75);
-  backdrop-filter: blur(6px);
-  display: none;
-  align-items: center;
-  justify-content: center;
-  padding: 1.25rem;
-  z-index: 2500;
-}
-
-.modal-backdrop.open {
-  display: flex;
-}
-
-.modal-card {
-  background: var(--white);
-  color: var(--impact-ink);
-  width: min(640px, 100%);
-  max-height: 85vh;
-  overflow-y: auto;
-  border-radius: var(--radius-lg);
-  padding: 2.5rem;
-  position: relative;
-}
-
-.modal-close {
-  position: absolute;
-  top: 1.1rem;
-  right: 1.25rem;
-  background: none;
-  border: none;
-  font-size: 1.75rem;
-  cursor: pointer;
-  color: var(--grey-500);
-}
 
 /* =========================================================
    7. PÁGINA CONTACTO & FOOTER
@@ -949,22 +782,6 @@ body {
   color: var(--grey-500);
 }
 
-.admin-footer-link {
-  padding: 0.28rem 0.85rem;
-  border: 1px solid rgba(255, 179, 159, 0.35);
-  border-radius: var(--radius-pill);
-  color: var(--peach-300);
-  text-decoration: none;
-  font-size: 0.78rem;
-  transition: var(--transition);
-}
-
-.admin-footer-link:hover {
-  background-color: rgba(255, 107, 95, 0.16);
-  border-color: var(--emotion-coral);
-  color: var(--white);
-}
-
 @media (max-width: 860px) {
   .footer-grid {
     grid-template-columns: 1fr;
@@ -999,9 +816,5 @@ body {
   .contact-grid,
   .form-row {
     grid-template-columns: 1fr;
-  }
-  .footer-inner {
-    flex-direction: column;
-    text-align: center;
   }
 }

@@ -7,7 +7,13 @@ document.addEventListener("DOMContentLoaded", () => {
     String(v == null ? "" : v).replace(
       /[&<>"']/g,
       (c) =>
-        ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c],
+        ({
+          "&": "&amp;",
+          "<": "&lt;",
+          ">": "&gt;",
+          '"': "&quot;",
+          "'": "&#39;",
+        })[c],
     );
 
   const servicePanel = document.getElementById("service-panel");
@@ -21,12 +27,22 @@ document.addEventListener("DOMContentLoaded", () => {
   hideable.forEach((el) => (el.style.visibility = "hidden"));
   const showAll = () => hideable.forEach((el) => (el.style.visibility = ""));
 
-  const ctrl = new AbortController();
-  const timer = setTimeout(() => ctrl.abort(), 3000);
-  const siteReady = fetch("/api/site", { signal: ctrl.signal })
-    .then((r) => (r.ok ? r.json() : null))
-    .catch(() => null)
-    .finally(() => clearTimeout(timer));
+  // Solo se pide /api/site en las páginas que muestran ese contenido
+  // (servicios, planes y portafolio); en las demás no hace falta
+  const needsSite = !!(
+    servicePanel ||
+    plansGrid ||
+    (filterBar && portfolioGrid)
+  );
+  let siteReady = Promise.resolve(null);
+  if (needsSite) {
+    const ctrl = new AbortController();
+    const timer = setTimeout(() => ctrl.abort(), 3000);
+    siteReady = fetch("/api/site", { signal: ctrl.signal })
+      .then((r) => (r.ok ? r.json() : null))
+      .catch(() => null)
+      .finally(() => clearTimeout(timer));
+  }
 
   // =========================================================
   // 1. PESTAÑAS INTERACTIVAS DE LOS SERVICIOS (servicios.html)
@@ -239,74 +255,26 @@ document.addEventListener("DOMContentLoaded", () => {
         .querySelectorAll(".filter-btn")
         .forEach((b) => b.classList.toggle("active", b === btn));
       const filter = btn.dataset.filter;
-      portfolioGrid.querySelectorAll(".project-card[data-category]").forEach((card) => {
-        card.style.display =
-          filter === "todos" || card.dataset.category === filter ? "block" : "none";
-      });
+      portfolioGrid
+        .querySelectorAll(".project-card[data-category]")
+        .forEach((card) => {
+          card.style.display =
+            filter === "todos" || card.dataset.category === filter
+              ? "block"
+              : "none";
+        });
     });
   }
 
   siteReady.then((site) => {
-    if (servicePanel) renderServices(site ? site.servicios || [] : FALLBACK_LIST);
+    if (servicePanel)
+      renderServices(site ? site.servicios || [] : FALLBACK_LIST);
     if (site) {
       renderPlans(site.planes || []);
       renderPortfolio(site.portafolio);
     }
     showAll();
   });
-
-  // =========================================================
-  // 3. MODAL DE ARTÍCULOS DEL BLOG (blog.html)
-  // =========================================================
-  const ARTICLES = {
-    impresiones: {
-      tag: "ESTRATEGIA 360°",
-      title:
-        "Por qué una marca no crece solo por buenas redes (y cómo coordinar tu sistema)",
-      body: `<p style="margin:1rem 0;">Tu negocio es un sistema. Publicar contenido atractivo es el primer paso, pero si no existe coherencia entre tu identidad visual, tu experiencia digital y tu seguimiento comercial, las oportunidades se diluyen.</p>
-             <p>Cuando conectas Marca, Comunidad, Experiencia Digital y CRM alrededor de un mismo objetivo, cada acción suma al crecimiento real del negocio.</p>`,
-    },
-    ux: {
-      tag: "DISEÑO UX/UI",
-      title:
-        "UX que convierte: 4 errores que frenan a tus clientes en tu página web",
-      body: `<p style="margin:1rem 0;">1. Mensajes poco claros que no explican el valor de la marca en los primeros segundos.<br>2. Arquitectura desordenada que dificulta encontrar servicios o productos.<br>3. Formularios de contacto extensos o escondidos.<br>4. Interfaces no adaptadas a navegación móvil.</p>
-             <p>Diseñar pensando en la facilidad de uso del cliente transforma visitas en conversaciones comerciales.</p>`,
-    },
-    whatsapp: {
-      tag: "SISTEMAS & CRM",
-      title:
-        "Deja de perder oportunidades por información dispersa: cómo estructurar tu CRM",
-      body: `<p style="margin:1rem 0;">Cuando los prospectos llegan por distintos canales y el seguimiento depende solo de recordatorios manuales, muchas cotizaciones quedan sin respuesta oportuna.</p>
-             <p>Un sistema CRM bien configurado organiza cada contacto por etapa de venta, programa recordatorios y brinda visibilidad completa al equipo comercial.</p>`,
-    },
-  };
-
-  const blogModal = document.getElementById("blog-modal");
-  const modalBody = document.getElementById("modal-body");
-  const modalClose = document.getElementById("modal-close");
-
-  document.querySelectorAll(".blog-read-btn").forEach((btn) => {
-    btn.addEventListener("click", () => {
-      const art = ARTICLES[btn.dataset.article];
-      if (!art || !blogModal || !modalBody) return;
-      modalBody.innerHTML = `
-        <span class="blog-tag">${art.tag}</span>
-        <h2 style="font-size:1.5rem;margin-bottom:0.5rem;">${art.title}</h2>
-        ${art.body}
-      `;
-      blogModal.classList.add("open");
-    });
-  });
-
-  if (modalClose && blogModal) {
-    modalClose.addEventListener("click", () =>
-      blogModal.classList.remove("open"),
-    );
-    blogModal.addEventListener("click", (e) => {
-      if (e.target === blogModal) blogModal.classList.remove("open");
-    });
-  }
 
   // =========================================================
   // 4. FORMULARIO DE CONTACTO (contacto.html)

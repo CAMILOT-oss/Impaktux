@@ -4,6 +4,7 @@ const http = require("http");
 const fs = require("fs");
 const path = require("path");
 const crypto = require("crypto");
+const zlib = require("zlib");
 
 const ROOT = __dirname;
 
@@ -184,17 +185,46 @@ const MIME = {
   ".ico": "image/x-icon",
 };
 
+const GZIP_EXT = new Set([".html", ".css", ".js", ".svg"]);
+const gzCache = new Map();
+
 // Lista blanca de archivos públicos (incluye todas las páginas independientes y scripts/scripts.js)
 const PUBLIC =
   /^\/((index|servicios|portafolio|nosotros|contacto)\.html|styles\.css|scripts\/scripts\.js|assets\/[\w./-]+|admin\/login\.html|admin\/admin\.css)?$/;
 
+// Compresión gzip: solo si el navegador la acepta (Accept-Encoding)
+const acceptsGzip = (req) =>
+  /\bgzip\b/.test((req && req.headers["accept-encoding"]) || "");
+
+// ¿El navegador ya tiene esta versión? (cabecera If-None-Match vs ETag)
+const notModified = (req, etag) => {
+  const inm = req.headers["if-none-match"];
+  if (!inm) return false;
+  const strip = (t) => t.trim().replace(/^W\//, "");
+  return inm
+    .split(",")
+    .some((t) => t.trim() === "*" || strip(t) === strip(etag));
+};
+
 const json = (res, code, o, hd = {}) => {
-  res.writeHead(code, {
+  const data = Buffer.from(JSON.stringify(o));
+  const headers = {
     "Content-Type": "application/json",
     "Cache-Control": "no-store",
     ...hd,
-  });
-  res.end(JSON.stringify(o));
+  };
+  if (data.length > 1024 && acceptsGzip(res.req)) {
+    const z = zlib.gzipSync(data);
+    res.writeHead(code, {
+      ...headers,
+      "Content-Encoding": "gzip",
+      Vary: "Accept-Encoding",
+      "Content-Length": z.length,
+    });
+    return res.end(z);
+  }
+  res.writeHead(code, headers);
+  res.end(data);
 };
 
 const body = (req, max = 1e5) =>
@@ -275,9 +305,21 @@ http
         // Contenido público del sitio: lo leen servicios.html y portafolio.html
         if (p === "/api/site" && req.method === "GET") {
           const site = readJSON(SITE_FILE, null);
-          return site
-            ? json(res, 200, site)
-            : json(res, 404, { error: "Sin contenido" });
+          if (!site) return json(res, 404, { error: "Sin contenido" });
+          const etag = `W/"${crypto
+            .createHash("sha1")
+            .update(JSON.stringify(site))
+            .digest("base64url")}"`;
+          const cacheHd = {
+            ETag: etag,
+            "Cache-Control": "no-cache",
+            Vary: "Accept-Encoding",
+          };
+          if (notModified(req, etag)) {
+            res.writeHead(304, cacheHd);
+            return res.end();
+          }
+          return json(res, 200, site, cacheHd);
         }
 
         if (!me) {
@@ -430,10 +472,48 @@ http
         return res.end("No encontrado");
       }
 
-      res.writeHead(200, {
-        "Content-Type": MIME[path.extname(f)] || "application/octet-stream",
+      const ext = path.extname(f);
+      const st = fs.statSync(f);
+      const headers = {
+        "Content-Type": MIME[ext] || "application/octet-stream",
         "Cache-Control": isAdminPage ? "no-store" : "no-cache",
-      });
+      };
+      if (GZIP_EXT.has(ext)) headers.Vary = "Accept-Encoding";
+
+      // Caché: las páginas públicas llevan ETag y el navegador solo pregunta si
+      // cambiaron (304, sin descargar de nuevo). Las imágenes de /assets se
+      // guardan 1 hora. El admin sigue sin caché (no-store).
+      if (!isAdminPage) {
+        const etag = `W/"${st.size.toString(16)}-${Math.round(st.mtimeMs).toString(16)}"`;
+        headers.ETag = etag;
+        if (p.startsWith("/assets/"))
+          headers["Cache-Control"] = "public, max-age=3600";
+        if (notModified(req, etag)) {
+          res.writeHead(304, headers);
+          return res.end();
+        }
+      }
+
+      // Texto (html, css, js, svg): se envía comprimido y se guarda en memoria
+      // hasta que el archivo cambie
+      if (GZIP_EXT.has(ext)) {
+        if (acceptsGzip(req)) {
+          const mtime = st.mtimeMs;
+          let c = gzCache.get(f);
+          if (!c || c.mtime !== mtime) {
+            c = { mtime, buf: zlib.gzipSync(fs.readFileSync(f), { level: 9 }) };
+            gzCache.set(f, c);
+          }
+          res.writeHead(200, {
+            ...headers,
+            "Content-Encoding": "gzip",
+            "Content-Length": c.buf.length,
+          });
+          return res.end(c.buf);
+        }
+      }
+
+      res.writeHead(200, headers);
       fs.createReadStream(f).pipe(res);
     } catch (e) {
       json(res, e.status || 500, { error: e.message || "Error interno" });
