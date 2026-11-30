@@ -1,3 +1,6 @@
+// Avisa al CSS que hay JavaScript (el menú móvil solo se colapsa si puede reabrirse)
+document.documentElement.classList.add("js");
+
 document.addEventListener("DOMContentLoaded", () => {
   // =========================================================
   // CONTENIDO EDITABLE DESDE EL PANEL ADMIN (servicios, planes y portafolio)
@@ -21,6 +24,34 @@ document.addEventListener("DOMContentLoaded", () => {
   const plansGrid = document.getElementById("plans-grid");
   const filterBar = document.getElementById("filter-bar");
   const portfolioGrid = document.getElementById("portfolio-grid");
+  const interestSelect = document.getElementById("service-interest");
+
+  // =========================================================
+  // 0. MENÚ MÓVIL (todas las páginas)
+  // =========================================================
+  const navBar = document.querySelector(".apple-navbar");
+  const navToggle = document.querySelector(".nav-toggle");
+  if (navBar && navToggle) {
+    const setNav = (open, returnFocus) => {
+      navBar.classList.toggle("is-open", open);
+      navToggle.setAttribute("aria-expanded", String(open));
+      if (!open && returnFocus) navToggle.focus();
+    };
+    const isOpen = () => navToggle.getAttribute("aria-expanded") === "true";
+    navToggle.addEventListener("click", () => setNav(!isOpen()));
+    // Escape cierra el menú y devuelve el foco al botón
+    document.addEventListener("keydown", (e) => {
+      if (e.key === "Escape" && isOpen()) setNav(false, true);
+    });
+    // Un clic fuera de la barra también lo cierra
+    document.addEventListener("click", (e) => {
+      if (isOpen() && !navBar.contains(e.target)) setNav(false);
+    });
+    // Al pasar a escritorio el menú vuelve a su estado normal
+    window
+      .matchMedia("(max-width: 860px)")
+      .addEventListener("change", () => setNav(false));
+  }
 
   // Oculta el contenido de respaldo mientras llega el contenido real (evita parpadeos)
   const hideable = [plansGrid, filterBar, portfolioGrid].filter(Boolean);
@@ -32,6 +63,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const needsSite = !!(
     servicePanel ||
     plansGrid ||
+    interestSelect ||
     (filterBar && portfolioGrid)
   );
   let siteReady = Promise.resolve(null);
@@ -50,7 +82,7 @@ document.addEventListener("DOMContentLoaded", () => {
   const FALLBACK_SERVICES = {
     redes: {
       eyebrow: "COMUNICACIÓN Y COMUNIDAD",
-      title: "Gestión Redes Sociales",
+      title: "Gestión de redes sociales",
       description:
         "Tu marca tiene algo que decir. Hagamos que las personas quieran escucharla. Diseñamos estrategias de comunicación digital que combinan planificación, creatividad y contenido visual para construir una presencia coherente y fortalecer la relación entre las marcas y sus comunidades.",
       deliverables: [
@@ -83,7 +115,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     marca: {
       eyebrow: "VISUALES QUE IMPACTAN",
-      title: "Diseño Gráfico",
+      title: "Diseño gráfico",
       description:
         "No diseñamos solamente cómo se ve una marca. Construimos cómo se reconoce. Una marca sólida necesita una identidad que exprese su personalidad, transmita sus valores y mantenga coherencia en cada punto de contacto. Transformamos ideas de negocio en sistemas de identidad visual con propósito, carácter y posibilidades de crecimiento.",
       deliverables: [
@@ -99,7 +131,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     eventos: {
       eyebrow: "ACTIVACIONES QUE MARCAN",
-      title: "Organización de Eventos",
+      title: "Organización de eventos",
       description:
         "Un evento es mucho más que una fecha en el calendario, es una oportunidad para conectar personas, comunicar una idea y convertir una marca en una experiencia tangible. Combinamos planeación, creatividad y coordinación para desarrollar experiencias presenciales y digitales alineadas con los objetivos de cada organización.",
       deliverables: [
@@ -116,7 +148,7 @@ document.addEventListener("DOMContentLoaded", () => {
     },
     automatizacion: {
       eyebrow: "PROCESOS COMERCIALES ORGANIZADOS",
-      title: "Sistemas Automatizados",
+      title: "Sistemas automatizados",
       description:
         "Menos tareas repetitivas. Más tiempo para hacer crecer tu negocio. Cuando la información está dispersa y el seguimiento depende exclusivamente de tareas manuales, las oportunidades comerciales pueden perderse. Implementamos soluciones de CRM y automatización para organizar contactos, estructurar procesos y facilitar el seguimiento de las oportunidades de venta.",
       deliverables: [
@@ -312,7 +344,30 @@ document.addEventListener("DOMContentLoaded", () => {
     });
   }
 
+  // Opciones del select «¿Qué solución te interesa?»: salen del mismo contenido
+  // que se edita en el admin, así nombres y precios nunca quedan desfasados
+  const renderInterestOptions = (site) => {
+    const servicios = (site.servicios || []).filter((s) => s.title);
+    const planes = (site.planes || []).filter((p) => p.name);
+    if (!servicios.length && !planes.length) return;
+    const keep = interestSelect.value;
+    const opt = (v) => `<option value="${esc(v)}">${esc(v)}</option>`;
+    interestSelect.innerHTML =
+      `<option value="" disabled>Elige una opción</option>` +
+      (servicios.length
+        ? `<optgroup label="Servicios">${servicios.map((s) => opt(s.title)).join("")}</optgroup>`
+        : "") +
+      (planes.length
+        ? `<optgroup label="Planes">${planes
+            .map((p) => opt(p.price ? `${p.name} (${p.price})` : p.name))
+            .join("")}</optgroup>`
+        : "");
+    const stillThere = [...interestSelect.options].some((o) => o.value === keep);
+    interestSelect.value = stillThere ? keep : "";
+  };
+
   siteReady.then((site) => {
+    if (interestSelect && site) renderInterestOptions(site);
     if (servicePanel)
       renderServices(site ? site.servicios || [] : FALLBACK_LIST);
     if (site) {

@@ -1,5 +1,255 @@
 [
   {
+    "id": "v6",
+    "date": "2026-11-30T21:26:25.626Z",
+    "summary": "5 servicios · 4 planes · 6 marcas",
+    "data": {
+      "servicios": [
+        {
+          "id": "redes",
+          "title": "Gestión de redes sociales",
+          "eyebrow": "COMUNICACIÓN Y COMUNIDAD",
+          "description": "Tu marca tiene algo que decir. Hagamos que las personas quieran escucharla. Diseñamos estrategias de comunicación digital que combinan planificación, creatividad y contenido visual para construir una presencia coherente y fortalecer la relación entre las marcas y sus comunidades.",
+          "deliverables": [
+            "Estrategia y planificación de contenidos",
+            "Conceptualización creativa y diseño de piezas visuales",
+            "Programación y gestión de publicaciones",
+            "Seguimiento de indicadores y recomendaciones de mejora",
+            "Creación y adaptación de contenido para redes sociales",
+            "Redacción de textos y llamados a la acción",
+            "Manejo de pauta digital en Meta Ads"
+          ],
+          "kpiValue": "360°",
+          "kpiLabel": "Presencia coherente y conexión real con tu comunidad"
+        },
+        {
+          "id": "ux",
+          "title": "Diseño UX/UI",
+          "eyebrow": "EXPERIENCIAS QUE TRANSFORMAN",
+          "description": "Una página web o una aplicación no debería ser solamente atractiva. Debe ayudar a las personas a encontrar lo que necesitan, comprender qué hacer y completar sus objetivos con facilidad. En Impaktux conectamos diseño, estructura y experiencia de usuario para crear productos digitales intuitivos y coherentes con la identidad de cada marca.",
+          "deliverables": [
+            "Investigación y definición de necesidades de usuario",
+            "Arquitectura de información",
+            "Diseño de flujos y wireframes",
+            "Diseño de interfaces para web y aplicaciones móviles",
+            "Sistemas de diseño y componentes visuales",
+            "Validación de usabilidad y ajustes según el alcance"
+          ],
+          "kpiValue": "UX/UI",
+          "kpiLabel": "Productos digitales intuitivos orientados a conversión"
+        },
+        {
+          "id": "marca",
+          "title": "Diseño gráfico",
+          "eyebrow": "VISUALES QUE IMPACTAN",
+          "description": "No diseñamos solamente cómo se ve una marca. Construimos cómo se reconoce. Una marca sólida necesita una identidad que exprese su personalidad, transmita sus valores y mantenga coherencia en cada punto de contacto. Transformamos ideas de negocio en sistemas de identidad visual con propósito, carácter y posibilidades de crecimiento.",
+          "deliverables": [
+            "Exploración y diagnóstico de marca",
+            "Conceptualización y dirección creativa",
+            "Diseño de logotipo y sus versiones",
+            "Definición de paleta cromática y tipografías",
+            "Diseño de identidad para marcas, empresas y eventos",
+            "Creación de manuales y lineamientos de marca"
+          ],
+          "kpiValue": "100%",
+          "kpiLabel": "Coherencia visual en cada punto de contacto"
+        },
+        {
+          "id": "eventos",
+          "title": "Organización de eventos",
+          "eyebrow": "ACTIVACIONES QUE MARCAN",
+          "description": "Un evento es mucho más que una fecha en el calendario, es una oportunidad para conectar personas, comunicar una idea y convertir una marca en una experiencia tangible. Combinamos planeación, creatividad y coordinación para desarrollar experiencias presenciales y digitales alineadas con los objetivos de cada organización.",
+          "deliverables": [
+            "Conceptualización y diseño de la experiencia",
+            "Planeación y coordinación del evento",
+            "Diseño de identidad gráfica y materiales de comunicación",
+            "Coordinación de proveedores y recursos contratados",
+            "Organización de cronogramas y necesidades operativas",
+            "Acompañamiento durante la ejecución, según el alcance",
+            "Evaluación posterior y recomendaciones"
+          ],
+          "kpiValue": "BTL",
+          "kpiLabel": "Experiencias presenciales y digitales memorables"
+        },
+        {
+          "id": "automatizacion",
+          "title": "Sistemas automatizados",
+          "eyebrow": "PROCESOS COMERCIALES ORGANIZADOS",
+          "description": "Menos tareas repetitivas. Más tiempo para hacer crecer tu negocio. Cuando la información está dispersa y el seguimiento depende exclusivamente de tareas manuales, las oportunidades comerciales pueden perderse. Implementamos soluciones de CRM y automatización para organizar contactos, estructurar procesos y facilitar el seguimiento de las oportunidades de venta.",
+          "deliverables": [
+            "Diagnóstico y mapeo de procesos comerciales",
+            "Selección y configuración de herramientas CRM",
+            "Organización de contactos y etapas de venta",
+            "Automatización de tareas y recordatorios",
+            "Configuración de flujos de seguimiento comercial",
+            "Integración de herramientas compatibles, según el proyecto",
+            "Capacitación y documentación para los equipos"
+          ],
+          "kpiValue": "CRM",
+          "kpiLabel": "Seguimiento estructurado de cada oportunidad comercial"
+        }
+      ],
+      "planes": [
+        {
+          "id": "spark",
+          "name": "Plan Spark",
+          "badge": "IDEAL PARA EMPEZAR",
+          "description": "Para emprendedores y negocios que necesitan establecer una base coherente para su marca y su presencia digital.",
+          "features": [
+            "Diagnóstico inicial y recomendaciones",
+            "Estrategia básica de comunicación",
+            "Contenido para redes sociales",
+            "Revisión de oportunidades de mejora digital",
+            "Mapeo inicial del proceso comercial"
+          ],
+          "price": "$1.800.000 COP/mes",
+          "cta": "Elegir plan Spark",
+          "destacado": false
+        },
+        {
+          "id": "flow",
+          "name": "Plan Flow",
+          "badge": "IDEAL PARA HACER CRECER",
+          "description": "Para negocios que buscan coordinar su comunicación con una experiencia digital y un proceso de seguimiento comercial.",
+          "features": [
+            "Estrategia y producción de contenido",
+            "Diseño de una landing page o flujo digital",
+            "Configuración de un flujo comercial básico",
+            "Concepto preliminar para experiencia de marca",
+            "Revisión de resultados y mejoras"
+          ],
+          "price": "$3.500.000 COP/mes",
+          "cta": "Elegir plan Flow",
+          "destacado": false
+        },
+        {
+          "id": "pulse",
+          "name": "Plan Pulse",
+          "badge": "TRANSFORMA TU NEGOCIO",
+          "description": "Para empresas que necesitan una estrategia coordinada entre su comunicación, sus experiencias digitales y procesos comerciales.",
+          "features": [
+            "Dirección creativa y coherencia de marca",
+            "Estrategia y producción de contenido",
+            "Diseño de experiencia digital prioritaria",
+            "Implementación de flujo principal de CRM",
+            "Conceptualización de activación o evento"
+          ],
+          "price": "$5.500.000 COP/mes",
+          "cta": "Elegir plan Pulse",
+          "destacado": true
+        },
+        {
+          "id": "orbit",
+          "name": "Plan Orbit",
+          "badge": "ECOSISTEMA PARA TU NEGOCIO",
+          "description": "Para organizaciones que buscan acompañamiento integral con todas las especialidades coordinadas alrededor de objetivos de negocio.",
+          "features": [
+            "Dirección estratégica de marca",
+            "Gestión de contenido y pauta digital",
+            "Diseño UX/UI evolutivo prioritario",
+            "CRM y automatizaciones comerciales",
+            "Planeación de eventos y hoja de ruta"
+          ],
+          "price": "$8.500.000 COP/mes",
+          "cta": "Elegir plan Orbit",
+          "destacado": false
+        }
+      ],
+      "portafolio": {
+        "categorias": [
+          {
+            "id": "redes",
+            "label": "Redes sociales"
+          },
+          {
+            "id": "ux",
+            "label": "Diseño UX/UI"
+          },
+          {
+            "id": "marca",
+            "label": "Diseño gráfico"
+          },
+          {
+            "id": "eventos",
+            "label": "Eventos"
+          },
+          {
+            "id": "crm",
+            "label": "CRM y automatización"
+          }
+        ],
+        "marcas": [
+          {
+            "id": "m1",
+            "category": "redes",
+            "badge": "GESTIÓN REDES SOCIALES",
+            "name": "Papa a la Lata",
+            "description": "Estrategia de contenido, conceptualización creativa de campañas de temporada y diseño visual para empresa familiar 100% colombiana con más de 20 años de trayectoria.",
+            "metrics": [
+              "+4.280 seguidores",
+              "Comunidad activa"
+            ]
+          },
+          {
+            "id": "m2",
+            "category": "ux",
+            "badge": "DISEÑO UX/UI & WEB",
+            "name": "AAA Gas Natural & Apps Móviles",
+            "description": "Arquitectura de información, diseño de interfaces web responsivas y flujos móviles intuitivos (formularios de contacto, reservas y experiencia de usuario).",
+            "metrics": [
+              "Web & App Mobile",
+              "Navegación intuitiva"
+            ]
+          },
+          {
+            "id": "m3",
+            "category": "eventos",
+            "badge": "EVENTOS & ACTIVACIONES",
+            "name": "Madrid Trucks — La Ruta Nos Une",
+            "description": "Planeación integral, identidad visual del evento, diseño de indumentaria, material BTL y acompañamiento operativo para exhibición y encuentro del sector transporte.",
+            "metrics": [
+              "Activación presencial",
+              "Identidad 360°"
+            ]
+          },
+          {
+            "id": "m4",
+            "category": "marca",
+            "badge": "DISEÑO GRÁFICO & MARCA",
+            "name": "Asistransport S.A.S & Medalla Motors",
+            "description": "Desarrollo de identidad visual, señalética corporativa, piezas comerciales para el 2do Congreso de Mujeres y Transporte y sistemas gráficos unificados.",
+            "metrics": [
+              "Manual de marca",
+              "Material corporativo"
+            ]
+          },
+          {
+            "id": "m5",
+            "category": "redes",
+            "badge": "CONTENIDO & CONVERSIÓN",
+            "name": "Hadara Store",
+            "description": "Dirección visual minimalista y estrategia de publicaciones para lanzamientos de colección en Instagram orientadas a tráfico y conversión en tienda.",
+            "metrics": [
+              "+98% interacción",
+              "Estética editorial"
+            ]
+          },
+          {
+            "id": "m6",
+            "category": "crm",
+            "badge": "SISTEMAS AUTOMATIZADOS",
+            "name": "Implementación CRM & Embudos (HighLevel)",
+            "description": "Diagnóstico de procesos comerciales, organización de contactos por etapas de venta y configuración de flujos de seguimiento automático para equipos comerciales.",
+            "metrics": [
+              "Embudo organizado",
+              "Seguimiento oportuno"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  {
     "id": "v2",
     "date": "2026-11-25T02:44:29.316Z",
     "summary": "5 servicios · 4 planes · 6 marcas",
@@ -185,7 +435,10 @@
             "badge": "GESTIÓN REDES SOCIALES",
             "name": "Papa a la Lata",
             "description": "Estrategia de contenido, conceptualización creativa de campañas de temporada y diseño visual para empresa familiar 100% colombiana con más de 20 años de trayectoria.",
-            "metrics": ["+4.280 seguidores", "Comunidad activa"]
+            "metrics": [
+              "+4.280 seguidores",
+              "Comunidad activa"
+            ]
           },
           {
             "id": "m2",
@@ -193,7 +446,10 @@
             "badge": "DISEÑO UX/UI & WEB",
             "name": "AAA Gas Natural & Apps Móviles",
             "description": "Arquitectura de información, diseño de interfaces web responsivas y flujos móviles intuitivos (formularios de contacto, reservas y experiencia de usuario).",
-            "metrics": ["Web & App Mobile", "Navegación intuitiva"]
+            "metrics": [
+              "Web & App Mobile",
+              "Navegación intuitiva"
+            ]
           },
           {
             "id": "m3",
@@ -201,7 +457,10 @@
             "badge": "EVENTOS & ACTIVACIONES",
             "name": "Madrid Trucks — La Ruta Nos Une",
             "description": "Planeación integral, identidad visual del evento, diseño de indumentaria, material BTL y acompañamiento operativo para exhibición y encuentro del sector transporte.",
-            "metrics": ["Activación presencial", "Identidad 360°"]
+            "metrics": [
+              "Activación presencial",
+              "Identidad 360°"
+            ]
           },
           {
             "id": "m4",
@@ -209,7 +468,10 @@
             "badge": "DISEÑO GRÁFICO & MARCA",
             "name": "Asistransport S.A.S & Medalla Motors",
             "description": "Desarrollo de identidad visual, señalética corporativa, piezas comerciales para el 2do Congreso de Mujeres y Transporte y sistemas gráficos unificados.",
-            "metrics": ["Manual de marca", "Material corporativo"]
+            "metrics": [
+              "Manual de marca",
+              "Material corporativo"
+            ]
           },
           {
             "id": "m5",
@@ -217,7 +479,10 @@
             "badge": "CONTENIDO & CONVERSIÓN",
             "name": "Hadara Store",
             "description": "Dirección visual minimalista y estrategia de publicaciones para lanzamientos de colección en Instagram orientadas a tráfico y conversión en tienda.",
-            "metrics": ["+98% interacción", "Estética editorial"]
+            "metrics": [
+              "+98% interacción",
+              "Estética editorial"
+            ]
           },
           {
             "id": "m6",
@@ -225,248 +490,10 @@
             "badge": "SISTEMAS AUTOMATIZADOS",
             "name": "Implementación CRM & Embudos (HighLevel)",
             "description": "Diagnóstico de procesos comerciales, organización de contactos por etapas de venta y configuración de flujos de seguimiento automático para equipos comerciales.",
-            "metrics": ["Embudo organizado", "Seguimiento oportuno"]
-          }
-        ]
-      }
-    }
-  },
-  {
-    "id": "v1",
-    "date": "2026-11-24T19:32:06.003Z",
-    "summary": "6 servicios · 4 planes · 6 marcas",
-    "data": {
-      "servicios": [
-        {
-          "id": "redes",
-          "title": "Gestión Redes Sociales",
-          "eyebrow": "COMUNICACIÓN Y COMUNIDAD",
-          "description": "Tu marca tiene algo que decir. Hagamos que las personas quieran escucharla. Diseñamos estrategias de comunicación digital que combinan planificación, creatividad y contenido visual para construir una presencia coherente y fortalecer la relación entre las marcas y sus comunidades.",
-          "deliverables": [
-            "Estrategia y planificación de contenidos",
-            "Conceptualización creativa y diseño de piezas visuales",
-            "Programación y gestión de publicaciones",
-            "Seguimiento de indicadores y recomendaciones de mejora",
-            "Creación y adaptación de contenido para redes sociales",
-            "Redacción de textos y llamados a la acción",
-            "Manejo de pauta digital en Meta Ads"
-          ],
-          "kpiValue": "360°",
-          "kpiLabel": "Presencia coherente y conexión real con tu comunidad"
-        },
-        {
-          "id": "ux",
-          "title": "Diseño UX/UI",
-          "eyebrow": "EXPERIENCIAS QUE TRANSFORMAN",
-          "description": "Una página web o una aplicación no debería ser solamente atractiva. Debe ayudar a las personas a encontrar lo que necesitan, comprender qué hacer y completar sus objetivos con facilidad. En Impaktux conectamos diseño, estructura y experiencia de usuario para crear productos digitales intuitivos y coherentes con la identidad de cada marca.",
-          "deliverables": [
-            "Investigación y definición de necesidades de usuario",
-            "Arquitectura de información",
-            "Diseño de flujos y wireframes",
-            "Diseño de interfaces para web y aplicaciones móviles",
-            "Sistemas de diseño y componentes visuales",
-            "Validación de usabilidad y ajustes según el alcance"
-          ],
-          "kpiValue": "UX/UI",
-          "kpiLabel": "Productos digitales intuitivos orientados a conversión"
-        },
-        {
-          "id": "marca",
-          "title": "Diseño Gráfico",
-          "eyebrow": "VISUALES QUE IMPACTAN",
-          "description": "No diseñamos solamente cómo se ve una marca. Construimos cómo se reconoce. Una marca sólida necesita una identidad que exprese su personalidad, transmita sus valores y mantenga coherencia en cada punto de contacto. Transformamos ideas de negocio en sistemas de identidad visual con propósito, carácter y posibilidades de crecimiento.",
-          "deliverables": [
-            "Exploración y diagnóstico de marca",
-            "Conceptualización y dirección creativa",
-            "Diseño de logotipo y sus versiones",
-            "Definición de paleta cromática y tipografías",
-            "Diseño de identidad para marcas, empresas y eventos",
-            "Creación de manuales y lineamientos de marca"
-          ],
-          "kpiValue": "100%",
-          "kpiLabel": "Coherencia visual en cada punto de contacto"
-        },
-        {
-          "id": "eventos",
-          "title": "Organización de Eventos",
-          "eyebrow": "ACTIVACIONES QUE MARCAN",
-          "description": "Un evento es mucho más que una fecha en el calendario, es una oportunidad para conectar personas, comunicar una idea y convertir una marca en una experiencia tangible. Combinamos planeación, creatividad y coordinación para desarrollar experiencias presenciales y digitales alineadas con los objetivos de cada organización.",
-          "deliverables": [
-            "Conceptualización y diseño de la experiencia",
-            "Planeación y coordinación del evento",
-            "Diseño de identidad gráfica y materiales de comunicación",
-            "Coordinación de proveedores y recursos contratados",
-            "Organización de cronogramas y necesidades operativas",
-            "Acompañamiento durante la ejecución, según el alcance",
-            "Evaluación posterior y recomendaciones"
-          ],
-          "kpiValue": "BTL",
-          "kpiLabel": "Experiencias presenciales y digitales memorables"
-        },
-        {
-          "id": "automatizacion",
-          "title": "Sistemas Automatizados",
-          "eyebrow": "PROCESOS COMERCIALES ORGANIZADOS",
-          "description": "Menos tareas repetitivas. Más tiempo para hacer crecer tu negocio. Cuando la información está dispersa y el seguimiento depende exclusivamente de tareas manuales, las oportunidades comerciales pueden perderse. Implementamos soluciones de CRM y automatización para organizar contactos, estructurar procesos y facilitar el seguimiento de las oportunidades de venta.",
-          "deliverables": [
-            "Diagnóstico y mapeo de procesos comerciales",
-            "Selección y configuración de herramientas CRM",
-            "Organización de contactos y etapas de venta",
-            "Automatización de tareas y recordatorios",
-            "Configuración de flujos de seguimiento comercial",
-            "Integración de herramientas compatibles, según el proyecto",
-            "Capacitación y documentación para los equipos"
-          ],
-          "kpiValue": "CRM",
-          "kpiLabel": "Seguimiento estructurado de cada oportunidad comercial"
-        },
-        {
-          "id": "smwv3c7igl7z",
-          "title": "PRUEBA",
-          "eyebrow": "PRUEBA",
-          "description": "ESTOY HACIENDO PRUEBA",
-          "deliverables": ["PRUEBA", "PRUEBA2", "PRUEBA 3"],
-          "kpiValue": "",
-          "kpiLabel": ""
-        }
-      ],
-      "planes": [
-        {
-          "id": "spark",
-          "name": "PLAN SPARK",
-          "badge": "IDEAL PARA EMPEZAR",
-          "description": "Para emprendedores y negocios que necesitan establecer una base coherente para su marca y su presencia digital.",
-          "features": [
-            "Diagnóstico inicial y recomendaciones",
-            "Estrategia básica de comunicación",
-            "Contenido para redes sociales",
-            "Revisión de oportunidades de mejora digital",
-            "Mapeo inicial del proceso comercial"
-          ],
-          "price": "$1.800.000 COP/mes",
-          "cta": "Elegir Plan Spark",
-          "destacado": false
-        },
-        {
-          "id": "flow",
-          "name": "PLAN FLOW",
-          "badge": "IDEAL PARA HACER CRECER",
-          "description": "Para negocios que buscan coordinar su comunicación con una experiencia digital y un proceso de seguimiento comercial.",
-          "features": [
-            "Estrategia y producción de contenido",
-            "Diseño de una landing page o flujo digital",
-            "Configuración de un flujo comercial básico",
-            "Concepto preliminar para experiencia de marca",
-            "Revisión de resultados y mejoras"
-          ],
-          "price": "$3.500.000 COP/mes",
-          "cta": "Elegir Plan Flow",
-          "destacado": false
-        },
-        {
-          "id": "pulse",
-          "name": "PLAN PULSE",
-          "badge": "TRANSFORMA TU NEGOCIO",
-          "description": "Para empresas que necesitan una estrategia coordinada entre su comunicación, sus experiencias digitales y procesos comerciales.",
-          "features": [
-            "Dirección creativa y coherencia de marca",
-            "Estrategia y producción de contenido",
-            "Diseño de experiencia digital prioritaria",
-            "Implementación de flujo principal de CRM",
-            "Conceptualización de activación o evento"
-          ],
-          "price": "$5.500.000 COP/mes",
-          "cta": "Elegir Plan Pulse",
-          "destacado": true
-        },
-        {
-          "id": "orbit",
-          "name": "PLAN ORBIT",
-          "badge": "ECOSISTEMA PARA TU NEGOCIO",
-          "description": "Para organizaciones que buscan acompañamiento integral con todas las especialidades coordinadas alrededor de objetivos de negocio.",
-          "features": [
-            "Dirección estratégica de marca",
-            "Gestión de contenido y pauta digital",
-            "Diseño UX/UI evolutivo prioritario",
-            "CRM y automatizaciones comerciales",
-            "Planeación de eventos y hoja de ruta"
-          ],
-          "price": "$8.500.000 COP/mes",
-          "cta": "Elegir Plan Orbit",
-          "destacado": false
-        }
-      ],
-      "portafolio": {
-        "categorias": [
-          {
-            "id": "redes",
-            "label": "Redes Sociales"
-          },
-          {
-            "id": "ux",
-            "label": "Diseño UX/UI"
-          },
-          {
-            "id": "marca",
-            "label": "Diseño Gráfico"
-          },
-          {
-            "id": "eventos",
-            "label": "Eventos"
-          },
-          {
-            "id": "crm",
-            "label": "CRM & Automatización"
-          }
-        ],
-        "marcas": [
-          {
-            "id": "m1",
-            "category": "redes",
-            "badge": "GESTIÓN REDES SOCIALES",
-            "name": "Papa a la Lata",
-            "description": "Estrategia de contenido, conceptualización creativa de campañas de temporada y diseño visual para empresa familiar 100% colombiana con más de 20 años de trayectoria.",
-            "metrics": ["+4.280 seguidores", "Comunidad activa"]
-          },
-          {
-            "id": "m2",
-            "category": "ux",
-            "badge": "DISEÑO UX/UI & WEB",
-            "name": "AAA Gas Natural & Apps Móviles",
-            "description": "Arquitectura de información, diseño de interfaces web responsivas y flujos móviles intuitivos (formularios de contacto, reservas y experiencia de usuario).",
-            "metrics": ["Web & App Mobile", "Navegación intuitiva"]
-          },
-          {
-            "id": "m3",
-            "category": "eventos",
-            "badge": "EVENTOS & ACTIVACIONES",
-            "name": "Madrid Trucks — La Ruta Nos Une",
-            "description": "Planeación integral, identidad visual del evento, diseño de indumentaria, material BTL y acompañamiento operativo para exhibición y encuentro del sector transporte.",
-            "metrics": ["Activación presencial", "Identidad 360°"]
-          },
-          {
-            "id": "m4",
-            "category": "marca",
-            "badge": "DISEÑO GRÁFICO & MARCA",
-            "name": "Asistransport S.A.S & Medalla Motors",
-            "description": "Desarrollo de identidad visual, señalética corporativa, piezas comerciales para el 2do Congreso de Mujeres y Transporte y sistemas gráficos unificados.",
-            "metrics": ["Manual de marca", "Material corporativo"]
-          },
-          {
-            "id": "m5",
-            "category": "redes",
-            "badge": "CONTENIDO & CONVERSIÓN",
-            "name": "Hadara Store",
-            "description": "Dirección visual minimalista y estrategia de publicaciones para lanzamientos de colección en Instagram orientadas a tráfico y conversión en tienda.",
-            "metrics": ["+98% interacción", "Estética editorial"]
-          },
-          {
-            "id": "m6",
-            "category": "crm",
-            "badge": "SISTEMAS AUTOMATIZADOS",
-            "name": "Implementación CRM & Embudos (HighLevel)",
-            "description": "Diagnóstico de procesos comerciales, organización de contactos por etapas de venta y configuración de flujos de seguimiento automático para equipos comerciales.",
-            "metrics": ["Embudo organizado", "Seguimiento oportuno"]
+            "metrics": [
+              "Embudo organizado",
+              "Seguimiento oportuno"
+            ]
           }
         ]
       }

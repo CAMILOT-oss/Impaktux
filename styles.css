@@ -79,6 +79,8 @@ body {
 }
 
 .nav-left {
+  grid-column: 1;
+  grid-row: 1;
   justify-content: flex-end;
   padding-right: 2.5rem;
 }
@@ -89,6 +91,8 @@ body {
 }
 
 .nav-right-wrap {
+  grid-column: 3;
+  grid-row: 1;
   display: flex;
   align-items: center;
   justify-content: flex-start;
@@ -137,12 +141,58 @@ body {
 }
 
 .nav-side a:hover,
-.nav-side a.active {
+.nav-side a[aria-current="page"] {
   color: var(--white);
-  font-weight: 700;
+}
+
+/* Página actual: subrayado coral (no depende solo del color) y sin cambiar el peso para que el menú no se mueva */
+.nav-side a[aria-current="page"] {
+  text-decoration: underline;
+  text-decoration-color: var(--emotion-coral);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 8px;
+}
+
+/* Botón de menú (solo móvil; en escritorio no existe) */
+.nav-toggle {
+  display: none;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  border-radius: var(--radius-pill);
+  color: var(--warm-cream);
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.nav-toggle:hover {
+  background: rgba(255, 255, 255, 0.12);
+}
+
+.nav-toggle .icon-close,
+.nav-toggle[aria-expanded="true"] .icon-bars {
+  display: none;
+}
+
+.nav-toggle[aria-expanded="true"] .icon-close {
+  display: inline;
+}
+
+.nav-toggle:focus-visible,
+.nav-side a:focus-visible,
+.nav-center-logo:focus-visible,
+.btn-nav-cotizar:focus-visible {
+  outline: 2px solid var(--emotion-coral);
+  outline-offset: 2px;
 }
 
 .nav-center-logo {
+  grid-column: 2;
+  grid-row: 1;
   color: var(--white);
   text-decoration: none;
   display: flex;
@@ -199,16 +249,6 @@ body {
   margin: 0 auto 1.75rem;
   color: var(--grey-500);
   line-height: 1.48;
-}
-
-.apple-hero-content h1.hero-tagline {
-  font-size: clamp(1.2rem, 2.5vw, 1.55rem);
-  font-weight: 500;
-  letter-spacing: normal;
-  line-height: 1.48;
-  color: var(--impact-ink);
-  max-width: 650px;
-  margin: 0 auto 2rem;
 }
 
 .apple-cta-pair {
@@ -850,10 +890,11 @@ body {
     padding: 0.25rem 0;
   }
   .apple-nav-grid {
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: 1fr auto auto;
     grid-template-areas:
-      "logo cta"
-      "left right";
+      "logo cta toggle"
+      "left left left"
+      "right right right";
     gap: 0 0.5rem;
     /* .apple-nav-grid { width: 100% } anula el ancho de .container: en móvil damos el margen lateral aquí */
     padding: 0 5%;
@@ -871,18 +912,38 @@ body {
     margin-left: 0;
     min-height: 44px;
   }
+  /* El botón de menú solo aparece si scripts.js cargó (clase .js); sin JS los enlaces quedan visibles */
+  .js .nav-toggle {
+    grid-area: toggle;
+    display: inline-flex;
+  }
   .nav-left,
   .nav-right {
-    padding: 0;
+    flex-direction: column;
+    align-items: stretch;
     gap: 0;
-    flex-wrap: wrap;
-    justify-content: center;
+    padding: 0;
+    border-top: 1px solid rgba(255, 255, 255, 0.08);
   }
   .nav-left {
     grid-area: left;
+    margin-top: 0.25rem;
   }
   .nav-right {
     grid-area: right;
+  }
+  .nav-side a {
+    display: flex;
+    padding: 0 0.25rem;
+    font-size: 1rem;
+  }
+  .js .nav-left,
+  .js .nav-right {
+    display: none;
+  }
+  .js .apple-navbar.is-open .nav-left,
+  .js .apple-navbar.is-open .nav-right {
+    display: flex;
   }
   .apple-bento-grid,
   .service-detail-grid,
@@ -932,4 +993,13 @@ body {
 
 main:focus {
   outline: none;
+}
+
+/* Selects con opción inicial «Elige una opción»: texto secundario hasta que se elige (5,2:1 sobre blanco) */
+.form-group select:required:invalid {
+  color: var(--grey-500);
+}
+
+.form-group select option {
+  color: var(--impact-ink);
 }

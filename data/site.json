@@ -2,7 +2,7 @@
   "servicios": [
     {
       "id": "redes",
-      "title": "Gestión Redes Sociales",
+      "title": "Gestión de redes sociales",
       "eyebrow": "COMUNICACIÓN Y COMUNIDAD",
       "description": "Tu marca tiene algo que decir. Hagamos que las personas quieran escucharla. Diseñamos estrategias de comunicación digital que combinan planificación, creatividad y contenido visual para construir una presencia coherente y fortalecer la relación entre las marcas y sus comunidades.",
       "deliverables": [
@@ -35,7 +35,7 @@
     },
     {
       "id": "marca",
-      "title": "Diseño Gráfico",
+      "title": "Diseño gráfico",
       "eyebrow": "VISUALES QUE IMPACTAN",
       "description": "No diseñamos solamente cómo se ve una marca. Construimos cómo se reconoce. Una marca sólida necesita una identidad que exprese su personalidad, transmita sus valores y mantenga coherencia en cada punto de contacto. Transformamos ideas de negocio en sistemas de identidad visual con propósito, carácter y posibilidades de crecimiento.",
       "deliverables": [
@@ -51,7 +51,7 @@
     },
     {
       "id": "eventos",
-      "title": "Organización de Eventos",
+      "title": "Organización de eventos",
       "eyebrow": "ACTIVACIONES QUE MARCAN",
       "description": "Un evento es mucho más que una fecha en el calendario, es una oportunidad para conectar personas, comunicar una idea y convertir una marca en una experiencia tangible. Combinamos planeación, creatividad y coordinación para desarrollar experiencias presenciales y digitales alineadas con los objetivos de cada organización.",
       "deliverables": [
@@ -68,7 +68,7 @@
     },
     {
       "id": "automatizacion",
-      "title": "Sistemas Automatizados",
+      "title": "Sistemas automatizados",
       "eyebrow": "PROCESOS COMERCIALES ORGANIZADOS",
       "description": "Menos tareas repetitivas. Más tiempo para hacer crecer tu negocio. Cuando la información está dispersa y el seguimiento depende exclusivamente de tareas manuales, las oportunidades comerciales pueden perderse. Implementamos soluciones de CRM y automatización para organizar contactos, estructurar procesos y facilitar el seguimiento de las oportunidades de venta.",
       "deliverables": [
@@ -87,7 +87,7 @@
   "planes": [
     {
       "id": "spark",
-      "name": "PLAN SPARK",
+      "name": "Plan Spark",
       "badge": "IDEAL PARA EMPEZAR",
       "description": "Para emprendedores y negocios que necesitan establecer una base coherente para su marca y su presencia digital.",
       "features": [
@@ -98,12 +98,12 @@
         "Mapeo inicial del proceso comercial"
       ],
       "price": "$1.800.000 COP/mes",
-      "cta": "Elegir Plan Spark",
+      "cta": "Elegir plan Spark",
       "destacado": false
     },
     {
       "id": "flow",
-      "name": "PLAN FLOW",
+      "name": "Plan Flow",
       "badge": "IDEAL PARA HACER CRECER",
       "description": "Para negocios que buscan coordinar su comunicación con una experiencia digital y un proceso de seguimiento comercial.",
       "features": [
@@ -114,12 +114,12 @@
         "Revisión de resultados y mejoras"
       ],
       "price": "$3.500.000 COP/mes",
-      "cta": "Elegir Plan Flow",
+      "cta": "Elegir plan Flow",
       "destacado": false
     },
     {
       "id": "pulse",
-      "name": "PLAN PULSE",
+      "name": "Plan Pulse",
       "badge": "TRANSFORMA TU NEGOCIO",
       "description": "Para empresas que necesitan una estrategia coordinada entre su comunicación, sus experiencias digitales y procesos comerciales.",
       "features": [
@@ -130,12 +130,12 @@
         "Conceptualización de activación o evento"
       ],
       "price": "$5.500.000 COP/mes",
-      "cta": "Elegir Plan Pulse",
+      "cta": "Elegir plan Pulse",
       "destacado": true
     },
     {
       "id": "orbit",
-      "name": "PLAN ORBIT",
+      "name": "Plan Orbit",
       "badge": "ECOSISTEMA PARA TU NEGOCIO",
       "description": "Para organizaciones que buscan acompañamiento integral con todas las especialidades coordinadas alrededor de objetivos de negocio.",
       "features": [
@@ -146,7 +146,7 @@
         "Planeación de eventos y hoja de ruta"
       ],
       "price": "$8.500.000 COP/mes",
-      "cta": "Elegir Plan Orbit",
+      "cta": "Elegir plan Orbit",
       "destacado": false
     }
   ],
@@ -154,7 +154,7 @@
     "categorias": [
       {
         "id": "redes",
-        "label": "Redes Sociales"
+        "label": "Redes sociales"
       },
       {
         "id": "ux",
@@ -162,7 +162,7 @@
       },
       {
         "id": "marca",
-        "label": "Diseño Gráfico"
+        "label": "Diseño gráfico"
       },
       {
         "id": "eventos",
@@ -170,7 +170,7 @@
       },
       {
         "id": "crm",
-        "label": "CRM & Automatización"
+        "label": "CRM y automatización"
       }
     ],
     "marcas": [

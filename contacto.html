@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Cotizar — Impaktux</title>
+    <title>Solicitar cotización — Impaktux</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
@@ -17,12 +17,6 @@
     <!-- BARRA SUPERIOR SIMÉTRICA -->
     <header class="apple-navbar">
       <nav class="container apple-nav-grid" aria-label="Navegación principal">
-        <!-- Enlaces izquierda -->
-        <ul class="nav-side nav-left">
-          <li><a href="index.html">Inicio</a></li>
-          <li><a href="servicios.html">Servicios</a></li>
-        </ul>
-
         <!-- Logo centrado en la mitad -->
         <a
           href="index.html"
@@ -39,158 +33,190 @@
           />
         </a>
 
-        <!-- Enlaces derecha + Botón llamativo de cotización -->
+        <!-- Botón de menú: solo se ve en móvil (lo activa scripts.js) -->
+        <button
+          type="button"
+          class="nav-toggle"
+          aria-expanded="false"
+          aria-controls="nav-left nav-right"
+          aria-label="Menú"
+        >
+          <svg
+            width="22"
+            height="22"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="2"
+            stroke-linecap="round"
+            aria-hidden="true"
+            focusable="false"
+          >
+            <path class="icon-bars" d="M4 7h16M4 12h16M4 17h16"></path>
+            <path class="icon-close" d="M6 6l12 12M18 6L6 18"></path>
+          </svg>
+        </button>
+
+        <!-- Enlaces izquierda -->
+        <ul class="nav-side nav-left" id="nav-left">
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="servicios.html">Servicios</a></li>
+        </ul>
+
+        <!-- Enlaces derecha + Botón de cotización -->
         <div class="nav-right-wrap">
-          <ul class="nav-side nav-right">
+          <ul class="nav-side nav-right" id="nav-right">
             <li><a href="portafolio.html">Portafolio</a></li>
             <li><a href="nosotros.html">Nosotros</a></li>
           </ul>
-          <a href="contacto.html" class="btn-nav-cotizar">Cotizar proyecto</a>
+          <a href="contacto.html" class="btn-nav-cotizar" aria-current="page"
+            >Cotizar</a
+          >
         </div>
       </nav>
     </header>
 
     <main id="contenido" tabindex="-1">
+      <section class="section-dark" id="contacto" style="padding-top: 4rem">
+        <div class="container contact-grid">
+          <div class="contact-info">
+            <span class="label-tag">TU PRÓXIMO GRAN PASO</span>
+            <h1>Comienza con una conexión</h1>
+            <p>
+              Cuéntanos brevemente qué necesita tu marca. Al enviar tus datos te
+              llevaremos directo a nuestro WhatsApp con tu resumen listo para
+              cotizar.
+            </p>
 
-    <section class="section-dark" id="contacto" style="padding-top: 4rem">
-      <div class="container contact-grid">
-        <div class="contact-info">
-          <span class="label-tag">TU PRÓXIMO GRAN PASO</span>
-          <h1>Comienza con una conexión</h1>
-          <p>
-            Cuéntanos brevemente qué necesita tu marca. Al enviar tus datos te
-            llevaremos directo a nuestro WhatsApp con tu resumen listo para
-            cotizar.
-          </p>
+            <div class="contact-details">
+              <div>
+                <strong>WhatsApp comercial</strong>
+                <span>+57 310 201 0967</span>
+              </div>
+              <div>
+                <strong>Correo electrónico</strong>
+                <span>impaktux@gmail.com</span>
+              </div>
+              <div>
+                <strong>Redes oficiales</strong>
+                <span
+                  >Instagram: @Impaktux · Facebook: Impaktux · Behance:
+                  Impaktux</span
+                >
+              </div>
+            </div>
 
-          <div class="contact-details">
-            <div>
-              <strong>WhatsApp Comercial</strong>
-              <span>+57 310 201 0967</span>
-            </div>
-            <div>
-              <strong>Correo Electrónico</strong>
-              <span>impaktux@gmail.com</span>
-            </div>
-            <div>
-              <strong>Redes Oficiales</strong>
-              <span
-                >Instagram: @Impaktux · Facebook: Impaktux · Behance:
-                Impaktux</span
+            <div style="margin-top: 2rem">
+              <a
+                href="https://wa.me/573102010967?text=Hola%20Impaktux%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20para%20cotizar%20un%20proyecto."
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn-apple-outline-light"
               >
+                O ir directo a WhatsApp sin formulario →
+              </a>
             </div>
           </div>
 
-          <div style="margin-top: 2rem">
-            <a
-              href="https://wa.me/573102010967?text=Hola%20Impaktux%2C%20me%20gustar%C3%ADa%20solicitar%20informaci%C3%B3n%20para%20cotizar%20un%20proyecto."
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn-apple-outline-light"
-            >
-              O ir directo a WhatsApp sin formulario →
-            </a>
-          </div>
+          <form class="contact-form" id="contact-form">
+            <div class="form-row">
+              <div class="form-group">
+                <label for="name">Tu nombre</label>
+                <input
+                  type="text"
+                  id="name"
+                  placeholder="Ej. Laura Gómez"
+                  required
+                />
+              </div>
+              <div class="form-group">
+                <label for="company">Marca o empresa</label>
+                <input
+                  type="text"
+                  id="company"
+                  placeholder="Nombre de tu negocio"
+                  required
+                />
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="service-interest">¿Qué solución te interesa?</label>
+              <select id="service-interest" required>
+                <option value="" disabled selected>Elige una opción</option>
+                <optgroup label="Servicios">
+                  <option value="Gestión de redes sociales">
+                    Gestión de redes sociales
+                  </option>
+                  <option value="Diseño UX/UI">Diseño UX/UI</option>
+                  <option value="Diseño gráfico">Diseño gráfico</option>
+                  <option value="Organización de eventos">
+                    Organización de eventos
+                  </option>
+                  <option value="Sistemas automatizados">
+                    Sistemas automatizados
+                  </option>
+                </optgroup>
+                <optgroup label="Planes">
+                  <option value="Plan Spark ($1.800.000 COP/mes)">
+                    Plan Spark ($1.800.000 COP/mes)
+                  </option>
+                  <option value="Plan Flow ($3.500.000 COP/mes)">
+                    Plan Flow ($3.500.000 COP/mes)
+                  </option>
+                  <option value="Plan Pulse ($5.500.000 COP/mes)">
+                    Plan Pulse ($5.500.000 COP/mes)
+                  </option>
+                  <option value="Plan Orbit ($8.500.000 COP/mes)">
+                    Plan Orbit ($8.500.000 COP/mes)
+                  </option>
+                </optgroup>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="goal">¿Cuál es tu objetivo principal hoy?</label>
+              <select id="goal" required>
+                <option value="" disabled selected>Elige una opción</option>
+                <option value="Posicionar mi marca desde cero">
+                  Posicionar mi marca desde cero
+                </option>
+                <option value="Atraer más clientes y ventas">
+                  Atraer más clientes y ventas
+                </option>
+                <option value="Renovar mi imagen o página web">
+                  Renovar mi imagen o página web
+                </option>
+                <option value="Organizar mi seguimiento comercial (CRM)">
+                  Organizar mi seguimiento comercial (CRM)
+                </option>
+                <option value="Lanzamiento o evento especial">
+                  Lanzamiento o evento especial
+                </option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="message">Detalles adicionales (opcional)</label>
+              <textarea
+                id="message"
+                rows="3"
+                placeholder="Cuéntanos si tienes fecha estimada, redes actuales o alguna referencia..."
+              ></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-coral btn-block">
+              Continuar a WhatsApp →
+            </button>
+            <p
+              class="form-feedback"
+              id="form-feedback"
+              role="status"
+              aria-live="polite"
+            ></p>
+          </form>
         </div>
-
-        <form class="contact-form" id="contact-form">
-          <div class="form-row">
-            <div class="form-group">
-              <label for="name">Tu nombre</label>
-              <input
-                type="text"
-                id="name"
-                placeholder="Ej. Laura Gómez"
-                required
-              />
-            </div>
-            <div class="form-group">
-              <label for="company">Marca o empresa</label>
-              <input
-                type="text"
-                id="company"
-                placeholder="Nombre de tu negocio"
-                required
-              />
-            </div>
-          </div>
-
-          <div class="form-group">
-            <label for="service-interest">¿Qué solución te interesa?</label>
-            <select id="service-interest" required>
-              <option value="Gestión Redes Sociales">
-                Gestión Redes Sociales
-              </option>
-              <option value="Diseño UX/UI (Web o App)">
-                Diseño UX/UI (Web o App)
-              </option>
-              <option value="Diseño Gráfico e Identidad de Marca">
-                Diseño Gráfico e Identidad de Marca
-              </option>
-              <option value="Organización de Eventos">
-                Organización de Eventos
-              </option>
-              <option value="Sistemas Automatizados & CRM">
-                Sistemas Automatizados & CRM
-              </option>
-              <option value="Plan Spark ($1.800.000 COP/mes)">
-                Plan Spark ($1.800.000 COP/mes)
-              </option>
-              <option value="Plan Flow ($3.500.000 COP/mes)">
-                Plan Flow ($3.500.000 COP/mes)
-              </option>
-              <option value="Plan Pulse ($5.500.000 COP/mes)">
-                Plan Pulse ($5.500.000 COP/mes)
-              </option>
-              <option value="Plan Orbit ($8.500.000 COP/mes)">
-                Plan Orbit ($8.500.000 COP/mes)
-              </option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="goal">¿Cuál es tu objetivo principal hoy?</label>
-            <select id="goal" required>
-              <option value="Posicionar mi marca desde cero">
-                Posicionar mi marca desde cero
-              </option>
-              <option value="Atraer más clientes y ventas">
-                Atraer más clientes y ventas
-              </option>
-              <option value="Renovar mi imagen o página web">
-                Renovar mi imagen o página web
-              </option>
-              <option value="Organizar mi seguimiento comercial (CRM)">
-                Organizar mi seguimiento comercial (CRM)
-              </option>
-              <option value="Lanzamiento o evento especial">
-                Lanzamiento o evento especial
-              </option>
-            </select>
-          </div>
-
-          <div class="form-group">
-            <label for="message">Detalles adicionales (opcional)</label>
-            <textarea
-              id="message"
-              rows="3"
-              placeholder="Cuéntanos si tienes fecha estimada, redes actuales o alguna referencia..."
-            ></textarea>
-          </div>
-
-          <button type="submit" class="btn btn-coral btn-block">
-            Continuar a WhatsApp →
-          </button>
-          <p
-            class="form-feedback"
-            id="form-feedback"
-            role="status"
-            aria-live="polite"
-          ></p>
-        </form>
-      </div>
-    </section>
-
+      </section>
     </main>
 
     <!-- FOOTER EDITORIAL -->
@@ -210,10 +236,14 @@
                 style="height: 34px; width: auto; display: block"
             /></a>
             <p>
-              Un solo propósito. Generar impacto. Agencia de marketing 360° en
+              Nuestro proposito es generar impacto. Agencia de marketing 360° en
               Bogotá, Colombia.
             </p>
-            <div class="footer-socials" role="group" aria-label="Redes sociales de Impaktux">
+            <div
+              class="footer-socials"
+              role="group"
+              aria-label="Redes sociales de Impaktux"
+            >
               <a
                 href="https://www.instagram.com/impaktux?utm_source=ig_web_button_share_sheet&dlrf=ZDNlZDc0MzIxNw%3D%3D"
                 target="_blank"
@@ -295,7 +325,7 @@
               <li>
                 <a href="mailto:impaktux@gmail.com">impaktux@gmail.com</a>
               </li>
-              <li><a href="contacto.html">Formulario de cotización →</a></li>
+              <li><a href="contacto.html">Solicitar cotización →</a></li>
             </ul>
           </div>
 
@@ -305,7 +335,7 @@
               <li><a href="servicios.html#servicios">Servicios 360°</a></li>
               <li>
                 <a href="servicios.html#planes"
-                  >Planes Spark, Flow, Pulse & Orbit</a
+                  >Planes Spark, Flow, Pulse y Orbit</a
                 >
               </li>
               <li><a href="portafolio.html">Marcas que conectan</a></li>
