@@ -145,33 +145,96 @@ function checkPass(pw) {
 const sign = (p) =>
   p + "." + crypto.createHmac("sha256", SECRET).update(p).digest("base64url");
 
+// decodeURIComponent lanza error con texto mal formado (%E0%A4%A): nunca debe tumbar el servidor
+const safeDecode = (s) => {
+  try {
+    return decodeURIComponent(s);
+  } catch {
+    return null;
+  }
+};
+
+// Sesiones cerradas (logout): una cookie robada deja de servir al cerrar sesión
+const revoked = new Map();
+
 function session(req) {
   const c = (req.headers.cookie || "")
     .split(/;\s*/)
     .find((x) => x.startsWith("sid="));
   if (!c) return null;
-  const v = decodeURIComponent(c.slice(4));
+  const v = safeDecode(c.slice(4));
+  if (v === null || revoked.has(v)) return null;
   const i = v.lastIndexOf(".");
   if (i < 0) return null;
   const p = v.slice(0, i);
   if (!same(sign(p), v)) return null;
   try {
     const s = JSON.parse(Buffer.from(p, "base64url"));
-    return s.exp > Date.now() ? s : null;
+    return s.exp > Date.now() ? { ...s, tok: v } : null;
   } catch {
     return null;
   }
 }
 
-const cookie = (v, age) =>
-  `sid=${encodeURIComponent(v)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${age}`;
+// ¿La conexión del visitante es HTTPS? (directa o detrás de un proxy como Render, Nginx, etc.)
+const isHttps = (req) =>
+  !!req.socket.encrypted || req.headers["x-forwarded-proto"] === "https";
+
+// La cookie lleva Secure cuando la conexión es HTTPS (en localhost sigue funcionando)
+const cookie = (v, age, secure) =>
+  `sid=${encodeURIComponent(v)}; HttpOnly; SameSite=Strict; Path=/; Max-Age=${age}${secure ? "; Secure" : ""}`;
+
+// IP del visitante. Detrás de un proxy, pon TRUST_PROXY=1 en .env para usar la IP real
+// (último valor de X-Forwarded-For, el que agrega tu proxy); sin proxy NO lo actives.
+const clientIp = (req) =>
+  E.TRUST_PROXY === "1"
+    ? (req.headers["x-forwarded-for"] || "").split(",").pop().trim() ||
+      req.socket.remoteAddress
+    : req.socket.remoteAddress;
 
 // Límite de intentos de login por IP (máx 5 en 15 minutos)
 const tries = new Map();
 function limited(ip) {
   const t = (tries.get(ip) || []).filter((x) => Date.now() - x < 15 * 60e3);
-  tries.set(ip, t);
+  if (t.length) tries.set(ip, t);
+  else tries.delete(ip);
   return t.length >= 5;
+}
+function failedLogin(ip) {
+  const t = tries.get(ip) || [];
+  t.push(Date.now());
+  tries.set(ip, t);
+}
+
+// Política de contenido: solo se ejecutan scripts propios; fuentes de Google permitidas
+const CSP_BASE =
+  "default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; " +
+  "font-src https://fonts.gstatic.com; img-src 'self' data:; object-src 'none'; " +
+  "base-uri 'self'; form-action 'self'; frame-ancestors 'none'";
+const CSP_PUBLIC = CSP_BASE + "; script-src 'self'; connect-src 'self'";
+// El admin puede llamar al webhook de n8n (URL que tú configuras)
+const CSP_ADMIN =
+  CSP_BASE +
+  "; connect-src 'self' https: http://localhost:* http://127.0.0.1:*";
+
+// login.html tiene un script en la página: se autoriza solo ese (por su huella SHA-256)
+const hashCache = new Map();
+function inlineScriptHashes(file) {
+  try {
+    const m = fs.statSync(file).mtimeMs;
+    const c = hashCache.get(file);
+    if (c && c.m === m) return c.h;
+    const html = fs.readFileSync(file, "utf8");
+    const h = [...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(
+      (x) =>
+        // el navegador normaliza los saltos de línea (CRLF -> LF) antes de calcular la huella
+        `'sha256-${crypto.createHash("sha256").update(x[1].replace(/\r\n?/g, "\n")).digest("base64")}'`,
+    );
+    hashCache.set(file, { m, h });
+    return h;
+  } catch {
+    return [];
+  }
 }
 
 const MIME = {
@@ -248,14 +311,44 @@ const body = (req, max = 1e5) =>
 
 http
   .createServer(async (req, res) => {
-    const url = new URL(req.url, "http://x");
-    let p = decodeURIComponent(url.pathname);
-    const me = session(req);
+    let me = null;
 
     res.setHeader("X-Content-Type-Options", "nosniff");
     res.setHeader("X-Frame-Options", "DENY");
+    res.setHeader("Referrer-Policy", "strict-origin-when-cross-origin");
+    res.setHeader(
+      "Permissions-Policy",
+      "camera=(), microphone=(), geolocation=(), payment=()",
+    );
+    res.setHeader("Cross-Origin-Opener-Policy", "same-origin");
+    if (isHttps(req))
+      res.setHeader("Strict-Transport-Security", "max-age=31536000");
 
     try {
+      // Una URL o cookie mal formada responde 400; nunca debe tumbar el servidor
+      let url;
+      try {
+        url = new URL(req.url, "http://x");
+      } catch {
+        throw bad("Solicitud inválida");
+      }
+      let p = safeDecode(url.pathname);
+      if (p === null) throw bad("Solicitud inválida");
+      me = session(req);
+
+      res.setHeader(
+        "Content-Security-Policy",
+        p.startsWith("/admin")
+          ? CSP_ADMIN +
+              "; script-src 'self' " +
+              (p === "/admin/login.html"
+                ? inlineScriptHashes(
+                    path.join(ROOT, "admin", "login.html"),
+                  ).join(" ")
+                : "")
+          : CSP_PUBLIC,
+      );
+
       // RUTAS API
       if (p.startsWith("/api/")) {
         if (
@@ -266,18 +359,18 @@ http
         }
 
         if (p === "/api/login" && req.method === "POST") {
-          const ip = req.socket.remoteAddress;
+          const ip = clientIp(req);
           if (limited(ip)) {
             return json(res, 429, {
               error: "Demasiados intentos. Espera 15 minutos.",
             });
           }
-          const b = await body(req);
+          const b = (await body(req)) || {};
           const ok =
             same(String(b.user || ""), E.ADMIN_USER || "admin") &
             checkPass(String(b.password || ""));
           if (!ok) {
-            tries.get(ip).push(Date.now());
+            failedLogin(ip);
             return json(res, 401, {
               error: "Usuario o contraseña incorrectos.",
             });
@@ -290,16 +383,27 @@ http
               }),
             ).toString("base64url"),
           );
+          tries.delete(ip);
           return json(
             res,
             200,
             { ok: true },
-            { "Set-Cookie": cookie(tok, 8 * 3600) },
+            { "Set-Cookie": cookie(tok, 8 * 3600, isHttps(req)) },
           );
         }
 
         if (p === "/api/logout" && req.method === "POST") {
-          return json(res, 200, { ok: true }, { "Set-Cookie": cookie("", 0) });
+          if (me) {
+            revoked.set(me.tok, me.exp);
+            for (const [k, exp] of revoked)
+              if (exp < Date.now()) revoked.delete(k);
+          }
+          return json(
+            res,
+            200,
+            { ok: true },
+            { "Set-Cookie": cookie("", 0, isHttps(req)) },
+          );
         }
 
         // Contenido público del sitio: lo leen servicios.html y portafolio.html
@@ -456,6 +560,20 @@ http
       // ARCHIVOS ESTÁTICOS PÚBLICOS
       if (p === "/") p = "/index.html";
 
+      if (req.method !== "GET" && req.method !== "HEAD") {
+        res.writeHead(405, { Allow: "GET, HEAD" });
+        return res.end("Método no permitido");
+      }
+      // Nunca "..", barras invertidas, bytes nulos ni archivos que empiezan con punto
+      if (
+        p.includes("\0") ||
+        p.includes("\\") ||
+        p.split("/").some((seg) => seg === ".." || seg.startsWith("."))
+      ) {
+        res.writeHead(404);
+        return res.end("No encontrado");
+      }
+
       if (
         !(
           PUBLIC.test(p) ||
@@ -466,14 +584,23 @@ http
         return res.end("No encontrado");
       }
 
-      const f = path.join(ROOT, p);
-      if (!f.startsWith(ROOT) || !fs.existsSync(f)) {
+      const f = path.resolve(ROOT, "." + p);
+      let st = null;
+      try {
+        st = fs.statSync(f);
+      } catch {}
+      // Debe quedar dentro de la carpeta del proyecto, ser un archivo y de un tipo conocido
+      if (
+        !f.startsWith(ROOT + path.sep) ||
+        !st ||
+        !st.isFile() ||
+        !MIME[path.extname(f)]
+      ) {
         res.writeHead(404);
         return res.end("No encontrado");
       }
 
       const ext = path.extname(f);
-      const st = fs.statSync(f);
       const headers = {
         "Content-Type": MIME[ext] || "application/octet-stream",
         "Cache-Control": isAdminPage ? "no-store" : "no-cache",
@@ -514,9 +641,18 @@ http
       }
 
       res.writeHead(200, headers);
-      fs.createReadStream(f).pipe(res);
+      fs.createReadStream(f)
+        .on("error", () => res.destroy())
+        .pipe(res);
     } catch (e) {
-      json(res, e.status || 500, { error: e.message || "Error interno" });
+      const status = e.status || 500;
+      if (status >= 500) console.error("Error:", e);
+      if (res.headersSent) return res.end();
+      // Los errores internos solo se detallan al admin con sesión iniciada
+      json(res, status, {
+        error:
+          status < 500 || me ? e.message || "Error interno" : "Error interno",
+      });
     }
   })
   .listen(PORT, () =>
@@ -524,3 +660,9 @@ http
       `✅ Sitio: http://localhost:${PORT}   Admin: http://localhost:${PORT}/admin`,
     ),
   );
+
+// Red de seguridad: un error inesperado se registra, pero el sitio sigue funcionando
+process.on("uncaughtException", (e) => console.error("uncaughtException:", e));
+process.on("unhandledRejection", (e) =>
+  console.error("unhandledRejection:", e),
+);

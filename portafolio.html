@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="apple-navbar">
       <nav class="container apple-nav-grid" aria-label="Navegación principal">
         <!-- Enlaces izquierda -->
@@ -48,6 +49,8 @@
       </nav>
     </header>
 
+    <main id="contenido" tabindex="-1">
+
     <section class="apple-hero-section">
       <div class="container apple-hero-content">
         <span class="label-tag">PORTAFOLIO 2026</span>
@@ -61,23 +64,29 @@
 
     <section class="section-cream" id="portafolio" style="padding-top: 2rem">
       <div class="container">
-        <div class="filter-bar" id="filter-bar">
-          <button type="button" class="filter-btn active" data-filter="todos">
+        <h2 class="sr-only">Proyectos</h2>
+        <div
+          class="filter-bar"
+          id="filter-bar"
+          role="group"
+          aria-label="Filtrar por categoría"
+        >
+          <button type="button" class="filter-btn active" data-filter="todos" aria-pressed="true">
             Todos
           </button>
-          <button type="button" class="filter-btn" data-filter="redes">
+          <button type="button" class="filter-btn" data-filter="redes" aria-pressed="false">
             Redes Sociales
           </button>
-          <button type="button" class="filter-btn" data-filter="ux">
+          <button type="button" class="filter-btn" data-filter="ux" aria-pressed="false">
             Diseño UX/UI
           </button>
-          <button type="button" class="filter-btn" data-filter="marca">
+          <button type="button" class="filter-btn" data-filter="marca" aria-pressed="false">
             Diseño Gráfico
           </button>
-          <button type="button" class="filter-btn" data-filter="eventos">
+          <button type="button" class="filter-btn" data-filter="eventos" aria-pressed="false">
             Eventos
           </button>
-          <button type="button" class="filter-btn" data-filter="crm">
+          <button type="button" class="filter-btn" data-filter="crm" aria-pressed="false">
             CRM & Automatización
           </button>
         </div>
@@ -170,6 +179,8 @@
       </div>
     </section>
 
+    </main>
+
     <footer class="footer">
       <div class="container">
         <div class="footer-grid">
@@ -190,7 +201,7 @@
               Un solo propósito. Generar impacto. Agencia de marketing 360° en
               Bogotá, Colombia.
             </p>
-            <div class="footer-socials" aria-label="Redes sociales de Impaktux">
+            <div class="footer-socials" role="group" aria-label="Redes sociales de Impaktux">
               <!-- Instagram -->
               <a
                 href="https://www.instagram.com/impaktux?utm_source=ig_web_button_share_sheet&dlrf=ZDNlZDc0MzIxNw%3D%3D"
@@ -263,7 +274,7 @@
 
           <!-- COLUMNA 2: CONTACTO DIRECTO -->
           <div class="footer-col">
-            <h4>Hablemos</h4>
+            <h2>Hablemos</h2>
             <ul>
               <li>
                 <a
@@ -285,7 +296,7 @@
 
           <!-- COLUMNA 3: ACCESOS RÁPIDOS -->
           <div class="footer-col">
-            <h4>Soluciones</h4>
+            <h2>Soluciones</h2>
             <ul>
               <li><a href="servicios.html#servicios">Servicios 360°</a></li>
               <li>

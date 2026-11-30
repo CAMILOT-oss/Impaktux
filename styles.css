@@ -6,6 +6,9 @@
   --strategic-plum: #30245e;
   --action-violet: #6847d8;
   --emotion-coral: #ff6b5f;
+  /* Coral para TEXTO sobre fondos claros: 5,25:1 sobre crema y 5,52:1 sobre blanco.
+     El coral original queda para rellenos (con texto tinta) y para texto sobre fondos oscuros. */
+  --coral-text: #c0362c;
   --peach-300: #ffb39f;
   --warm-cream: #fff8f2;
   --lilac-100: #eae4ff;
@@ -71,7 +74,7 @@ body {
 .nav-side {
   display: flex;
   list-style: none;
-  gap: 2rem;
+  gap: 1rem;
   align-items: center;
 }
 
@@ -98,8 +101,11 @@ body {
 }
 
 .btn-nav-cotizar {
+  display: inline-flex;
+  align-items: center;
+  min-height: 36px;
   background-color: var(--emotion-coral);
-  color: var(--white) !important;
+  color: var(--impact-ink) !important;
   padding: 0.42rem 1.05rem;
   border-radius: var(--radius-pill);
   font-size: 0.8rem;
@@ -117,15 +123,11 @@ body {
   box-shadow: 0 6px 18px rgba(255, 107, 95, 0.5);
 }
 
-@media (max-width: 860px) {
-  .nav-right-wrap {
-    padding-left: 0;
-    flex-direction: column;
-    gap: 0.5rem;
-  }
-}
-
 .nav-side a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 0.5rem;
   color: rgba(255, 248, 242, 0.8);
   text-decoration: none;
   font-size: 0.84rem;
@@ -146,6 +148,7 @@ body {
   display: flex;
   align-items: center;
   justify-content: center;
+  min-height: 44px;
 }
 
 .wordmark-apple {
@@ -164,8 +167,14 @@ body {
   font-weight: 800;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--emotion-coral);
+  color: var(--coral-text);
   margin-bottom: 0.75rem;
+}
+
+/* Sobre fondos oscuros el coral original sí contrasta (6,48:1 sobre tinta) */
+.section-dark .label-tag,
+.apple-feature-dark .label-tag {
+  color: var(--emotion-coral);
 }
 
 .apple-hero-section {
@@ -192,6 +201,16 @@ body {
   line-height: 1.48;
 }
 
+.apple-hero-content h1.hero-tagline {
+  font-size: clamp(1.2rem, 2.5vw, 1.55rem);
+  font-weight: 500;
+  letter-spacing: normal;
+  line-height: 1.48;
+  color: var(--impact-ink);
+  max-width: 650px;
+  margin: 0 auto 2rem;
+}
+
 .apple-cta-pair {
   display: flex;
   justify-content: center;
@@ -200,8 +219,12 @@ body {
 }
 
 .btn-apple-solid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
   background: var(--emotion-coral);
-  color: var(--white);
+  color: var(--impact-ink);
   padding: 0.72rem 1.55rem;
   border-radius: var(--radius-pill);
   text-decoration: none;
@@ -216,8 +239,12 @@ body {
 }
 
 .btn-apple-outline {
-  border: 1.5px solid var(--emotion-coral);
-  color: var(--emotion-coral);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  border: 1.5px solid var(--coral-text);
+  color: var(--coral-text);
   padding: 0.68rem 1.5rem;
   border-radius: var(--radius-pill);
   text-decoration: none;
@@ -228,10 +255,14 @@ body {
 
 .btn-apple-outline:hover {
   background: var(--emotion-coral);
-  color: var(--white);
+  border-color: var(--emotion-coral);
+  color: var(--impact-ink);
 }
 
 .btn-apple-outline-light {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   border: 1.5px solid var(--warm-cream);
   color: var(--warm-cream);
   padding: 0.68rem 1.5rem;
@@ -320,6 +351,7 @@ body {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
+  min-height: 44px;
   padding: 0.82rem 1.75rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-main);
@@ -337,7 +369,7 @@ body {
 
 .btn-coral {
   background-color: var(--emotion-coral);
-  color: var(--white);
+  color: var(--impact-ink);
 }
 
 .btn-coral:hover {
@@ -372,6 +404,7 @@ body {
 .form-group select,
 .form-group textarea {
   width: 100%;
+  min-height: 44px;
   padding: 0.78rem 1rem;
   border-radius: 12px;
   border: 1.5px solid rgba(21, 19, 43, 0.16);
@@ -411,6 +444,7 @@ body {
   background: rgba(255, 255, 255, 0.06);
   color: var(--lilac-100);
   border: 1px solid rgba(255, 255, 255, 0.14);
+  min-height: 44px;
   padding: 0.72rem 1.35rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-main);
@@ -428,7 +462,7 @@ body {
 .tab-btn.active {
   background: var(--emotion-coral);
   border-color: var(--emotion-coral);
-  color: var(--white);
+  color: var(--impact-ink);
 }
 
 .service-panel {
@@ -468,6 +502,9 @@ body {
 }
 
 .btn-service-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: var(--peach-300);
   text-decoration: none;
   font-size: 0.9rem;
@@ -525,6 +562,11 @@ body {
   font-weight: 800;
 }
 
+/* El ✓ coral solo contrasta sobre fondo oscuro; en las tarjetas claras de planes usa el coral de texto */
+.section-cream .project-card .service-list li::before {
+  color: var(--coral-text);
+}
+
 @media (max-width: 860px) {
   .service-panel {
     padding: 1.75rem;
@@ -550,6 +592,7 @@ body {
   background: var(--white);
   color: var(--impact-ink);
   border: 1.5px solid rgba(21, 19, 43, 0.14);
+  min-height: 44px;
   padding: 0.6rem 1.3rem;
   border-radius: var(--radius-pill);
   font-family: var(--font-main);
@@ -702,7 +745,9 @@ body {
 }
 
 .footer-logo {
-  display: inline-block;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   font-size: 1.55rem;
   font-weight: 800;
   letter-spacing: -0.04em;
@@ -726,8 +771,8 @@ body {
 }
 
 .footer-socials a {
-  width: 40px;
-  height: 40px;
+  width: 44px;
+  height: 44px;
   border-radius: 50%;
   background: rgba(255, 255, 255, 0.06);
   border: 1px solid rgba(255, 255, 255, 0.12);
@@ -745,7 +790,7 @@ body {
   transform: translateY(-2px);
 }
 
-.footer-col h4 {
+.footer-col h2 {
   font-size: 0.8rem;
   font-weight: 800;
   text-transform: uppercase;
@@ -757,10 +802,13 @@ body {
 .footer-col ul {
   list-style: none;
   display: grid;
-  gap: 0.65rem;
+  gap: 0;
 }
 
 .footer-col a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
   color: rgba(255, 248, 242, 0.82);
   text-decoration: none;
   font-size: 0.9rem;
@@ -799,17 +847,42 @@ body {
 @media (max-width: 860px) {
   .apple-navbar {
     height: auto;
-    padding: 0.55rem 0;
+    padding: 0.25rem 0;
   }
   .apple-nav-grid {
-    grid-template-columns: 1fr;
-    justify-items: center;
-    gap: 0.35rem;
+    grid-template-columns: 1fr 1fr;
+    grid-template-areas:
+      "logo cta"
+      "left right";
+    gap: 0 0.5rem;
+    /* .apple-nav-grid { width: 100% } anula el ancho de .container: en móvil damos el margen lateral aquí */
+    padding: 0 5%;
+  }
+  .nav-center-logo {
+    grid-area: logo;
+    justify-self: start;
+  }
+  .nav-right-wrap {
+    display: contents;
+  }
+  .btn-nav-cotizar {
+    grid-area: cta;
+    justify-self: end;
+    margin-left: 0;
+    min-height: 44px;
   }
   .nav-left,
   .nav-right {
     padding: 0;
-    gap: 1.1rem;
+    gap: 0;
+    flex-wrap: wrap;
+    justify-content: center;
+  }
+  .nav-left {
+    grid-area: left;
+  }
+  .nav-right {
+    grid-area: right;
   }
   .apple-bento-grid,
   .service-detail-grid,
@@ -817,4 +890,46 @@ body {
   .form-row {
     grid-template-columns: 1fr;
   }
+}
+
+/* =========================================================
+   9. ACCESIBILIDAD: SALTAR AL CONTENIDO Y TEXTO SOLO PARA LECTORES
+   ========================================================= */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -100px;
+  z-index: 2000;
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+  padding: 0 1.25rem;
+  border-radius: var(--radius-pill);
+  background: var(--warm-cream);
+  color: var(--impact-ink);
+  font-size: 0.9rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.skip-link:focus {
+  top: 0.6rem;
+  outline: 3px solid var(--emotion-coral);
+  outline-offset: 2px;
+}
+
+main:focus {
+  outline: none;
 }

@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <!-- BARRA SUPERIOR SIMÉTRICA CON LOGO EN LA MITAD -->
     <header class="apple-navbar">
       <nav class="container apple-nav-grid" aria-label="Navegación principal">
@@ -49,30 +50,22 @@
       </nav>
     </header>
 
+    <main id="contenido" tabindex="-1">
+
     <!-- HERO PRINCIPAL ESTILO APPLE -->
     <section class="apple-hero-section" style="padding: 6rem 0 5.5rem">
       <div class="container apple-hero-content">
         <div style="margin-bottom: 1rem">
           <img
             src="assets/logo-color.png"
-            alt="impaktux"
+            alt="Impaktux"
             width="460"
             height="107"
             style="max-width: 85%; height: auto"
           />
         </div>
 
-        <p
-          class="apple-hero-sub"
-          style="
-            font-size: clamp(1.2rem, 2.5vw, 1.55rem);
-            color: var(--impact-ink);
-            font-weight: 500;
-            margin-bottom: 2rem;
-          "
-        >
-          Un solo propósito. Generar impacto.
-        </p>
+        <h1 class="hero-tagline">Un solo propósito. Generar impacto.</h1>
 
         <div class="apple-cta-pair">
           <a href="servicios.html" class="btn-apple-solid">Conocer servicios</a>
@@ -124,6 +117,8 @@
       </div>
     </section>
 
+    </main>
+
     <!-- FOOTER SIN BLOG -->
     <footer class="footer">
       <div class="container">
@@ -145,7 +140,7 @@
               Un solo propósito. Generar impacto. Agencia de marketing 360° en
               Bogotá, Colombia.
             </p>
-            <div class="footer-socials" aria-label="Redes sociales de Impaktux">
+            <div class="footer-socials" role="group" aria-label="Redes sociales de Impaktux">
               <!-- Instagram -->
               <a
                 href="https://www.instagram.com/impaktux?utm_source=ig_web_button_share_sheet&dlrf=ZDNlZDc0MzIxNw%3D%3D"
@@ -218,7 +213,7 @@
 
           <!-- COLUMNA 2: CONTACTO DIRECTO -->
           <div class="footer-col">
-            <h4>Hablemos</h4>
+            <h2>Hablemos</h2>
             <ul>
               <li>
                 <a
@@ -240,7 +235,7 @@
 
           <!-- COLUMNA 3: ACCESOS RÁPIDOS -->
           <div class="footer-col">
-            <h4>Soluciones</h4>
+            <h2>Soluciones</h2>
             <ul>
               <li><a href="servicios.html#servicios">Servicios 360°</a></li>
               <li>

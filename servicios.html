@@ -13,6 +13,7 @@
     <link rel="stylesheet" href="styles.css" />
   </head>
   <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
     <header class="apple-navbar">
       <nav class="container apple-nav-grid" aria-label="Navegación principal">
         <!-- Enlaces izquierda -->
@@ -48,6 +49,8 @@
       </nav>
     </header>
 
+    <main id="contenido" tabindex="-1">
+
     <section class="apple-hero-section">
       <div class="container apple-hero-content">
         <span class="label-tag">QUÉ HACEMOS</span>
@@ -63,26 +66,27 @@
     <!-- PESTAÑAS INTERACTIVAS DE LOS 5 SERVICIOS -->
     <section class="section-dark" id="servicios">
       <div class="container">
-        <div class="service-tabs" role="tablist">
+        <h2 class="sr-only">Servicios</h2>
+        <div class="service-tabs" role="tablist" aria-label="Servicios">
           <button
             type="button"
             class="tab-btn active"
             data-service="redes"
-            role="tab"
+            role="tab" id="tab-redes" aria-selected="true" aria-controls="service-panel" tabindex="0"
           >
             Gestión Redes Sociales
           </button>
-          <button type="button" class="tab-btn" data-service="ux" role="tab">
+          <button type="button" class="tab-btn" data-service="ux" role="tab" id="tab-ux" aria-selected="false" aria-controls="service-panel" tabindex="-1">
             Diseño UX/UI
           </button>
-          <button type="button" class="tab-btn" data-service="marca" role="tab">
+          <button type="button" class="tab-btn" data-service="marca" role="tab" id="tab-marca" aria-selected="false" aria-controls="service-panel" tabindex="-1">
             Diseño Gráfico
           </button>
           <button
             type="button"
             class="tab-btn"
             data-service="eventos"
-            role="tab"
+            role="tab" id="tab-eventos" aria-selected="false" aria-controls="service-panel" tabindex="-1"
           >
             Organización de Eventos
           </button>
@@ -90,13 +94,19 @@
             type="button"
             class="tab-btn"
             data-service="automatizacion"
-            role="tab"
+            role="tab" id="tab-automatizacion" aria-selected="false" aria-controls="service-panel" tabindex="-1"
           >
             Sistemas Automatizados
           </button>
         </div>
 
-        <div class="service-panel" id="service-panel"></div>
+        <div
+          class="service-panel"
+          id="service-panel"
+          role="tabpanel"
+          tabindex="0"
+          aria-labelledby="tab-redes"
+        ></div>
       </div>
     </section>
 
@@ -253,7 +263,7 @@
                 class="project-badge"
                 style="
                   background: rgba(255, 107, 95, 0.14);
-                  color: var(--emotion-coral);
+                  color: var(--coral-text);
                 "
               >
                 TRANSFORMA TU NEGOCIO
@@ -359,6 +369,8 @@
       </div>
     </section>
 
+    </main>
+
     <footer class="footer">
       <div class="container">
         <div class="footer-grid">
@@ -379,7 +391,7 @@
               Un solo propósito. Generar impacto. Agencia de marketing 360° en
               Bogotá, Colombia.
             </p>
-            <div class="footer-socials" aria-label="Redes sociales de Impaktux">
+            <div class="footer-socials" role="group" aria-label="Redes sociales de Impaktux">
               <!-- Instagram -->
               <a
                 href="https://www.instagram.com/impaktux?utm_source=ig_web_button_share_sheet&dlrf=ZDNlZDc0MzIxNw%3D%3D"
@@ -452,7 +464,7 @@
 
           <!-- COLUMNA 2: CONTACTO DIRECTO -->
           <div class="footer-col">
-            <h4>Hablemos</h4>
+            <h2>Hablemos</h2>
             <ul>
               <li>
                 <a
@@ -474,7 +486,7 @@
 
           <!-- COLUMNA 3: ACCESOS RÁPIDOS -->
           <div class="footer-col">
-            <h4>Soluciones</h4>
+            <h2>Soluciones</h2>
             <ul>
               <li><a href="servicios.html#servicios">Servicios 360°</a></li>
               <li>

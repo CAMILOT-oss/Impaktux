@@ -488,14 +488,22 @@ async function renderVersions() {
         <td>${
           idx === 0
             ? ""
-            : `<button type="button" class="btn-mini" onclick="restoreVersion('${esc(v.id)}')">Restaurar</button>
-          <button type="button" class="btn-mini" style="margin-left:0.4rem;color:#c0392b;border-color:#c0392b;" onclick="deleteVersion('${esc(v.id)}')">Borrar</button>`
+            : `<button type="button" class="btn-mini" data-version-action="restore" data-id="${esc(v.id)}">Restaurar</button>
+          <button type="button" class="btn-mini" style="margin-left:0.4rem;color:#c0392b;border-color:#c0392b;" data-version-action="delete" data-id="${esc(v.id)}">Borrar</button>`
         }</td>
       </tr>`,
         )
         .join("")
     : `<tr><td colspan="5">Aún no hay versiones guardadas.</td></tr>`;
 }
+
+// Botones de la tabla de versiones (sin atributos onclick: la política de seguridad los bloquea)
+document.getElementById("versions-tbody")?.addEventListener("click", (e) => {
+  const b = e.target.closest("button[data-version-action]");
+  if (!b) return;
+  if (b.dataset.versionAction === "restore") restoreVersion(b.dataset.id);
+  else if (b.dataset.versionAction === "delete") deleteVersion(b.dataset.id);
+});
 
 // Borrar una versión guardada (pide confirmación; no cambia lo publicado)
 window.deleteVersion = async function (id) {

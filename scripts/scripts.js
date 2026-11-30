@@ -145,15 +145,22 @@ document.addEventListener("DOMContentLoaded", () => {
       servicePanel.innerHTML = "";
       return;
     }
+    // Ids seguros para enlazar cada pestaña con su panel (aria-labelledby)
+    const tabId = (id) => "tab-" + String(id).replace(/[^\w-]/g, "-");
+    serviceTabsBar.setAttribute("role", "tablist");
+    serviceTabsBar.setAttribute("aria-label", "Servicios");
+    servicePanel.setAttribute("role", "tabpanel");
+    servicePanel.tabIndex = 0;
     serviceTabsBar.innerHTML = list
       .map(
         (s, i) =>
-          `<button type="button" class="tab-btn${i === 0 ? " active" : ""}" data-service="${esc(s.id)}" role="tab">${esc(s.title)}</button>`,
+          `<button type="button" class="tab-btn${i === 0 ? " active" : ""}" data-service="${esc(s.id)}" role="tab" id="${esc(tabId(s.id))}" aria-selected="${i === 0}" aria-controls="service-panel" tabindex="${i === 0 ? 0 : -1}">${esc(s.title)}</button>`,
       )
       .join("");
 
     const show = (id) => {
       const item = list.find((s) => s.id === id) || list[0];
+      servicePanel.setAttribute("aria-labelledby", tabId(item.id));
       servicePanel.innerHTML = `
       <div class="service-organized-grid">
         <div class="service-intro-col">
@@ -178,13 +185,38 @@ document.addEventListener("DOMContentLoaded", () => {
     `;
     };
 
+    // Selecciona una pestaña: estado visual + estado para lectores de pantalla
+    const selectTab = (btn, moveFocus) => {
+      serviceTabsBar.querySelectorAll(".tab-btn").forEach((b) => {
+        const on = b === btn;
+        b.classList.toggle("active", on);
+        b.setAttribute("aria-selected", String(on));
+        b.tabIndex = on ? 0 : -1;
+      });
+      if (moveFocus) btn.focus();
+      show(btn.dataset.service);
+    };
+
     serviceTabsBar.onclick = (e) => {
       const btn = e.target.closest(".tab-btn");
-      if (!btn) return;
-      serviceTabsBar
-        .querySelectorAll(".tab-btn")
-        .forEach((b) => b.classList.toggle("active", b === btn));
-      show(btn.dataset.service);
+      if (btn) selectTab(btn, false);
+    };
+
+    // Teclado: flechas, Inicio y Fin cambian de pestaña (patrón WAI-ARIA)
+    serviceTabsBar.onkeydown = (e) => {
+      const tabs = [...serviceTabsBar.querySelectorAll(".tab-btn")];
+      const i = tabs.indexOf(document.activeElement);
+      if (i < 0) return;
+      let next = null;
+      if (e.key === "ArrowRight" || e.key === "ArrowDown")
+        next = (i + 1) % tabs.length;
+      else if (e.key === "ArrowLeft" || e.key === "ArrowUp")
+        next = (i - 1 + tabs.length) % tabs.length;
+      else if (e.key === "Home") next = 0;
+      else if (e.key === "End") next = tabs.length - 1;
+      if (next === null) return;
+      e.preventDefault();
+      selectTab(tabs[next], true);
     };
     show(list[0].id);
   }
@@ -199,7 +231,7 @@ document.addEventListener("DOMContentLoaded", () => {
         (p) => `
       <article class="project-card" style="display: flex; flex-direction: column; justify-content: space-between;${p.destacado ? " border-color: var(--emotion-coral);" : ""}">
         <div>
-          ${p.badge ? `<div class="project-badge"${p.destacado ? ' style="background: rgba(255, 107, 95, 0.14); color: var(--emotion-coral);"' : ""}>${esc(p.badge)}</div>` : ""}
+          ${p.badge ? `<div class="project-badge"${p.destacado ? ' style="background: rgba(255, 107, 95, 0.14); color: var(--coral-text);"' : ""}>${esc(p.badge)}</div>` : ""}
           <h3>${esc(p.name)}</h3>
           <p>${esc(p.description)}</p>
           <ul class="service-list" style="margin-bottom: 1.5rem">
@@ -225,11 +257,11 @@ document.addEventListener("DOMContentLoaded", () => {
     const used = cats.filter((c) => marcas.some((m) => m.category === c.id));
 
     filterBar.innerHTML =
-      `<button type="button" class="filter-btn active" data-filter="todos">Todos</button>` +
+      `<button type="button" class="filter-btn active" data-filter="todos" aria-pressed="true">Todos</button>` +
       used
         .map(
           (c) =>
-            `<button type="button" class="filter-btn" data-filter="${esc(c.id)}">${esc(c.label)}</button>`,
+            `<button type="button" class="filter-btn" data-filter="${esc(c.id)}" aria-pressed="false">${esc(c.label)}</button>`,
         )
         .join("");
 
@@ -248,21 +280,35 @@ document.addEventListener("DOMContentLoaded", () => {
 
   // Filtros (funcionan con el contenido de respaldo y con el de la API)
   if (filterBar && portfolioGrid) {
+    filterBar.setAttribute("role", "group");
+    filterBar.setAttribute("aria-label", "Filtrar por categoría");
+
+    // Aviso para lectores de pantalla: cuántos proyectos quedan visibles
+    const filterStatus = document.createElement("p");
+    filterStatus.className = "sr-only";
+    filterStatus.setAttribute("role", "status");
+    filterBar.insertAdjacentElement("afterend", filterStatus);
+
     filterBar.addEventListener("click", (e) => {
       const btn = e.target.closest(".filter-btn");
       if (!btn) return;
-      filterBar
-        .querySelectorAll(".filter-btn")
-        .forEach((b) => b.classList.toggle("active", b === btn));
+      filterBar.querySelectorAll(".filter-btn").forEach((b) => {
+        b.classList.toggle("active", b === btn);
+        b.setAttribute("aria-pressed", String(b === btn));
+      });
       const filter = btn.dataset.filter;
+      let visibles = 0;
       portfolioGrid
         .querySelectorAll(".project-card[data-category]")
         .forEach((card) => {
-          card.style.display =
-            filter === "todos" || card.dataset.category === filter
-              ? "block"
-              : "none";
+          const show = filter === "todos" || card.dataset.category === filter;
+          card.style.display = show ? "block" : "none";
+          if (show) visibles++;
         });
+      filterStatus.textContent =
+        visibles === 1
+          ? "Mostrando 1 proyecto"
+          : `Mostrando ${visibles} proyectos`;
     });
   }
 
