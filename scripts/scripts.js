@@ -1,5 +1,6 @@
 // Avisa al CSS que hay JavaScript (el menú móvil solo se colapsa si puede reabrirse)
-document.documentElement.classList.add("js");
+// y que scripts.js arrancó (assets/boot.js ya lo marca antes del primer pintado)
+document.documentElement.classList.add("js", "js-ready");
 
 document.addEventListener("DOMContentLoaded", () => {
   // =========================================================
@@ -53,10 +54,83 @@ document.addEventListener("DOMContentLoaded", () => {
       .addEventListener("change", () => setNav(false));
   }
 
-  // Oculta el contenido de respaldo mientras llega el contenido real (evita parpadeos)
-  const hideable = [plansGrid, filterBar, portfolioGrid].filter(Boolean);
-  hideable.forEach((el) => (el.style.visibility = "hidden"));
-  const showAll = () => hideable.forEach((el) => (el.style.visibility = ""));
+  // =========================================================
+  // SKELETON LOADERS: forma del contenido mientras llega /api/site
+  // (si la API falla se restaura el contenido de respaldo del HTML)
+  // =========================================================
+  const skLine = (w) =>
+    `<span class="skeleton sk-line sk-w-${w}" aria-hidden="true"></span>`;
+  const skRepeat = (n, fn) => Array.from({ length: n }, (_, i) => fn(i)).join("");
+
+  const SKELETON = {
+    tabs: skRepeat(
+      5,
+      () => `<span class="skeleton skeleton-pill sk-tab" aria-hidden="true"></span>`,
+    ),
+    panel: `
+      <div class="service-organized-grid" aria-hidden="true">
+        <div class="service-intro-col">
+          ${skLine(40)}
+          <span class="skeleton sk-title sk-w-80"></span>
+          ${skLine(100)}${skLine(100)}${skLine(90)}${skLine(70)}
+          <div class="sk-row">
+            <span class="skeleton skeleton-pill sk-btn"></span>
+            ${skLine(30).replace("sk-line", "sk-line sk-inline")}
+          </div>
+        </div>
+        <div class="service-deliverables-card">
+          ${skLine(50)}
+          ${skRepeat(6, (i) => skLine(i % 2 ? 80 : 100))}
+        </div>
+      </div>`,
+    plans: skRepeat(
+      4,
+      () => `
+      <article class="project-card sk-card sk-card-plan" aria-hidden="true">
+        <span class="skeleton skeleton-pill sk-badge"></span>
+        <span class="skeleton sk-title sk-w-60"></span>
+        ${skLine(100)}${skLine(90)}${skLine(70)}
+        <div style="height: 1rem"></div>
+        ${skRepeat(6, (i) => skLine(i % 2 ? 80 : 100))}
+        <span class="skeleton sk-line sk-price sk-w-40"></span>
+        <span class="skeleton skeleton-pill sk-btn sk-w-100"></span>
+      </article>`,
+    ),
+    filters: skRepeat(
+      6,
+      () => `<span class="skeleton skeleton-pill sk-filter" aria-hidden="true"></span>`,
+    ),
+    portfolio: skRepeat(
+      6,
+      () => `
+      <article class="project-card sk-card sk-card-brand" aria-hidden="true">
+        <span class="skeleton skeleton-pill sk-badge"></span>
+        <span class="skeleton sk-title sk-w-70"></span>
+        ${skLine(100)}${skLine(90)}${skLine(60)}
+        <div class="sk-metrics">
+          <span class="skeleton sk-chip"></span>
+          <span class="skeleton sk-chip"></span>
+          <span class="skeleton sk-chip"></span>
+        </div>
+      </article>`,
+    ),
+  };
+
+  const loading = [];
+  const startLoading = (el, html) => {
+    if (!el) return;
+    loading.push({ el, saved: el.innerHTML });
+    el.setAttribute("aria-busy", "true");
+    el.classList.add("is-loading");
+    el.innerHTML = html;
+  };
+  const stopLoading = (restoreFallback) =>
+    loading.forEach(({ el, saved }) => {
+      el.removeAttribute("aria-busy");
+      el.classList.remove("is-loading");
+      el.classList.add("is-ready");
+      if (restoreFallback) el.innerHTML = saved;
+    });
 
   // Solo se pide /api/site en las páginas que muestran ese contenido
   // (servicios, planes y portafolio); en las demás no hace falta
@@ -74,6 +148,13 @@ document.addEventListener("DOMContentLoaded", () => {
       .then((r) => (r.ok ? r.json() : null))
       .catch(() => null)
       .finally(() => clearTimeout(timer));
+
+    // Mientras llega el contenido se muestran los skeleton loaders
+    startLoading(serviceTabsBar, SKELETON.tabs);
+    startLoading(servicePanel, SKELETON.panel);
+    startLoading(plansGrid, SKELETON.plans);
+    startLoading(filterBar, SKELETON.filters);
+    startLoading(portfolioGrid, SKELETON.portfolio);
   }
 
   // =========================================================
@@ -367,6 +448,8 @@ document.addEventListener("DOMContentLoaded", () => {
   };
 
   siteReady.then((site) => {
+    // Con datos: se reemplaza el skeleton. Sin datos (API caída): vuelve el contenido de respaldo
+    stopLoading(!site);
     if (interestSelect && site) renderInterestOptions(site);
     if (servicePanel)
       renderServices(site ? site.servicios || [] : FALLBACK_LIST);
@@ -374,7 +457,6 @@ document.addEventListener("DOMContentLoaded", () => {
       renderPlans(site.planes || []);
       renderPortfolio(site.portafolio);
     }
-    showAll();
   });
 
   // =========================================================
